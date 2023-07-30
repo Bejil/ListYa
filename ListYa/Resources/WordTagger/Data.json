@@ -1,0 +1,530 @@
+[
+	{
+		"tokens": ["1", "cuillère à soupe", "de", "sucre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["300", "grammes", "de", "farine"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["300", "g", "de", "beurre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "beurre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["10", "g", "de", "levure chimique"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["3", "oeufs"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "d'oeufs"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "bananes", "mûres"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "d'huile", "d'olive"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["2", "cuillères", "à", "soupe", "de", "vinaigre", "balsamique"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "NONE", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "basilic", "frais"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "de", "parmesan", "râpé"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["sel", "et", "poivre", "noir", "fraîchement", "moulu"],
+		"labels": ["NONE", "NONE", "NONE", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "noix", "de", "pin"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["2", "gousses", "d'ail"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/2", "oignon", "rouge", "moyen"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1", "paquet", "de", "pâtes", "à", "la", "sauce", "tomate"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "de", "pignons", "de", "pin"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1", "gros", "concombre"],
+		"labels": ["QUANTITY", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "fromage", "de", "chèvre", "frais"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["jus", "d'un", "citron", "vert"],
+		"labels": ["NONE", "QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "de", "raisins", "secs"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["2", "tomates", "mûres"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "aubergine", "moyenne"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "bouquet", "de", "persil", "plat"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "citron", "jaune"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "de", "noix", "de", "grenoble", "hachées"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "lait", "d'amande"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "crème", "fraîche"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "champignons", "de", "Paris", "frais"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "de", "sirop", "d'érable"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1", "cuisse", "de", "poulet"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/2", "tasse", "de", "chou", "rouge", "râpé"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "NONE", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["2", "pommes", "golden"],
+		"labels": ["QUANTITY", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "chou", "vert"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["250", "g", "de", "lentilles", "corail"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "de", "maïs", "en", "grains"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["1", "paquet", "de", "pâtes", "fusilli"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["500", "g", "de", "tomates", "cerises"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "concombre"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["200", "g", "de", "jambon", "de", "parme"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "potiron"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "chou-fleur"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "avocats", "mûrs"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "carottes"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "paquet", "de", "chips", "à", "la", "crème", "oignon"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["400", "g", "de", "chou", "fleur"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "persil", "frisé"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["500", "g", "de", "patates", "douces"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "boule", "de", "mozzarella"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "steaks", "hachés", "de", "boeuf"],
+		"labels": ["QUANTITY", "INGREDIENT", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "botte", "d'oignons", "verts"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["200", "g", "de", "roquette"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "de", "pois", "chiches"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "radis"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["500", "g", "de", "saumon"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "céleri"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "barquette", "de", "fraises"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "bouteille", "de", "jus", "d'orange"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["250", "g", "de", "boulgour"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "basilic"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "pâte", "brisée"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["4", "escalopes", "de", "poulet"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["3", "poivrons", "rouges"],
+		"labels": ["QUANTITY", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "pomme", "de", "terre", "grosse"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "carottes"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["300", "g", "de", "chocolat", "noir"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["2", "courgettes"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "de", "tomates", "pelées"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "paquet", "de", "lentilles", "corail"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "avocat", "mûr"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["500", "g", "de", "riz", "basmati"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "concombre"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "de", "maïs"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["200", "g", "de", "chorizo"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "bûche", "de", "chèvre"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "paquet", "de", "pâtes", "fusilli"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["500", "g", "de", "poitrine", "de", "porc"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["beurre", "1/2", "plaquette"],
+		"labels": ["INGREDIENT", "QUANTITY", "MEASUREMENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "de", "concentré", "de", "tomate"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "oignons"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "poivron", "rouge"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "aubergine"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "courgette"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["200", "g", "de", "riz"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "brique", "de", "lait", "de", "coco"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "cuillères", "à", "soupe", "de", "curry"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["4", "poulets", "découpés", "en", "morceaux"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "citron"],
+		"labels": ["QUANTITY", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "gousse", "d'ail"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "bouquet", "de", "coriandre"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "pot", "de", "yaourt", "nature"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "paquet", "de", "pâtes", "fusilli"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["500", "g", "de", "poitrine", "de", "porc"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "bûche", "de", "chèvre"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "filet", "d'agneau"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "potimarron", "moyen"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["2", "bottillons", "de", "radis", "noirs"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "brique", "de", "lait", "de", "chèvre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["250", "g", "de", "farine", "de", "sarrasin"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "barquette", "de", "myrtilles"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "cuillères à soupe", "d'huile d'olive"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte de conserve", "de", "soupe de tomate"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["3", "cuisses", "de", "canard"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["500", "ml", "de", "bouillon de légumes"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "feuilles", "de", "chou kale"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "filet", "de", "merlan"],
+		"labels": ["QUANTITY", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["200", "ml", "de", "lait de coco"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/4", "tasse", "de", "noix de macadamia", "hachées"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "pincée", "de", "piment d'espelette"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "tranches", "de", "jambon de parme"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/2", "cuillère à café", "de", "curcuma"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "persil plat"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "boîte", "de", "sardines à l'huile"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "cuillère à soupe", "de", "vinaigre balsamique"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1,5", "kg", "de", "pommes de terre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["3/4", "l", "de", "sauce tomate"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2", "tasses", "de", "farine", "T45"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1", "bouteille", "de", "vin", "rouge", "Bordeaux"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/4", "cup", "de", "pistaches", "concassées"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["50", "g", "de", "roquette"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["2,5", "tsp", "de", "sucre", "en", "poudre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1.5", "lb", "de", "filet", "mignon"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["3/4", "tasse", "de", "lait", "d'amande"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["2", "pincées", "de", "paprika", "fumé"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "botte", "de", "persil", "plat"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["2", "c. à soupe", "d'huile de noix de coco"],
+		"labels": ["QUANTITY", "MEASUREMENT", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/4", "tsp", "de", "cumin", "moulu"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["1", "tbsp", "de", "vinaigre", "de", "riz"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	},
+	{
+		"tokens": ["1/2", "tsp", "de", "curry", "en", "poudre"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "NONE"]
+	},
+	{
+		"tokens": ["5", "oz", "de", "pétoncles", "frais"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE"]
+	},
+	{
+		"tokens": ["2", "tbsp", "de", "pâte", "de", "tamarin"],
+		"labels": ["QUANTITY", "MEASUREMENT", "NONE", "INGREDIENT", "NONE", "INGREDIENT"]
+	}
+]

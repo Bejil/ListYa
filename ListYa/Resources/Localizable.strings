@@ -1,0 +1,364 @@
+/* 
+  Localizable.strings
+  ListYa
+
+  Created by BLIN Michael on 19/03/2023.
+  
+*/
+
+//MARK: - Notifications
+"notifications.action.dismiss" = "Annuler";
+"notifications.action.confirm" = "Consulter";
+"notifications.walkingDead.title" = "Vous n'avez rien oublié ? 🫢";
+"notifications.walkingDead.content" = "Ça fait longtemps qu'on ne vous a pas vu !";
+"notifications.welcome.title" = "Bienvenue 👋";
+"notifications.welcome.content" = "Créez, gérez et partagez vos listes !";
+
+//MARK: - Authorizations
+"authorizations.ask.alert.button" = "Je comprends";
+"authorizations.ask.alert.title" = "Demande d'autorisation";
+"authorizations.ask.alert.notifications" = "Les notifications sont utilisées pour programmer des rappels pour vos listes";
+"authorizations.denied.alert.button" = "Réglages";
+"authorizations.denied.alert.content" = "Rendez-vous dans les réglages pour activer l'autorisation";
+"authorizations.denied.alert.title" = "Autorisation demandée";
+
+//MARK: - CoreData
+"coreData.error.save" = "Une erreur est survenue lors de l'enregistrement";
+"coreData.error.delete" = "Une erreur est survenue lors de la suppression";
+"coreData.error.update" = "Une erreur est survenue lors de la mise à jour";
+
+//MARK: - Placeholder
+"placeholder.empty.title" = "Attention";
+"placeholder.empty.content" = "Il n'y a rien à afficher ici pour l'instant";
+"placeholder.error.title" = "Attention";
+"placeholder.error.button" = "Réessayer";
+"placeholder.loading.title" = "Chargement en cours...";
+"placeholder.loading.content" = "Veuillez patienter pendant le chargement";
+
+//MARK: - Alert
+"alert.cancel.button" = "Annuler";
+"alert.dismiss.button" = "Ok";
+"alert.error.title" = "Attention";
+"alert.loading.title" = "Chargement en cours...";
+"alert.loading.content" = "Veuillez patienter pendant le chargement";
+
+//MARK: - TabBar
+"tabBar.lists" = "Listes";
+"tabBar.inspirations" = "Inspirations";
+"tabBar.consumables" = "Éléments";
+"tabBar.account" = "Compte";
+
+//MARK: - Shortcuts
+"shortcuts.lists" = "Listes";
+"shortcuts.inspirations" = "Inspirations";
+"shortcuts.consumables" = "Éléments";
+"shortcuts.account" = "Compte";
+
+//MARK: - Onboarding
+"onboarding.placeholder.title" = "Bienvenue";
+"onboarding.placeholder.label" = "Bienvenue sur notre application de gestion de liste de courses ! Organisez vos courses de manière efficace et pratique avec notre application. Créez et gérez facilement vos listes de courses. Simplifiez votre expérience de shopping dès maintenant !";
+"onboarding.placeholder.signIn.button" = "Je me connecte";
+"onboarding.placeholder.signUp.button" = "Je crée un compte";
+"onboarding.signIn.title" = "Connectez-vous";
+"onboarding.signIn.label" = "Connectez-vous à votre compte et retrouver toutes vos listes en un clin d'oeil 😉";
+"onboarding.signIn.email.placeholder" = "Email";
+"onboarding.signIn.password.placeholder" = "Mot de passe";
+"onboarding.signIn.password.reset.button" = "Mot de passe oublié ?";
+"onboarding.signIn.password.reset.alert.title" = "Mot de passe oublié ?";
+"onboarding.signIn.password.reset.alert.content" = "Ça arrive à tout le monde. Entrez votre adresse, vous recevrez un email avec la marche à suivre 👍";
+"onboarding.signIn.password.reset.alert.email.placeholder" = "Email";
+"onboarding.signIn.password.reset.alert.button" = "Réinitialiser";
+"onboarding.signIn.password.reset.alert.success" = "Envoyé";
+"onboarding.signIn.button" = "Je me connecte";
+"onboarding.signIn.success.alert" = "Connecté";
+"onboarding.signUp.title" = "Créez votre compte";
+"onboarding.signUp.label" = "Créez votre compte pour retrouver toutes vos listes en un clin d'oeil 😉";
+"onboarding.signUp.email.placeholder" = "Email";
+"onboarding.signUp.password.placeholder" = "Mot de passe";
+"onboarding.signUp.button" = "Je crée mon compte";
+"onboarding.signUp.success.alert" = "Connecté";
+
+//MARK: - Account
+"account.title" = "Votre compte";
+"account.placeholder.title" = "Votre compte";
+"account.placeholder.label" = "Vous pouvez modifier les informations de votre compte";
+"account.inapp.removeAds" = "Supprimer les pubs";
+"account.signOut.button" = "Déconnexion";
+"account.signOut.alert.success" = "Déconnecté";
+"account.email.placeholder" = "Email";
+"account.password.placeholder" = "Mot de passe";
+"account.placeholder.button" = "Modifier";
+"account.reautenticate.update.alert.title" = "Confirmation";
+"account.reautenticate.update.alert.label" = "Pour modifier ces informations nous avons besoin de confirmer votre identité. Entrez votre mot de passe actuel.";
+"account.reautenticate.update.alert.password.placeholder" = "Mot de passe";
+"account.reautenticate.update.alert.button" = "Confirmer";
+"account.reautenticate.update.alert.error" = "Une erreur est survenue pendant la modification de vos informations";
+"account.reautenticate.update.alert.success" = "Modifié";
+"account.delete.button" = "Supprimer mon compte";
+"account.delete.alert.title" = "Suppression";
+"account.delete.alert.label" = "Attention cette action est irréversible. Toutes les informations et les données relatives à votre compte seront définitivement supprimées.";
+"account.delete.alert.button" = "Confirmer";
+"account.reautenticate.delete.alert.title" = "Confirmation";
+"account.reautenticate.delete.alert.label" = "Pour supprimer votre compte nous avons besoin de confirmer votre identité. Entrez votre mot de passe actuel.";
+"account.reautenticate.delete.alert.password.placeholder" = "Mot de passe";
+"account.reautenticate.delete.alert.button" = "Confirmer";
+"account.reautenticate.delete.alert.success" = "Supprimé";
+"account.displayName.placeholder" = "Votre pseudo";
+"account.displayName.alert.title" = "Pseudo";
+"account.displayName.alert.label" = "Personnalisez votre nom à l'écran. Ce dernier sera visible par les autres utilisateurs, notamment lors des partages de listes.";
+"account.displayName.alert.placeholder" = "Votre pseudo";
+"account.displayName.alert.button" = "Valider";
+"account.displayName.alert.success" = "Modifié";
+"account.picture.button" = "Modifier";
+"account.picture.alert.title" = "Photo de profil";
+"account.picture.alert.label" = "Votre photo de profil sera notamlment utilisée lors du partage des listes.";
+"account.picture.alert.library" = "Bibliothèque";
+"account.picture.alert.camera" = "Appareil photo";
+
+//MARK: - User
+"user.passwordValidation.characters" = "Au moins 8 caractères";
+"user.passwordValidation.lowercase" = "Au moins une lettre minuscule";
+"user.passwordValidation.uppercase" = "Au moins une lettre majuscule";
+"user.passwordValidation.special" = "Au moins un caractère spécial";
+"user.passwordValidation.number" = "Au moins un chiffre";
+
+//MARK: - Lists
+"lists.title" = "Vos listes";
+"lists.placeholder.label" = "Vous n'avez aucune liste pour le moment. Lancez-vous en créant votre première liste dès maintenant !";
+"lists.create.button" = "Créer une nouvelle liste";
+"lists.order.error" = "Une erreur s'est produite pendant la réorganisation de vos listes";
+"lists.title.suggestions" = "Nos recommandations";
+"lists.title.unchecked" = "En cours";
+"lists.title.checked" = "Complètes";
+"lists.custom.tip.pin.title" = "Listes épinglées";
+"lists.custom.tip.pin.content" = "Épinglez vos listes favorites ou celles que vous utilisez le plus pour toujours pouvoir y avoir accès rapidement";
+"lists.custom.tip.suggestions.title" = "Nos recommandations";
+"lists.custom.tip.suggestions.content" = "Découvrez une liste de recommandations sur mesure basée sur vos éléments les plus utilisés ces derniers temps";
+"lists.inspirations.favorites.action" = "Favoris";
+"lists.inspirations.favorites.title" = "Favoris";
+"lists.inspirations.tip.favorite.title" = "Inspirations favorites";
+"lists.inspirations.tip.favorite.content" = "Mettez vos inspirations préférées en favoris pour toujours pouvoir y avoir accès rapidement";
+"lists.inspirations.tip.favorite.add.success" = "Ajouté";
+"lists.inspirations.tip.favorite.add.error" = "Une erreur s'est produite pendant la mise en favoris";
+"lists.inspirations.tip.favorite.delete.success" = "Supprimé";
+"lists.inspirations.tip.favorite.delete.error" = "Une erreur s'est produite pendant la suppression des favoris";
+"lists.inspirations.vote.max" = "999+";
+"lists.inspirations.sort.button" = "Trier";
+"lists.inspirations.sort.title" = "Trier par";
+"lists.inspirations.sort.creationDate" = "Date de création";
+"lists.inspirations.sort.style" = "Type";
+"lists.inspirations.sort.diet" = "Régime";
+"lists.inspirations.sort.votes" = "Votes";
+"lists.inspirations.sort.favorites" = "Favoris";
+
+//MARK: - List
+"list.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
+"list.description.placeholder.button" = "Écrire une description";
+"list.description.picture.button" = "Ajouter une photo";
+"list.description.picture.alert.title" = "Photo";
+"list.description.picture.alert.content" = "Ajoutez une photo à cette liste pour l'illustrer ou en montrer le résultat";
+"list.description.picture.alert.library" = "Bibliothèque";
+"list.description.picture.alert.camera" = "Appareil photo";
+"list.description.confirm.button" = "Ok";
+"list.edit.selectAll.button" = "Tout";
+"list.edit.selectNone.button" = "Aucun";
+"list.placeholder.label" = "Votre liste est vide pour le moment. Lancez-vous en ajoutant votre premier élément dès maintenant !";
+"list.placeholder.add.button" = "Ajouter un élément";
+"list.placeholder.speech.button" = "Reconnaissance vocale";
+"list.placeholder.ocr.button" = "Reconnaissance de texte";
+"list.placeholder.button" = "Ajouter un élément";
+"list.consumables.label" = "éléments";
+"list.completion.label" = "Complète à";
+"list.unchecked.label.single" = "élément restant";
+"list.unchecked.label.multiple" = "éléments restants";
+"list.suggestions.emoji" = "👍";
+"list.suggestions.name" = "Souvent ajoutés";
+"list.lock.action" = "Verrouiller";
+"list.unlock.action" = "Déverrouiller";
+"list.lock.succes.alert" = "Verrouillé";
+"list.unlock.succes.alert" = "Déverrouillé";
+"list.settings.button" = "Actions";
+"list.reminder.action" = "Rappel";
+"list.reminder.action.on" = "Rappel (activé)";
+"list.reminder.notification.content" = "N'oubliez pas de compléter votre liste !";
+"list.lastConsultation.notification.content" = "Votre liste n'est pas complète !";
+"list.edit.button" = "Modifier";
+"list.delete.button" = "Supprimer";
+"list.delete.action" = "Supprimer";
+"list.pin.on.action" = "Épingler";
+"list.pin.off.action" = "Détacher";
+"list.pin.on.succes" = "Épinglé";
+"list.pin.off.success" = "Détaché";
+"list.export.action" = "Exporter";
+"list.publish.action" = "Publier";
+"list.publish.alert.title" = "Publication";
+"list.publish.alert.content.0" = "En tant qu'administrateur de l'application vous êtes sur le point de publier cette liste dans les inspirations.";
+"list.publish.alert.content.1" = "Êtes-vous certain de vouloir continuer ?";
+"list.publish.alert.content.2" = "Vous pourrez toujours la modifier ou la supprimer depuis la section inspirations.";
+"list.publish.alert.tag" = "Type de plat";
+"list.publish.alert.diet" = "Type de régime";
+"list.publish.alert.button" = "Publier";
+"list.publish.alert.success" = "Publiée";
+"list.share.action" = "Partager";
+"list.edit.action" = "Modifier";
+"list.quantity.action.on" = "Afficher les quantités";
+"list.quantity.action.off" = "Masquer les quantités";
+"list.creationDate.default" = "Créée le";
+"list.creationDate.ago" = "Créée il y a";
+"list.creationDate.hour" = " heure";
+"list.creationDate.minute" = " minute";
+"list.creationDate.second" = " seconde";
+"list.creationDate.day" = " jour";
+"list.creationDate.multiple" = "s";
+"list.alert.create.title" = "Créer une liste";
+"list.alert.create.label" = "Nommez votre liste pour une organisation optimale de vos courses !";
+"list.alert.create.emoji.search.placeholder" = "Rechercher";
+"list.alert.create.emoji.search.results" = "Résultats";
+"list.alert.create.emoji.search.empty" = "Aucun résultats";
+"list.alert.create.emoji.random" = "Aléatoire";
+"list.alert.create.emoji.section.0" = "Smileys et émotions";
+"list.alert.create.emoji.section.1" = "Personnes et corps";
+"list.alert.create.emoji.section.2" = "Animaux et nature";
+"list.alert.create.emoji.section.3" = "Nourriture et boisson";
+"list.alert.create.emoji.section.4" = "Voyages et lieux";
+"list.alert.create.emoji.section.5" = "Activités";
+"list.alert.create.emoji.section.6" = "Objets";
+"list.alert.create.emoji.section.7" = "Symboles";
+"list.alert.create.emoji.section.8" = "Drapeaux";
+"list.alert.create.textField.placeholder" = "Nom de la liste";
+"list.alert.create.button" = "Valider";
+"list.alert.create.success.alert" = "Créée";
+"list.alert.edit.title" = "Modifier";
+"list.alert.edit.success.alert" = "Modifié";
+"list.alert.delete.label" = "Souhaitez-vous supprimer cette liste ?\nAttention, cette opération est définitive.";
+"list.alert.delete.button" = "Supprimer";
+"list.alert.delete.success.alert" = "Supprimé";
+"list.alert.reminder.label" = "Quand souhaitez-vous programmer un rappel pour cette liste ?";
+"list.alert.reminder.date.button" = "Programmer...";
+"list.alert.reminder.date.5min" = "5 minutes";
+"list.alert.reminder.date.15min" = "15 minutes";
+"list.alert.reminder.date.1h" = "1 heure";
+"list.alert.reminder.date.1d" = "24 heures";
+"list.alert.reminder.date.label" = "Date :";
+"list.alert.reminder.button" = "Programmer";
+"list.alert.reminder.on.success.alert" = "Programmé";
+"list.alert.reminder.on.label" = "Un rappel est déjà programmé";
+"list.alert.reminder.on.button" = "Déprogrammer";
+"list.alert.reminder.off.success.alert" = "Déprogrammé";
+"list.alert.fill.alert.title" = "Félicitations";
+"list.alert.fill.alert.emoji" = "👏";
+"list.alert.fill.alert.content" = "Vous en avez fini avec cette liste !";
+"list.copy.success.alert" = "Copié";
+"list.add.success.alert" = "Ajouté";
+"list.share.alert.title" = "Partager";
+"list.share.alert.content" = "Avant de partager cette liste, assurez vous que votre destinataire dispose lui aussi de l'application.";
+"list.share.alert.synch" = "Voulez-vous synchroniser cette liste ? Toutes les modifications seront répercutées chez les autres et vice et versa";
+"list.share.alert.button" = "Partager";
+"list.share.list.alert.title" = "Partages";
+"list.share.list.alert.content" = "Vous pouvez modifier la liste des personnes à qui vous avez partagé cette liste";
+"list.import.alert.title" = "Félicitations";
+"list.import.error.content" = "Une erreur est survenue pendant la récupération de la liste. Cette liste a déjà été ajoutée ou vous essayez peut-être de vous partager une de votre liste...";
+"list.import.alert.content" = "La nouvelle liste a été importée avec succès";
+"list.share.delete.alert" = "Vous avez été retiré de cette liste par son propriétaire";
+"list.settings.edit" = "Modifier";
+"list.settings.lock.on" = "Verouiller";
+"list.settings.lock.on.success" = "Verouillé";
+"list.settings.lock.off" = "Dévérouiller";
+"list.settings.lock.off.success" = "Dévérouillé";
+
+//MARK: - Consumables
+"consumables.create.button" = "Créer un nouvel élément";
+"consumables.title" = "Vos éléments";
+"consumables.placeholder.label" = "Vous n'avez aucun élément pour le moment. Lancez-vous en créant votre premièr élément dès maintenant !";
+"consumables.edit.selectAll.button" = "Tout";
+"consumables.edit.selectNone.button" = "Aucun";
+"consumables.delete.error" = "Une erreur s'est produite pendant la suppression";
+
+//MARK: - Consumable
+"consumable.alert.copy.title" = "Ajouter à...";
+"consumable.alert.copy.content" = "Sélectionnez la liste à laquelle vous voulez ajouter ces éléments";
+"consumable.alert.delete.label" = "Souhaitez-vous supprimer ce ou ces éléments ?\nAttention, cette opération est définitive.";
+"consumable.alert.delete.button" = "Supprimer";
+"consumable.alert.delete.success.alert" = "Supprimé";
+"consumable.create.button" = "Ajouter un élément";
+"consumable.status.checked.label" = "Terminés";
+"consumable.status.unchecked.label" = "En cours";
+"consumable.delete.action" = "Supprimer";
+"consumable.rename.action" = "Renommer";
+"consumable.copy.action" = "Copier";
+"consumable.alert.add.title" = "Ajouter";
+"consumable.alert.add.label" = "Créez ou ajoutez un élément parmi la liste de vos éléments les plus utilisés";
+"consumable.alert.add.textField.placeholder" = "Rechercher ou créer un élément";
+"consumable.alert.add.already.alert" = "Déjà présent";
+"consumable.alert.add.success.alert" = "Ajouté";
+"consumable.alert.copy.success.alert" = "Copié";
+"consumable.alert.add.button" = "Ajouter";
+"consumable.alert.rename.title" = "Renommer";
+"consumable.alert.rename.textField.placeholder" = "Nom de l'élément'";
+"consumable.alert.rename.button" = "Valider";
+"consumable.alert.rename.success.alert" = "Modifié";
+"consumable.quantity.stepper.placeholder" = "Quantité";
+"consumable.quantity.stepper.button" = "OK";
+"consumable.quantity.stepper.units" = "Unités";
+"consumable.delete.success.alert" = "Supprimé";
+"consumable.update.success.alert" = "Modifié";
+"consumable.order.error" = "Une erreur s'est produite pendant la réorganisation de vos éléments";
+
+//MARK: - Speech
+"speech.placeholder.title" = "Reconnaissance vocale";
+"speech.placeholder.label" = "Ne perdez plus de temps à écrire ! Parlez et ajoutez rapidement tous les éléments à votre liste pour une expérience fluide et efficace.";
+"speech.placeholder.button" = "Valider";
+"speech.error.unavailable" = "La reconnaissance vocale n'est actuellement pas disponible.";
+"speech.error.unsupported" = "La reconnaissance vocale n'est pas supportée pour votre langue.";
+
+//MARK: - OCR
+"ocr.placeholder.title" = "Reconaissance de texte";
+"ocr.placeholder.label" = "Si vous avez une liste sous les yeux ne perdez pas de temps à la recopier. Prenez-la en photo et recadrez sur la liste.";
+"ocr.placeholder.camera.button" = "Appareil photo";
+"ocr.placeholder.library.button" = "Bibliothèque de photos";
+"ocr.placeholder.button" = "Valider";
+"ocr.error.empty" = "Aucun texte n'a été detecté";
+"ocr.crop.alert.title" = "Recadrage";
+"ocr.crop.alert.content" = "Voulez-vous recadrer l'image pour bien centrer le texte désiré ?";
+"ocr.crop.alert.button" = "Oui";
+"ocr.loading.title" = "Alayse en cours";
+"ocr.empty.error" = "Aucun élément n'a été trouvé dans cette photo";
+
+//MARK: - Inspirations
+"inspirations.title" = "Inspirations";
+"inspirations.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
+"inspirations.copy.button" = "Copier";
+"inspirations.add.button" = "Ajouter à...";
+"list.tag.style.name.starter" = "Entrée";
+"list.tag.style.name.dish" = "Plat";
+"list.tag.style.name.dessert" = "Dessert";
+"list.tag.style.name.misc" = "Divers";
+"list.diet.style.name.vegetarian" = "Végétarien";
+"list.diet.style.name.vegan" = "Végétalien";
+"list.diet.style.name.flexitarian" = "Flexitarien";
+"list.diet.style.name.pescetarian" = "Pescétarien";
+"list.diet.style.name.rawFood" = "Crudivore";
+"list.diet.style.name.glutenFree" = "Sans gluten";
+"list.diet.style.name.lactoseFree" = "Sans lactose";
+
+//MARK: - Search
+"search.title" = "Rechercher";
+"search.textField.placeholder" = "Rechercher...";
+
+//MARK: - InApp
+"inApp.removeAds.tip.title" = "Dites adieu aux publicités et soutenez notre application !";
+"inApp.removeAds.tip.content" = "Éliminez toutes les publicités gênantes de notre application. Profitez d'une expérience fluide et sans interruptions. Votre achat soutient directement notre développement et nous permet d'ajouter de nouvelles fonctionnalités. Ensemble, améliorons votre expérience !";
+"inApp.removeAds.tip.button" = "Soutenir l'application";
+"inApp.removeAds.alert.button.buy" = "Confirmer";
+"inApp.removeAds.buy.alert.success.alert.title" = "Felicitations";
+"inApp.removeAds.buy.alert.success.alert.label" = "L'achat a bien été effectué";
+"inApp.removeAds.buy.alert.error.alert.label" = "Une erreur s'est produite pendant l'achat";
+"inApp.removeAds.restore.alert.success.alert.title" = "Felicitations";
+"inApp.removeAds.restore.alert.success.alert.label" = "L'achat a bien été restauré";
+"inApp.removeAds.restore.alert.error.alert.label" = "Une erreur s'est produite pendant la restauration de l'achat.\nIl se peut que vous n'ayez jamais acheter ce produit auparavant";
+"inApp.removeAds.alert.button.restore" = "Restaurer l'achat";
+
+//MARK: - Share
+"share.tip.title" = "Partager l'application";
+"share.tip.content" = "Partagez l'application avec vos proches et créez des listes ensemble !";
+"share.tip.button" = "Partager";

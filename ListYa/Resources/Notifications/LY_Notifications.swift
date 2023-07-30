@@ -1,0 +1,167 @@
+//
+//  LY_Notifications.swift
+//  ListYa
+//
+//  Created by BLIN Michael on 24/06/2022.
+//
+
+import Foundation
+import UIKit
+import UserNotifications
+
+public class LY_Notifications : NSObject {
+	
+	public enum Identifiers:String {
+		
+		case ListLastConsultation = "notificationsListLastConsultation"
+		case WalkingDead = "notificationsWalkingDead"
+	}
+	
+	static let shared:LY_Notifications = .init()
+	private var notificationCenter:UNUserNotificationCenter = .current()
+	
+	public override init() {
+		
+		super.init()
+		
+		notificationCenter.delegate = self
+		notificationCenter.setNotificationCategories(UNNotificationCategory.all)
+	}
+	
+	public func check(withCapping capping:Bool = false, andCompletion completion:((Error?)->Void)? = nil) {
+		
+		if capping {
+			
+			if let date = UserDefaults.get(.notifications) as? Date {
+				
+				let calendar = Calendar.current
+				let date1 = calendar.startOfDay(for: date)
+				let date2 = calendar.startOfDay(for: Date())
+				
+				let components = calendar.dateComponents([.day], from: date1, to: date2)
+				
+				if let day = components.day, day > 2  {
+					
+					check(withCapping:false, andCompletion:completion)
+				}
+			}
+			else{
+				
+				check(withCapping:false, andCompletion:completion)
+			}
+			
+			UserDefaults.set(Date(), .notifications)
+		}
+		else{
+			
+			LY_Authorizations.shared.askIfNeeded(.notifications) { _ in
+				
+				completion?(nil)
+			}
+		}
+	}
+	
+	public func requestAuthorization(_ completion:((Bool)->Void)?) {
+		
+		notificationCenter.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+			
+			DispatchQueue.main.async {
+				
+				let status = granted && error == nil
+				
+				completion?(status)
+			}
+		}
+	}
+	
+	public func manageNotification(with category:String?, _ action:String?, and userInfo:[AnyHashable : Any]?) {
+		
+		if action != UNNotificationAction.Identifiers.Dismiss.rawValue {
+			
+			LY_UrlScheme.manage(category: category, userInfo: userInfo)
+		}
+	}
+	
+	public func isScheduled(_ identifier:String?, _ completion:((Bool)->Void)?) {
+		
+		notificationCenter.getPendingNotificationRequests { requests in
+			
+			DispatchQueue.main.async {
+				
+				completion?(requests.contains(where: { $0.identifier == identifier }))
+			}
+		}
+	}
+	
+	public func schedule(_ request:UNNotificationRequest) {
+		
+		cancel(request.identifier)
+		notificationCenter.add(request) { error in
+			
+			if let error = error {
+				
+				LY_Alert_Controller.present(error)
+			}
+		}
+	}
+	
+	public func cancelAll() {
+		
+		notificationCenter.removeAllPendingNotificationRequests()
+	}
+	
+	public func cancel(_ identifier:String?) {
+		
+		if let identifier = identifier {
+			
+			notificationCenter.removePendingNotificationRequests(withIdentifiers: [identifier])
+		}
+	}
+	
+	public func scheduleWalkingDead() {
+		
+		let content:UNMutableNotificationContent = .init()
+		content.title = String(key: "notifications.walkingDead.title")
+		content.body = String(key: "notifications.walkingDead.content")
+		content.sound = UNNotificationSound.default
+		content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+		
+		let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (2*24*60*60), repeats: false)
+		
+		let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.WalkingDead.rawValue, content: content, trigger: trigger)
+		schedule(request)
+	}
+	
+	public func scheduleWelcome() {
+		
+		let content:UNMutableNotificationContent = .init()
+		content.title = String(key: "notifications.welcome.title")
+		content.body = String(key: "notifications.welcome.content")
+		content.sound = UNNotificationSound.default
+		content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+		
+		let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
+		
+		let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.WalkingDead.rawValue, content: content, trigger: trigger)
+		schedule(request)
+	}
+}
+
+extension LY_Notifications : UNUserNotificationCenterDelegate {
+	
+	public func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+		
+		completionHandler([.banner, .list, .sound, .badge])
+	}
+	
+	public func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+		
+		let categoryIdentifier = response.notification.request.content.categoryIdentifier
+		let actionIdentifier = response.actionIdentifier
+		let userInfo = response.notification.request.content.userInfo
+		
+		manageNotification(with: categoryIdentifier, actionIdentifier, and: userInfo)
+		
+		completionHandler()
+	}
+}
