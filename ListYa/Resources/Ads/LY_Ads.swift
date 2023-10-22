@@ -49,6 +49,10 @@ public class LY_Ads : NSObject {
 	private var adReward:GADAdReward?
 	private var adRewardCompletion:(()->Void)?
 	private var rewardedInterstitialAd:GADRewardedInterstitialAd?
+	private var shouldDisplayAd:Bool {
+		
+		return !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) && !(LY_User.current?.isAdmin ?? false)
+	}
 	
 	public func start() {
 		
@@ -63,7 +67,7 @@ public class LY_Ads : NSObject {
 	
 	public func presentAppOpening() {
 		
-		if !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) {
+		if shouldDisplayAd {
 			
 			GADAppOpenAd.load(withAdUnitID: Identifiers.FullScreen.AppOpening, request: GADRequest()) { ad, error in
 				
@@ -79,7 +83,7 @@ public class LY_Ads : NSObject {
 	
 	public func presentInterstitial(_ identifier:String) {
 		
-		if !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) {
+		if shouldDisplayAd {
 			
 			GADInterstitialAd.load(withAdUnitID:identifier, request: GADRequest(), completionHandler: { [weak self] ad, _ in
 				
@@ -93,7 +97,7 @@ public class LY_Ads : NSObject {
 		
 		adRewardCompletion = completion
 		
-		if !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) {
+		if shouldDisplayAd {
 			
 			GADRewardedInterstitialAd.load(withAdUnitID: identifier, request: GADRequest()) { [weak self] ad, error in
 				
@@ -124,7 +128,7 @@ public class LY_Ads : NSObject {
 	
 	public func presentBanner(_ identifier:String, _ rootViewController:UIViewController) -> GADBannerView? {
 		
-		if !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) {
+		if shouldDisplayAd {
 			
 			let bannerView:GADBannerView = .init(adSize: GADAdSizeBanner)
 			bannerView.adUnitID = identifier
