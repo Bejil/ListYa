@@ -50,7 +50,7 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		button.style = .transparent
 		button.snp.removeConstraints()
 		button.showTouchEffect = false
-		button.image = UIImage(systemName: "arrow.down.square")?.applyingSymbolConfiguration(.init(scale: .small))
+		button.image = UIImage(systemName: "arrow.up.square")?.applyingSymbolConfiguration(.init(scale: .small))
 		button.configuration?.contentInsets = .init(horizontal: UI.Margins/2, vertical: UI.Margins/3)
 		$0.customView = button
 		return $0
