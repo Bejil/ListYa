@@ -17,6 +17,7 @@
 		D404D7D12A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D02A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift */; };
 		D404D7D32A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */; };
 		D40E70022AE6B10B006ECAFD /* LY_ImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */; };
+		D40E70042AE71812006ECAFD /* LY_List_Suggestions_Tip_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */; };
 		D4501EF329D85A65006241C5 /* LY_TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EF229D85A65006241C5 /* LY_TabBarController.swift */; };
 		D4501EFD29DABB2D006241C5 /* LY_UrlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */; };
 		D4501F0029DABDBD006241C5 /* UNNotificationAction_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */; };
@@ -157,6 +158,7 @@
 		D404D7D02A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Account_DisplayName_AlertController.swift; sourceTree = "<group>"; };
 		D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Custom_Share_AlertController.swift; sourceTree = "<group>"; };
 		D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_ImageView.swift; sourceTree = "<group>"; };
+		D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Suggestions_Tip_View.swift; sourceTree = "<group>"; };
 		D4501EF229D85A65006241C5 /* LY_TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TabBarController.swift; sourceTree = "<group>"; };
 		D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_UrlScheme.swift; sourceTree = "<group>"; };
 		D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UNNotificationAction_Extension.swift; sourceTree = "<group>"; };
@@ -320,6 +322,7 @@
 		D404D7AF2A17794200F9273B /* Suggestions */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */,
 				D404D7B22A17797B00F9273B /* Consumable */,
 			);
 			path = Suggestions;
@@ -1110,6 +1113,7 @@
 				D4B6F73E2A0F576E00DC3144 /* LY_List_Inspiration_TableViewCell.swift in Sources */,
 				D4732CB129CB19440071053C /* LY_List_Custom_Consumable_Stepper.swift in Sources */,
 				D4CA848529CB3436002706C2 /* LY_SegmentedControl.swift in Sources */,
+				D40E70042AE71812006ECAFD /* LY_List_Suggestions_Tip_View.swift in Sources */,
 				D4FE153A29E70822003BF664 /* Notification_Name_Extension.swift in Sources */,
 				D4C5381A2A1C030700F4B625 /* LY_List_Custom_Share_TableViewCell.swift in Sources */,
 				D486944829C74F9F00285AD6 /* LY_Alert_Controller.swift in Sources */,

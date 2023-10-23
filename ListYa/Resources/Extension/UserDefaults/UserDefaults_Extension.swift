@@ -13,6 +13,7 @@ extension UserDefaults {
 		
 		case notifications = "notifications"
 		case listCustomPin = "listCustomPin"
+		case listSuggestions = "listSuggestions"
 		case listInspirationsFavorite = "listInspirationsFavorite"
 		case inAppRemoveAds = "inAppRemoveAds"
 		case shareApp = "shareApp"

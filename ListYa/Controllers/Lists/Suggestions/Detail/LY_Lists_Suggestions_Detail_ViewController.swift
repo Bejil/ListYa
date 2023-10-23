@@ -116,6 +116,13 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 		tableView.allowsSelection = false
 		tableView.allowsMultipleSelectionDuringEditing = true
 		
+		let tableHeaderView:LY_List_Suggestions_Tip_View = .init()
+		
+		if !tableHeaderView.state {
+			
+			tableView.headerView = tableHeaderView
+		}
+		
 		descriptionView.isHidden = true
 		
 		let addButton:LY_Button = .init(String(key: "inspirations.add.button")) { [weak self] button in
