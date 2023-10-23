@@ -993,7 +993,16 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 		
-		return list?.consumables.filter({ $0.status?.rawValue ?? 0 == section }).count ?? 0
+		if section == 0 {
+			
+			return list?.consumables.unchecked?.count ?? 0
+		}
+		else if section == 1 {
+			
+			return list?.consumables.checked?.count ?? 0
+		}
+		
+		return 0
 	}
 	
 	public override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -1001,7 +1010,16 @@ extension LY_Lists_Custom_Detail_ViewController {
 		if let cell = super.tableView(tableView, cellForRowAt: indexPath) as? LY_List_Custom_Consumable_TableViewCell {
 			
 			cell.list = list
-			cell.consumable = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section }).sorted(by: { $0.order ?? 0 < $1.order ?? 0 })[indexPath.row]
+			
+			if indexPath.section == 0 {
+				
+				cell.consumable = list?.consumables.unchecked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })[indexPath.row]
+			}
+			else if indexPath.section == 1 {
+				
+				cell.consumable = list?.consumables.checked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })[indexPath.row]
+			}
+			
 			cell.renameHandler = { [weak self] consumable in
 				
 				let alertController:LY_Alert_Controller = .init()
@@ -1234,7 +1252,17 @@ extension LY_Lists_Custom_Detail_ViewController {
 		
 		if !isEditing {
 			
-			let consumable = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section }).sorted(by: { $0.order ?? 0 < $1.order ?? 0 })[indexPath.row]
+			var consumable:LY_List.Consumable?
+			
+			if indexPath.section == 0 {
+				
+				consumable = list?.consumables.unchecked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })[indexPath.row]
+			}
+			else if indexPath.section == 1 {
+				
+				consumable = list?.consumables.checked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })[indexPath.row]
+			}
+			
 			let status = consumable?.status ?? .Unchecked
 			consumable?.status = status == .Unchecked ? .Checked : .Unchecked
 			list?.updateCustom({ [weak self] error in
@@ -1300,7 +1328,16 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
 		
-		var consumables = list?.consumables.filter({ $0.status?.rawValue ?? 0 == sourceIndexPath.section }).sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+		var consumables:[LY_List.Consumable]?
+		
+		if sourceIndexPath.section == 0 {
+			
+			consumables = list?.consumables.unchecked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+		}
+		else if sourceIndexPath.section == 1 {
+			
+			consumables = list?.consumables.checked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+		}
 		
 		if let consumable = consumables?[sourceIndexPath.row] {
 			
@@ -1321,7 +1358,16 @@ extension LY_Lists_Custom_Detail_ViewController : UITableViewDragDelegate {
 	
 	public func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
 		
-		let consumables = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section }).sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+		var consumables:[LY_List.Consumable]?
+		
+		if indexPath.section == 0 {
+			
+			consumables = list?.consumables.unchecked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+		}
+		else if indexPath.section == 1 {
+			
+			consumables = list?.consumables.checked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+		}
 		
 		let dragItem = UIDragItem(itemProvider: NSItemProvider())
 		dragItem.localObject = consumables?[indexPath.row]
@@ -1332,7 +1378,16 @@ extension LY_Lists_Custom_Detail_ViewController : UITableViewDragDelegate {
 		
 		if let sourceIndexPath = coordinator.items.first?.sourceIndexPath, let destinationIndexPath = coordinator.destinationIndexPath {
 			
-			var consumables = list?.consumables.filter({ $0.status?.rawValue ?? 0 == sourceIndexPath.section }).sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+			var consumables:[LY_List.Consumable]?
+			
+			if sourceIndexPath.section == 0 {
+				
+				consumables = list?.consumables.unchecked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+			}
+			else if sourceIndexPath.section == 1 {
+				
+				consumables = list?.consumables.checked?.sorted(by: { $0.order ?? 0 < $1.order ?? 0 })
+			}
 			
 			if let consumable = consumables?[sourceIndexPath.row] {
 				
