@@ -31,7 +31,7 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 			}),
 			UIAction(title: String(key: "inspirations.sort.modificationDate"), handler: { [weak self] _ in
 				
-				self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.modificationDate > $1.modificationDate }) ?? []
+				self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.modificationDate ?? $0.creationDate > $1.modificationDate ?? $1.creationDate }) ?? []
 				self?.tableView.reloadData()
 			}),
 			UIAction(title: String(key: "inspirations.sort.alphabetical"), handler: { [weak self] _ in

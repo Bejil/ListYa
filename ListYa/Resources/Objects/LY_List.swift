@@ -52,7 +52,7 @@ public class LY_List : Codable, Equatable {
 		public var quantity:Double?
 		public var unit:Unit?
 		public var creationDate:Date = .init()
-		public var modificationDate:Date = .init()
+		public var modificationDate:Date?
 		public var order:Int?
 		public var usageCount:Int?
 	}
@@ -618,7 +618,7 @@ extension LY_List.Consumable {
 	
 	public static var mostUsed:[LY_List.Consumable]? {
 		
-		return LY_User.current?.consumables.sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 })
+		return Array(LY_User.current?.consumables.sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }).prefix(25) ?? [])
 	}
 }
 

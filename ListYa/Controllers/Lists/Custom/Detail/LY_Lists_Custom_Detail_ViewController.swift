@@ -487,12 +487,16 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				
 				if let userConsumable = LY_User.current?.consumables.first(where: { $0 == consumable }) {
 					
-					userConsumable.usageCount = (userConsumable.usageCount ?? 1) + 1
+					userConsumable.usageCount = (userConsumable.usageCount ?? 0) + 1
 					userConsumable.modificationDate = .init()
 				}
 				else {
 					
-					LY_User.current?.consumables.append(consumable)
+					let userConsumable:LY_List.Consumable = .init()
+					userConsumable.name = consumable.name
+					userConsumable.usageCount = 1
+					userConsumable.modificationDate = .init()
+					LY_User.current?.consumables.append(userConsumable)
 				}
 				
 				LY_User.current?.update(nil)
