@@ -33,6 +33,12 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 				descriptionLabel.text = String(key: "inspirations.description.placeholder")
 				descriptionLabel.textColor = Colors.Content.Text.withAlphaComponent(0.5)
 			}
+			
+			if let pictureUrl = list?.pictureUrl, descriptionImageView.url == nil {
+				
+				descriptionImageView.url = pictureUrl
+				descriptionImageView.contentMode = .scaleAspectFill
+			}
 		}
 	}
 	private lazy var exportBarButtonItem:UIBarButtonItem = {
@@ -65,16 +71,22 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		return $0
 		
 	}(LY_Label())
+	private lazy var descriptionImageView:LY_ImageView = {
+		
+		$0.contentMode = .scaleAspectFit
+		$0.tintColor = Colors.Content.Text.withAlphaComponent(0.5)
+		$0.layer.cornerRadius = (2.5*UI.Margins)/2.5
+		$0.layer.masksToBounds = true
+		$0.snp.makeConstraints { make in
+			make.width.equalTo(5*UI.Margins)
+			make.height.equalTo(3*UI.Margins)
+		}
+		return $0
+		
+	}(LY_ImageView(image: UIImage(systemName: "text.below.photo.fill")))
 	public lazy var descriptionView:UIView = {
 		
-		let imageView:UIImageView = .init(image: UIImage(systemName: "text.alignleft"))
-		imageView.tintColor = Colors.Content.Text.withAlphaComponent(0.75)
-		imageView.contentMode = .scaleAspectFit
-		imageView.snp.makeConstraints { make in
-			make.size.equalTo(1.5*UI.Margins)
-		}
-		
-		let stackView:UIStackView = .init(arrangedSubviews: [imageView,descriptionLabel])
+		let stackView:UIStackView = .init(arrangedSubviews: [descriptionLabel,descriptionImageView])
 		stackView.addLine(position: .top)
 		stackView.axis = .horizontal
 		stackView.alignment = .center

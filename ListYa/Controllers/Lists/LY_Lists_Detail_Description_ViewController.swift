@@ -8,7 +8,6 @@
 import Foundation
 import UIKit
 import Alamofire
-import AlamofireImage
 
 public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 	
@@ -17,30 +16,11 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		didSet {
 			
 			navigationItem.title = list?.fullName
-			
-			if let pictureUrl = list?.pictureUrl {
-				
-				imageView.isHidden = false
-			
-				imageView.showLoadingIndicatorView()
-				
-				AF.request(pictureUrl).responseImage { [weak self] response in
-					
-					self?.imageView.dismissLoadingIndicatorView()
-					
-					if let image = response.value {
-						
-						self?.imageView.image = image
-					}
-				}
-			}
-			else {
-				
-				imageView.isHidden = true
-			}
+			imageView.url = list?.pictureUrl
+			imageView.isHidden = imageView.url?.isEmpty ?? true
 		}
 	}
-	public lazy var imageView:UIImageView = {
+	public lazy var imageView:LY_ImageView = {
 		
 		$0.contentMode = .scaleAspectFill
 		$0.layer.masksToBounds = true
@@ -51,7 +31,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		}
 		return $0
 		
-	}(UIImageView())
+	}(LY_ImageView())
 	
 	public override func loadView() {
 		

@@ -7,8 +7,6 @@
 
 import Foundation
 import UIKit
-import Alamofire
-import AlamofireImage
 
 public class LY_Account_ViewController : LY_ViewController {
 	
@@ -37,7 +35,7 @@ public class LY_Account_ViewController : LY_ViewController {
 		return $0
 		
 	}(UIView())
-	private lazy var profilePictureImageView:UIImageView = {
+	private lazy var profilePictureImageView:LY_ImageView = {
 		
 		$0.contentMode = .scaleAspectFill
 		$0.clipsToBounds = true
@@ -97,7 +95,7 @@ public class LY_Account_ViewController : LY_ViewController {
 		}
 		return $0
 		
-	}(UIImageView(image: UIImage(named: "placeholder_profile")))
+	}(LY_ImageView(image: UIImage(named: "placeholder_profile")))
 	private var displayNameDidChange:Bool = false
 	private lazy var displayNameTextField:LY_TextField = {
 		
@@ -468,21 +466,7 @@ public class LY_Account_ViewController : LY_ViewController {
 		LY_User.get(LY_Account.shared.user?.uid) { [weak self] user, _ in
 			
 			self?.profilePictureImageView.dismissLoadingIndicatorView()
-			
-			if let pictureUrl = user?.pictureUrl {
-				
-				self?.profilePictureImageView.showLoadingIndicatorView()
-				
-				AF.request(pictureUrl).responseImage { [weak self] response in
-					
-					self?.profilePictureImageView.dismissLoadingIndicatorView()
-					
-					if let image = response.value {
-						
-						self?.profilePictureImageView.image = image
-					}
-				}
-			}
+			self?.profilePictureImageView.url = user?.pictureUrl
 		}
 		
 		credentialsStackView.isHidden = LY_Account.shared.signInType != .Email

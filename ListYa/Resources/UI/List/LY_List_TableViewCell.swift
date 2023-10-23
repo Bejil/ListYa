@@ -20,7 +20,12 @@ public class LY_List_TableViewCell : LY_TableViewCell {
 		didSet {
 			
 			emojiView.backgroundColor = list?.color?.color.withAlphaComponent(0.25)
+			
+			emojiImageView.url = list?.pictureUrl
+			emojiImageView.isHidden = emojiImageView.url?.isEmpty ?? true
+			
 			emojiLabel.text = list?.emoji
+			emojiLabel.isHidden = !emojiImageView.isHidden
 			
 			titleLabel.text = list?.name
 			creationDateLabel.text = list?.readableCreationDate
@@ -41,20 +46,32 @@ public class LY_List_TableViewCell : LY_TableViewCell {
 		}
 		$0.layer.cornerRadius = (4*UI.Margins)/2.5
 		$0.layer.masksToBounds = true
+		$0.addSubview(emojiImageView)
+		emojiImageView.snp.makeConstraints { make in
+			make.edges.equalToSuperview()
+		}
 		$0.addSubview(emojiLabel)
 		emojiLabel.snp.makeConstraints { make in
-			make.edges.equalToSuperview()
+			make.edges.equalToSuperview().inset(UI.Margins/2)
 		}
 		return $0
 		
-	}(LY_Label())
+	}(UIView())
 	public lazy var emojiLabel:LY_Label = {
 		
 		$0.textAlignment = .center
 		$0.font = Fonts.Content.Title.H1
+		$0.adjustsFontSizeToFitWidth = true
+		$0.minimumScaleFactor = 0.5
 		return $0
 		
 	}(LY_Label())
+	public lazy var emojiImageView:LY_ImageView = {
+		
+		$0.contentMode = .scaleAspectFill
+		return $0
+		
+	}(LY_ImageView())
 	public lazy var detailsStackView:UIStackView = {
 		
 		$0.axis = .vertical

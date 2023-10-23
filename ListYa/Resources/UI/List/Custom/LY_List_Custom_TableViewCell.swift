@@ -27,7 +27,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			emojiLabel.font = pinState ? Fonts.Content.Title.H4 : Fonts.Content.Title.H1
 			
-			progressView.backgroundColor = list?.color?.color.withAlphaComponent(0.25)
+			progressView.backgroundColor = UIColor.black.withAlphaComponent(0.25)
 			
 			var progress = 0.0
 			
@@ -235,7 +235,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		
 		super.init(style: style, reuseIdentifier: reuseIdentifier)
 		
-		emojiView.insertSubview(progressView, at: 0)
+		emojiView.insertSubview(progressView, aboveSubview: emojiLabel)
 		emojiView.superview?.addSubview(lockImageView)
 		lockImageView.snp.makeConstraints { make in
 			make.top.left.equalToSuperview().inset(-UI.Margins/4)
