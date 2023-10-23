@@ -577,16 +577,21 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 		textField.changeHandler = { [weak self] textField in
 			
-			button.isEnabled = !(textField?.text?.isEmpty ?? true)
+			let isEmpty = textField?.text?.isEmpty ?? true
+			button.isEnabled = !isEmpty
 			
-			let searchedConsumables = LY_User.current?.consumables.filter({ $0.name?.lowercased().contains(textField?.text?.lowercased() ?? "") ?? false && !(self?.list?.consumables.contains($0) ?? true) })
-			if searchedConsumables?.isEmpty ?? true {
+			if !isEmpty {
 				
-				mostUsedClosure()
+				fillTagsView(LY_User.current?.consumables.filter({
+					
+					$0.name != textField?.text &&
+					$0.name?.folding(options: .diacriticInsensitive, locale: nil).localizedCaseInsensitiveContains((textField?.text ?? "").folding(options: .diacriticInsensitive, locale: nil)) ?? false &&
+					!(self?.list?.consumables.contains($0) ?? true)
+				}))
 			}
 			else {
 				
-				fillTagsView(searchedConsumables)
+				mostUsedClosure()
 			}
 		}
 		
