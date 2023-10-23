@@ -77,8 +77,11 @@ public class LY_Lists_Search_ViewController : LY_Lists_ViewController {
 					
 					self?.lists = lists?.filter({
 						
-						$0.name?.lowercased().contains(text.lowercased()) ?? false ||
-						$0.consumables.contains(where:{ $0.name?.lowercased().contains(text.lowercased()) ?? false })
+						$0.name?.folding(options: .diacriticInsensitive, locale: nil).localizedCaseInsensitiveContains(text.folding(options: .diacriticInsensitive, locale: nil)) ?? false ||
+						$0.consumables.contains(where:{
+							
+							$0.name?.folding(options: .diacriticInsensitive, locale: nil).localizedCaseInsensitiveContains(text.folding(options: .diacriticInsensitive, locale: nil)) ?? false
+						})
 					})
 				}
 				else {
