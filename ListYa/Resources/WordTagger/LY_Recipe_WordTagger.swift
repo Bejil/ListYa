@@ -59,7 +59,7 @@ class LY_Recipe_WordTagger {
 			
 			if let quantity = tags.first(where: { $0.type == .QUANTITY })?.value {
 				
-				consumable.quantity = Int(quantity)
+				consumable.quantity = Double(quantity)
 			}
 			
 			if let value = tags.first(where: { $0.type == .MEASUREMENT })?.value {

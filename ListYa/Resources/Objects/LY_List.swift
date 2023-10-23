@@ -49,7 +49,7 @@ public class LY_List : Codable, Equatable {
 		@DocumentID public var id: String?
 		public var name:String?
 		public var status:Status?
-		public var quantity:Int?
+		public var quantity:Double?
 		public var unit:Unit?
 		public var creationDate:Date = .init()
 		public var order:Int?
@@ -594,9 +594,17 @@ extension LY_List.Consumable {
 		
 		var strings:[String] = []
 		
-		if let quantity = quantity, quantity != 0 {
+		if let quantity = quantity, quantity != 0.0 {
 			
-			strings.append("\(quantity)")
+			if floor(quantity) == quantity {
+				
+				strings.append("\(Int(quantity))")
+			}
+			else {
+				
+				strings.append("\(quantity)")
+			}
+			
 		}
 		
 		if let unit = unit?.subtitle, !unit.isEmpty {

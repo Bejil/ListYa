@@ -58,16 +58,16 @@ public class LY_List_Custom_Consumable_Stepper: UIControl {
 		
 	}(LY_Button())
 	private var changeValueTimer: Timer?
-	public var value:Int = 0 {
+	public var value:Double = 0.0 {
 		
 		didSet {
 			
 			update()
 		}
 	}
-	public var minValue: Int = 0
-	public var maxValue: Int = Int.max
-	public var step: Int = 1
+	public var minValue: Double = 0.0
+	public var maxValue: Double = Double.greatestFiniteMagnitude
+	public var step: Double = 1.0
 	private var buttonsSize:CGFloat = 2*UI.Margins
 	private lazy var decreaseButton: LY_Button = {
 		
@@ -94,7 +94,7 @@ public class LY_List_Custom_Consumable_Stepper: UIControl {
 				
 				if self?.value != self?.minValue {
 					
-					self?.value -= self?.step ?? 0
+					self?.value -= self?.step ?? 0.0
 					self?.consumable?.quantity = self?.value
 					self?.update()
 					self?.handler?(self?.consumable)
@@ -134,7 +134,7 @@ public class LY_List_Custom_Consumable_Stepper: UIControl {
 				
 				if self?.value != self?.maxValue {
 					
-					self?.value += self?.step ?? 0
+					self?.value += self?.step ?? 0.0
 					self?.consumable?.quantity = self?.value
 					self?.update()
 					self?.handler?(self?.consumable)
@@ -155,7 +155,7 @@ public class LY_List_Custom_Consumable_Stepper: UIControl {
 		$0.clearButtonMode = .never
 		$0.placeholder = String(key: "consumable.quantity.stepper.placeholder")
 		$0.placeholderFont = Fonts.Content.Text.Regular.withSize(Fonts.Size-3)
-		$0.keyboardType = .numberPad
+		$0.keyboardType = .decimalPad
 		$0.font = Fonts.Content.Text.Regular.withSize(Fonts.Size-2)
 		$0.returnHandler = { _ in
 			
@@ -163,11 +163,13 @@ public class LY_List_Custom_Consumable_Stepper: UIControl {
 		}
 		$0.beginHandler = { textField in
 			
-			textField?.text = textField?.text?.filter(\.isWholeNumber)
+			textField?.text = textField?.text?.filter { char in
+				char.isWholeNumber || char == "."
+			}
 		}
 		$0.endHandler = { [weak self] textField in
 			
-			if let text = textField?.text, !text.isEmpty, let value = Int(text) {
+			if let text = textField?.text, !text.isEmpty, let value = Double(text) {
 				
 				self?.value = value
 				self?.consumable?.quantity = self?.value
