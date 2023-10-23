@@ -16,7 +16,7 @@ public class LY_ImageView : UIImageView {
 		
 		didSet {
 			
-			image = UIImage(systemName: "square.dashed")
+			image = nil
 			
 			if let url = url, !url.isEmpty {
 				
@@ -31,10 +31,6 @@ public class LY_ImageView : UIImageView {
 						self?.image = image
 					}
 				}
-			}
-			else {
-				
-				image = nil
 			}
 		}
 	}
