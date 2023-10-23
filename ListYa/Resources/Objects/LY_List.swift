@@ -52,6 +52,7 @@ public class LY_List : Codable, Equatable {
 		public var quantity:Double?
 		public var unit:Unit?
 		public var creationDate:Date = .init()
+		public var modificationDate:Date = .init()
 		public var order:Int?
 		public var usageCount:Int?
 	}

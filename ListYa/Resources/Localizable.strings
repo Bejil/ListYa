@@ -331,6 +331,10 @@
 "inspirations.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "inspirations.copy.button" = "Copier";
 "inspirations.add.button" = "Ajouter à...";
+"inspirations.sort.usageCount" = "Récurrence d'usage";
+"inspirations.sort.modificationDate" = "Dernière utilisation";
+"inspirations.sort.alphabetical" = "Ordre alphabétique";
+
 "list.tag.style.name.starter" = "Entrée";
 "list.tag.style.name.dish" = "Plat";
 "list.tag.style.name.dessert" = "Dessert";

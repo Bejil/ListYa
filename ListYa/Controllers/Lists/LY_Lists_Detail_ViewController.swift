@@ -15,7 +15,6 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		didSet {
 			
 			navigationItem.title = list?.fullName
-			navigationItem.rightBarButtonItem = exportBarButtonItem
 			
 			let state = !(list?.consumables.isEmpty ?? true)
 			placeholderView.isHidden = state
@@ -41,21 +40,6 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 			}
 		}
 	}
-	private lazy var exportBarButtonItem:UIBarButtonItem = {
-		
-		let button:LY_Button = .init() { [weak self] button in
-			
-			self?.export()
-		}
-		button.style = .transparent
-		button.snp.removeConstraints()
-		button.showTouchEffect = false
-		button.image = UIImage(systemName: "arrow.up.square")?.applyingSymbolConfiguration(.init(scale: .small))
-		button.configuration?.contentInsets = .init(horizontal: UI.Margins/2, vertical: UI.Margins/3)
-		$0.customView = button
-		return $0
-		
-	}(UIBarButtonItem())
 	public lazy var tableView:LY_TableView = {
 		
 		$0.register(LY_List_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Consumable_TableViewCell.identifier)
