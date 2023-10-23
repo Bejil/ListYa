@@ -178,7 +178,7 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 			actionsArray.append(favoriteContextualAction)
 			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
-			actionsConfiguration.performsFirstActionWithFullSwipe = false
+			actionsConfiguration.performsFirstActionWithFullSwipe = true
 			
 			return actionsConfiguration
 		}

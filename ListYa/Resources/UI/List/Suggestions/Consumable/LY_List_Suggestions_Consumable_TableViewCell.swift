@@ -71,8 +71,7 @@ public class LY_List_Suggestions_Consumable_TableViewCell : LY_List_Consumable_T
 			actionsArray.append(copyContextualAction)
 			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
-			actionsConfiguration.performsFirstActionWithFullSwipe = false
-			
+			actionsConfiguration.performsFirstActionWithFullSwipe = true
 			return actionsConfiguration
 		}
 	}

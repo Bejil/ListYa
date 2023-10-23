@@ -132,8 +132,7 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 			actionsArray.append(renameContextualAction)
 			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
-			actionsConfiguration.performsFirstActionWithFullSwipe = false
-			
+			actionsConfiguration.performsFirstActionWithFullSwipe = true
 			return actionsConfiguration
 		}
 	}

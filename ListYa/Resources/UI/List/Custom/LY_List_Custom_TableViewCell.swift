@@ -226,8 +226,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			actionsArray.append(pinContextualAction)
 			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
-			actionsConfiguration.performsFirstActionWithFullSwipe = false
-			
+			actionsConfiguration.performsFirstActionWithFullSwipe = true
 			return actionsConfiguration
 		}
 	}
