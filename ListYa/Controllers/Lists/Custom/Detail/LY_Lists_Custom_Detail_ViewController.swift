@@ -440,61 +440,13 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		let quantityStepper:LY_List_Custom_Consumable_Stepper = .init()
 		quantityStepper.consumable = .init()
 		
+		let tagsView:LY_TagsView = .init()
+		tagsView.isHidden = true
+		
 		let textField:LY_TextField = .init()
 		textField.placeholder = String(key: "consumable.alert.add.textField.placeholder")
 		textField.isMandatory = true
 		textField.returnKeyType = .done
-		textField.returnHandler = { [weak self] textField in
-			
-			if let name = textField?.text, !name.isEmpty {
-				
-				textField?.becomeFirstResponder()
-				
-				let consumable:LY_List.Consumable = .init()
-				consumable.name = name
-				consumable.unit = quantityStepper.consumable?.unit
-				consumable.quantity = quantityStepper.consumable?.quantity
-				
-				if let userConsumable = LY_User.current?.consumables.first(where: { $0 == consumable }) {
-					
-					userConsumable.usageCount = (userConsumable.usageCount ?? 1) + 1
-				}
-				else {
-					
-					LY_User.current?.consumables.append(consumable)
-				}
-				
-				LY_User.current?.update(nil)
-				
-				textField?.text = nil
-				quantityStepper.consumable = .init()
-				
-				if self?.list?.consumables.contains(consumable) ?? false {
-					
-					LY_AlertView.present(title: String(key: "consumable.alert.add.already.alert"), preset: .custom(UIImage(systemName: "exclamationmark.triangle")!))
-				}
-				else {
-					
-					self?.list?.consumables.append(consumable)
-					self?.list?.updateCustom({ [weak self] error in
-						
-						if let error = error {
-							
-							LY_Alert_Controller.present(error)
-						}
-						else {
-							
-							LY_AlertView.present(title: String(key: "consumable.alert.add.success.alert"), preset: .done)
-							
-							self?.list = self?.list
-						}
-					})
-				}
-			}
-		}
-		
-		let tagsView:LY_TagsView = .init()
-		tagsView.isHidden = true
 		
 		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
 			
@@ -520,6 +472,57 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		let mostUsedClosure:(()->Void) = { [weak self] in
 			
 			fillTagsView(LY_List.Consumable.mostUsed?.filter({ !(self?.list?.consumables.contains($0) ?? false) }))
+		}
+		
+		textField.returnHandler = { [weak self] textField in
+			
+			if let name = textField?.text, !name.isEmpty {
+				
+				textField?.becomeFirstResponder()
+				
+				let consumable:LY_List.Consumable = .init()
+				consumable.name = name
+				consumable.unit = quantityStepper.consumable?.unit
+				consumable.quantity = quantityStepper.consumable?.quantity
+				
+				if let userConsumable = LY_User.current?.consumables.first(where: { $0 == consumable }) {
+					
+					userConsumable.usageCount = (userConsumable.usageCount ?? 1) + 1
+				}
+				else {
+					
+					LY_User.current?.consumables.append(consumable)
+				}
+				
+				LY_User.current?.update(nil)
+				
+				textField?.text = nil
+				mostUsedClosure()
+				
+				quantityStepper.consumable = .init()
+				
+				if self?.list?.consumables.contains(consumable) ?? false {
+					
+					LY_AlertView.present(title: String(key: "consumable.alert.add.already.alert"), preset: .custom(UIImage(systemName: "exclamationmark.triangle")!))
+				}
+				else {
+					
+					self?.list?.consumables.append(consumable)
+					self?.list?.updateCustom({ [weak self] error in
+						
+						if let error = error {
+							
+							LY_Alert_Controller.present(error)
+						}
+						else {
+							
+							LY_AlertView.present(title: String(key: "consumable.alert.add.success.alert"), preset: .done)
+							
+							self?.list = self?.list
+						}
+					})
+				}
+			}
 		}
 		
 		let textFieldStackView:UIStackView = .init(arrangedSubviews: [textField,quantityStepper])
