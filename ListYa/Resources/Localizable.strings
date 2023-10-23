@@ -168,6 +168,8 @@
 "list.placeholder.ocr.button" = "Reconnaissance de texte";
 "list.placeholder.button" = "Ajouter un élément";
 "list.consumables.label" = "éléments";
+"list.completion.empty" = "Liste vide";
+"list.completion.completed" = "Liste complète";
 "list.completion.label" = "Complète à";
 "list.unchecked.label.single" = "élément restant";
 "list.unchecked.label.multiple" = "éléments restants";

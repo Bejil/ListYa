@@ -354,19 +354,6 @@ extension LY_Lists_Custom_ViewController {
 			cell.list = lists?.checked?[indexPath.row]
 		}
 		
-		cell.pinHandler = { [weak self] in
-			
-			self?.lists = self?.lists
-		}
-		cell.deleteHandler = { [weak self] in
-			
-			self?.lists?.removeAll(where: { $0 == cell.list })
-		}
-		cell.updateHandler = { [weak self] in
-			
-			self?.lists = self?.lists
-		}
-		
 		return cell
 	}
 	

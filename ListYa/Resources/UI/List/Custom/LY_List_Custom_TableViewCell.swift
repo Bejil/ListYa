@@ -50,14 +50,22 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			if !(list?.isComplete ?? false) {
 				
-				let count = list?.consumables.unchecked?.map({ $0.fullName }).count ?? 0
-				consumablesLabel.text = String(key: "list.completion.label") + " \(Int(progress*100.0))% (\(count) " + String(key: count < 2 ? "list.unchecked.label.single" : "list.unchecked.label.multiple") + ")"
-				consumablesLabel.isHidden = consumablesLabel.text?.isEmpty ?? true
+				if list?.consumables.isEmpty ?? true {
+					
+					consumablesLabel.text = String(key: "list.completion.empty")
+				}
+				else {
+					
+					let count = list?.consumables.unchecked?.map({ $0.fullName }).count ?? 0
+					consumablesLabel.text = String(key: "list.completion.label") + " \(Int(progress*100.0))% (\(count) " + String(key: count < 2 ? "list.unchecked.label.single" : "list.unchecked.label.multiple") + ")"
+				}
 			}
 			else {
 				
-				consumablesLabel.text = nil
+				consumablesLabel.text = String(key: "list.completion.completed")
 			}
+			
+			consumablesLabel.isHidden = consumablesLabel.text?.isEmpty ?? true
 			
 			backgroundColor = pinState ? Colors.Primary.withAlphaComponent(0.1) : nil
 			pinButton.image = UIImage(systemName: pinState ? "pin.slash" : "pin")?.applyingSymbolConfiguration(.init(scale: .small))
@@ -113,9 +121,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		return $0
 		
 	}(LY_Button())
-	public var pinHandler:(()->Void)?
-	public var updateHandler:(()->Void)?
-	public var deleteHandler:(()->Void)?
 	public var menu:UIMenu? {
 		
 		get{
@@ -275,7 +280,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			else {
 				
 				LY_AlertView.present(title: String(key: self?.list?.isPinned ?? false ? "list.pin.on.succes" : "list.pin.off.success"), preset: .custom(UIImage(systemName: self?.list?.isPinned ?? false ? "pin" : "pin.slash")!))
-				self?.pinHandler?()
 			}
 		})
 	}
@@ -293,7 +297,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			else {
 				
 				LY_AlertView.present(title: String(key: self?.list?.isLocked ?? false ? "list.lock.succes.alert" : "list.unlock.succes.alert"), preset: .custom(UIImage(systemName: self?.list?.isLocked ?? false ? "lock" : "lock.open")!))
-				self?.updateHandler?()
 			}
 		}
 	}
@@ -345,7 +348,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			self?.list?.emoji = emojiButton.title
 			self?.list?.color = colorWheel.selectedColor?.hexString
 			self?.list?.name = textField.text
-			self?.list?.updateCustom({ [weak self] error in
+			self?.list?.updateCustom({ error in
 				
 				button?.isLoading = false
 				
@@ -358,7 +361,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 					else {
 						
 						LY_AlertView.present(title: String(key: "list.alert.edit.success.alert"), preset: .done)
-						self?.updateHandler?()
 					}
 				}
 			})
@@ -413,7 +415,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 				
 				button?.isLoading = false
 				
-				alertController.close { [weak self] in
+				alertController.close {
 					
 					if let error = error {
 						
@@ -422,8 +424,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 					else {
 						
 						LY_AlertView.present(title: String(key: "list.alert.delete.success.alert"), preset: .done)
-						
-						self?.deleteHandler?()
 					}
 				}
 			}

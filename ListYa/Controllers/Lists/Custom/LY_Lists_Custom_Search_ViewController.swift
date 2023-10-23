@@ -31,10 +31,6 @@ extension LY_Lists_Custom_Search_ViewController {
 		
 		let cell = tableView.dequeueReusableCell(withIdentifier: LY_List_Custom_TableViewCell.identifier, for: indexPath) as! LY_List_Custom_TableViewCell
 		cell.list = lists?[indexPath.row]
-		cell.pinHandler = { [weak self] in
-			
-			self?.tableView.reloadRows(at: [indexPath], with: .fade)
-		}
 		return cell
 	}
 	
