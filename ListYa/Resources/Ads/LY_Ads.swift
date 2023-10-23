@@ -49,14 +49,14 @@ public class LY_Ads : NSObject {
 	private var adReward:GADAdReward?
 	private var adRewardCompletion:(()->Void)?
 	private var rewardedInterstitialAd:GADRewardedInterstitialAd?
-	private var shouldDisplayAd:Bool {
+	public var shouldDisplayAd:Bool {
 		
 		return !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) && !(LY_User.current?.isAdmin ?? false)
 	}
 	
 	public func start() {
 		
-		if !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false) {
+		if shouldDisplayAd {
 			
 			GADMobileAds.sharedInstance().start(completionHandler: nil)
 			#if DEBUG

@@ -402,7 +402,7 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 		UIView.animate {
 			
-			self.bannerView?.isHidden = UserDefaults.get(.inAppRemoveAds) as? Bool ?? false
+			self.bannerView?.isHidden = !LY_Ads.shared.shouldDisplayAd
 			self.bannerView?.alpha = self.bannerView?.isHidden ?? false ? 0.0 : 1.0
 			self.bannerView?.superview?.layoutIfNeeded()
 		}

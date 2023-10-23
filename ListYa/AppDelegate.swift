@@ -17,7 +17,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		
 		LY_Firebase.shared.start()
 		LY_Ads.shared.start()
-		
+		_ = LY_Account.shared
 		LY_Notifications.shared.cancelAll()
 		
 		IQKeyboardManager.shared.enable = true
@@ -32,8 +32,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		window?.makeKeyAndVisible()
 		
 		presentAdAppOpening()
-		
-		_ = LY_Account.shared
 		
 		return true
 	}
