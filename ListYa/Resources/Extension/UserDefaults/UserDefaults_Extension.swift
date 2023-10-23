@@ -35,6 +35,7 @@ extension UserDefaults {
 		
 		let standardUserDefaults = UserDefaults.standard
 		standardUserDefaults.removeObject(forKey: key.rawValue)
+		standardUserDefaults.synchronize()
 	}
 	
 	public static func reset() {

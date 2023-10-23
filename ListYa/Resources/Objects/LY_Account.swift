@@ -79,6 +79,11 @@ public class LY_Account: NSObject {
 			
 			LY_User.get(user?.uid) { user, error in
 				
+				if user?.isAdmin ?? false {
+					
+					UserDefaults.set(true, .inAppRemoveAds)
+				}
+				
 				if let user = user, user.displayName?.isEmpty ?? true {
 					
 					LY_Account_DisplayName_AlertController().present()
