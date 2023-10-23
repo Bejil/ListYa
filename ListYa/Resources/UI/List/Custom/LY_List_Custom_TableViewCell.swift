@@ -20,10 +20,10 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			let pinState = list?.isPinned ?? false
 			
-			emojiView.snp.remakeConstraints { make in
+			emojiImageView.snp.remakeConstraints { make in
 				make.size.equalTo((pinState ? 2 : 4) * UI.Margins)
 			}
-			emojiView.layer.cornerRadius = ((pinState ? 2 : 4) * UI.Margins)/2.5
+			emojiImageView.layer.cornerRadius = ((pinState ? 2 : 4) * UI.Margins)/2.5
 			
 			emojiLabel.font = pinState ? Fonts.Content.Title.H4 : Fonts.Content.Title.H1
 			
@@ -38,8 +38,8 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			progressView.snp.removeConstraints()
 			progressView.snp.makeConstraints { make in
-				make.left.bottom.right.equalTo(emojiView)
-				make.height.equalTo(emojiView).multipliedBy(progress)
+				make.left.bottom.right.equalTo(emojiImageView)
+				make.height.equalTo(emojiImageView).multipliedBy(progress)
 			}
 			
 			lockImageView.isHidden = !(list?.isLocked ?? false)
@@ -235,8 +235,8 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		
 		super.init(style: style, reuseIdentifier: reuseIdentifier)
 		
-		emojiView.insertSubview(progressView, at: 0)
-		emojiView.superview?.addSubview(lockImageView)
+		emojiImageView.insertSubview(progressView, at: 0)
+		emojiImageView.superview?.addSubview(lockImageView)
 		lockImageView.snp.makeConstraints { make in
 			make.top.left.equalToSuperview().inset(-UI.Margins/4)
 		}

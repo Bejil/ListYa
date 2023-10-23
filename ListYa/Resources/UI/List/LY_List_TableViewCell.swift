@@ -19,7 +19,9 @@ public class LY_List_TableViewCell : LY_TableViewCell {
 		
 		didSet {
 			
-			emojiView.backgroundColor = list?.color?.color.withAlphaComponent(0.25)
+			emojiImageView.backgroundColor = list?.color?.color.withAlphaComponent(0.25)
+			emojiImageView.url = list?.pictureUrl
+			
 			emojiLabel.text = list?.emoji
 			
 			titleLabel.text = list?.name
@@ -33,25 +35,28 @@ public class LY_List_TableViewCell : LY_TableViewCell {
 		$0.alignment = .center
 		return $0
 		
-	}(UIStackView(arrangedSubviews: [emojiView,detailsStackView]))
-	public lazy var emojiView:UIView = {
+	}(UIStackView(arrangedSubviews: [emojiImageView,detailsStackView]))
+	public lazy var emojiImageView:LY_ImageView = {
 		
 		$0.snp.makeConstraints { make in
 			make.size.equalTo(4*UI.Margins)
 		}
+		$0.contentMode = .scaleAspectFill
 		$0.layer.cornerRadius = (4*UI.Margins)/2.5
 		$0.layer.masksToBounds = true
 		$0.addSubview(emojiLabel)
 		emojiLabel.snp.makeConstraints { make in
-			make.edges.equalToSuperview()
+			make.edges.equalToSuperview().inset(UI.Margins/2)
 		}
 		return $0
 		
-	}(LY_Label())
+	}(LY_ImageView())
 	public lazy var emojiLabel:LY_Label = {
 		
 		$0.textAlignment = .center
 		$0.font = Fonts.Content.Title.H1
+		$0.adjustsFontSizeToFitWidth = true
+		$0.minimumScaleFactor = 0.5
 		return $0
 		
 	}(LY_Label())

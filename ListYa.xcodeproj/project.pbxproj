@@ -16,6 +16,7 @@
 		D404D7C42A1A431000F9273B /* UIImage_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7C32A1A431000F9273B /* UIImage_Extension.swift */; };
 		D404D7D12A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D02A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift */; };
 		D404D7D32A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */; };
+		D40E70022AE6B10B006ECAFD /* LY_ImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */; };
 		D4501EF329D85A65006241C5 /* LY_TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EF229D85A65006241C5 /* LY_TabBarController.swift */; };
 		D4501EFD29DABB2D006241C5 /* LY_UrlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */; };
 		D4501F0029DABDBD006241C5 /* UNNotificationAction_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */; };
@@ -155,6 +156,7 @@
 		D404D7C32A1A431000F9273B /* UIImage_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImage_Extension.swift; sourceTree = "<group>"; };
 		D404D7D02A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Account_DisplayName_AlertController.swift; sourceTree = "<group>"; };
 		D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Custom_Share_AlertController.swift; sourceTree = "<group>"; };
+		D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_ImageView.swift; sourceTree = "<group>"; };
 		D4501EF229D85A65006241C5 /* LY_TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TabBarController.swift; sourceTree = "<group>"; };
 		D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_UrlScheme.swift; sourceTree = "<group>"; };
 		D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UNNotificationAction_Extension.swift; sourceTree = "<group>"; };
@@ -339,6 +341,14 @@
 			path = Switch;
 			sourceTree = "<group>";
 		};
+		D40E70002AE6B0F9006ECAFD /* UIImageView */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */,
+			);
+			path = UIImageView;
+			sourceTree = "<group>";
+		};
 		D4501EF129D85A65006241C5 /* TabBarController */ = {
 			isa = PBXGroup;
 			children = (
@@ -472,6 +482,7 @@
 		D486943529C7472800285AD6 /* Kit */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70002AE6B0F9006ECAFD /* UIImageView */,
 				D404D7BD2A19EBE800F9273B /* Switch */,
 				D4B6F7512A13D62F00DC3144 /* Tip */,
 				D4501EF129D85A65006241C5 /* TabBarController */,
@@ -1078,6 +1089,7 @@
 				D404D7C42A1A431000F9273B /* UIImage_Extension.swift in Sources */,
 				D4B6F7332A0CE1C900DC3144 /* LY_Lists_Detail_ViewController.swift in Sources */,
 				D4C538162A1BBC6100F4B625 /* LY_User.swift in Sources */,
+				D40E70022AE6B10B006ECAFD /* LY_ImageView.swift in Sources */,
 				D486943229C746D500285AD6 /* UIApplication_Extension.swift in Sources */,
 				D490697929D7254000A20895 /* Numeric_Extension.swift in Sources */,
 				D4C538282A20BB5300F4B625 /* LY_Lists_Custom_Search_ViewController.swift in Sources */,

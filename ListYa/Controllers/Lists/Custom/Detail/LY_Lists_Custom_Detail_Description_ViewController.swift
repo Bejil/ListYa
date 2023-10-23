@@ -8,8 +8,6 @@
 import Foundation
 import UIKit
 import FirebaseStorage
-import Alamofire
-import AlamofireImage
 
 public class LY_Lists_Custom_Detail_Description_ViewController : LY_Lists_Detail_Description_ViewController {
 	

@@ -7,8 +7,6 @@
 
 import Foundation
 import UIKit
-import Alamofire
-import AlamofireImage
 
 public class LY_List_Custom_Share_TableViewCell : LY_TableViewCell {
 	
@@ -21,21 +19,7 @@ public class LY_List_Custom_Share_TableViewCell : LY_TableViewCell {
 		didSet {
 			
 			profileImageview.image = UIImage(named: "placeholder_profile")
-			
-			if let pictureUrl = user?.pictureUrl {
-				
-				profileImageview.showLoadingIndicatorView()
-				
-				AF.request(pictureUrl).responseImage { [weak self] response in
-					
-					self?.profileImageview.dismissLoadingIndicatorView()
-					
-					if let image = response.value {
-						
-						self?.profileImageview.image = image
-					}
-				}
-			}
+			profileImageview.url = user?.pictureUrl
 			
 			displayNameLabel.text = user?.displayName
 		}
@@ -47,7 +31,7 @@ public class LY_List_Custom_Share_TableViewCell : LY_TableViewCell {
 			isSynchLabel.text = isSynch ?? false ? String(key: "Synchronisé") : nil
 		}
 	}
-	private lazy var profileImageview:UIImageView = {
+	private lazy var profileImageview:LY_ImageView = {
 		
 		$0.contentMode = .scaleAspectFill
 		$0.clipsToBounds = true
@@ -58,7 +42,7 @@ public class LY_List_Custom_Share_TableViewCell : LY_TableViewCell {
 		$0.layer.masksToBounds = true
 		return $0
 		
-	}(UIImageView())
+	}(LY_ImageView())
 	private lazy var displayNameLabel:LY_Label = {
 		
 		$0.font = Fonts.Content.Text.Bold

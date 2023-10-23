@@ -7,8 +7,6 @@
 
 import Foundation
 import UIKit
-import Alamofire
-import AlamofireImage
 
 public class LY_List_Custom_Share_StackView : UIStackView {
 	
@@ -53,23 +51,9 @@ public class LY_List_Custom_Share_StackView : UIStackView {
 			
 			users?.prefix(3).forEach({
 				
-				let imageView:UIImageView = getImageView()
+				let imageView:LY_ImageView = getImageView()
+				imageView.url = $0.0.pictureUrl
 				addArrangedSubview(imageView)
-				
-				if let pictureUrl = $0.0.pictureUrl {
-					
-					imageView.showLoadingIndicatorView()
-					
-					AF.request(pictureUrl).responseImage { response in
-						
-						imageView.dismissLoadingIndicatorView()
-						
-						if let image = response.value {
-							
-							imageView.image = image
-						}
-					}
-				}
 			})
 			
 			tableView.reloadData()
@@ -126,9 +110,9 @@ public class LY_List_Custom_Share_StackView : UIStackView {
 		fatalError("init(coder:) has not been implemented")
 	}
 	
-	private func getImageView() -> UIImageView {
+	private func getImageView() -> LY_ImageView {
 		
-		let imageView:UIImageView = .init(image: UIImage(named: "placeholder_profile"))
+		let imageView:LY_ImageView = .init(image: UIImage(named: "placeholder_profile"))
 		imageView.contentMode = .scaleAspectFill
 		setUp(imageView)
 		return imageView
