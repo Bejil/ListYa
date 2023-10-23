@@ -30,7 +30,7 @@ extension LY_Lists_Custom_Search_ViewController {
 	public override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 		
 		let cell = tableView.dequeueReusableCell(withIdentifier: LY_List_Custom_TableViewCell.identifier, for: indexPath) as! LY_List_Custom_TableViewCell
-		cell.list = lists?[indexPath.row]
+		cell.list = lists?.sorted(by: { $0.isPinned != $1.isPinned })[indexPath.row]
 		return cell
 	}
 	
@@ -38,6 +38,6 @@ extension LY_Lists_Custom_Search_ViewController {
 		
 		super.tableView(tableView, didSelectRowAt: indexPath)
 		
-		LY_UrlScheme.manage(category: UNNotificationCategory.Category.Lists.rawValue, userInfo: ["id":lists?[indexPath.row].id ?? ""])
+		LY_UrlScheme.manage(category: UNNotificationCategory.Category.Lists.rawValue, userInfo: ["id":lists?.sorted(by: { $0.isPinned != $1.isPinned })[indexPath.row].id ?? ""])
 	}
 }

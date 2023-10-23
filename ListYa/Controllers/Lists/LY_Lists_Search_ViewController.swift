@@ -75,7 +75,11 @@ public class LY_Lists_Search_ViewController : LY_Lists_ViewController {
 				
 				if let text = self?.searchTextField.text, !text.isEmpty {
 					
-					self?.lists = lists?.filter({ $0.name?.lowercased().contains(text.lowercased()) ?? true })
+					self?.lists = lists?.filter({
+						
+						$0.name?.lowercased().contains(text.lowercased()) ?? false ||
+						$0.consumables.contains(where:{ $0.name?.lowercased().contains(text.lowercased()) ?? false })
+					})
 				}
 				else {
 					
