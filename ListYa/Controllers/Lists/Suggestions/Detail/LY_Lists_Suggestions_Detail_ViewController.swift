@@ -186,7 +186,8 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 									}
 								})
 							}
-							button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
 						})
 						
 						alertController.addCancelButton()
@@ -335,7 +336,8 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 									}
 								})
 							}
-							button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
 						})
 						
 						alertController.addCancelButton()
@@ -505,7 +507,8 @@ extension LY_Lists_Suggestions_Detail_ViewController {
 												}
 											}
 										}
-										button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
+										button.style = .tinted
+										button.configuration?.baseBackgroundColor = list.color?.color
 									})
 									
 									alertController.addCancelButton()
