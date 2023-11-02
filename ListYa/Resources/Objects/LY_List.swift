@@ -391,27 +391,31 @@ extension LY_List {
 	
 	public func addVote(_ isUp:Bool, _ completion:((Error?)->Void)?) {
 		
+		var localVotes = votes ?? []
+		
 		let uid = LY_Account.shared.user?.uid ?? ""
 		
-		if let index = votes?.firstIndex(where: { $0.uid == uid }) {
+		if let index = localVotes.firstIndex(where: { $0.uid == uid }) {
 			
-			if votes?[index].isUp != isUp {
+			if localVotes[index].isUp != isUp {
 				
 				let vote:Vote = .init()
 				vote.uid = uid
 				vote.isUp = isUp
-				votes?.append(vote)
+				localVotes.append(vote)
 			}
 			
-			votes?.remove(at: index)
+			localVotes.remove(at: index)
 		}
 		else {
 			
 			let vote:Vote = .init()
 			vote.uid = uid
 			vote.isUp = isUp
-			votes?.append(vote)
+			localVotes.append(vote)
 		}
+		
+		votes = localVotes
 		
 		let docRef = Firestore.firestore().collection("listsInspirations").document(id ?? "")
 		

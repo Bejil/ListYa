@@ -169,13 +169,13 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 				deleteContextualAction.backgroundColor = Colors.Button.Delete.Background
 				actionsArray.append(deleteContextualAction)
 				
-				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "textformat")) { [weak self] _, _, completion in
+				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.rename.action")) { [weak self] _, _, completion in
 					
 					self?.update()
 					
 					completion(true)
 				}
-				renameContextualAction.image = UIImage(systemName: "square.and.pencil")
+				renameContextualAction.image = UIImage(systemName: "textformat")
 				renameContextualAction.backgroundColor = Colors.Tertiary
 				actionsArray.append(renameContextualAction)
 			}
