@@ -45,6 +45,7 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		$0.register(LY_List_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Consumable_TableViewCell.identifier)
 		$0.delegate = self
 		$0.dataSource = self
+		$0.separatorInset = .zero
 		return $0
 		
 	}(LY_TableView())
@@ -125,15 +126,6 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		stackView.snp.makeConstraints { make in
 			make.edges.equalTo(view.safeAreaLayoutGuide)
 		}
-	}
-	
-	public func export() {
-		
-		let fullName = list?.fullName
-		let consumables = list?.consumables.compactMap({ $0.fullName }).map({ "• \($0)" }) ?? []
-		let strings = ([fullName] + consumables).compactMap({ $0 }).joined(separator: "\n")
-		
-		UI.MainController.present(UIActivityViewController(activityItems: [strings], applicationActivities: nil), animated: true, completion: nil)
 	}
 }
 

@@ -18,11 +18,15 @@ public class LY_Lists_Inspirations_ViewController : LY_Lists_ViewController {
 			
 			tableView.headerView = state || tipView.state ? nil : tipView
 			
-			navigationItem.rightBarButtonItems = [searchBarButtonItem, state ? nil : .init(title: String(key: "lists.inspirations.sort.button"), menu: UIMenu(title: String(key: "lists.inspirations.sort.title"), children: [
+			navigationItem.rightBarButtonItems = [searchBarButtonItem, LY_User.current?.isAdmin ?? false ? editButtonItem : nil, state ? nil : .init(title: String(key: "lists.inspirations.sort.button"), menu: UIMenu(title: String(key: "lists.inspirations.sort.title"), children: [
 				
-				UIAction(title: String(key: "lists.inspirations.sort.creationDate"), image: UIImage(systemName: "clock"), handler: { [weak self] _ in
+				UIAction(title: String(key: "lists.inspirations.sort.creationDate"), image: UIImage(systemName: "calendar.badge.plus"), handler: { [weak self] _ in
 					
 					self?.lists = self?.lists?.sorted(by: { $0.creationDate > $1.creationDate })
+				}),
+				UIAction(title: String(key: "lists.inspirations.sort.name"), image: UIImage(systemName: "textformat"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.name ?? "" < $1.name ?? "" })
 				}),
 				UIMenu(title: String(key: "lists.inspirations.sort.style"), image: UIImage(systemName: "fork.knife"), children: LY_List.Tag.Style.allCases.filter({ $0 != .Custom }).compactMap({ style in
 					
@@ -97,6 +101,13 @@ public class LY_Lists_Inspirations_ViewController : LY_Lists_ViewController {
 		super.viewWillAppear(animated)
 		
 		updateBannerView()
+	}
+	
+	public override func setEditing(_ editing: Bool, animated: Bool) {
+		
+		super.setEditing(editing, animated: animated)
+		
+		tableView.setEditing(editing, animated: true)
 	}
 	
 	private func updateBannerView() {

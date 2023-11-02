@@ -177,7 +177,8 @@ public class LY_Lists_Custom_Detail_Description_ViewController : LY_Lists_Detail
 		}
 		$0.didReturn = { [weak self] textView in
 			
-			if let index = textView?.typingAttributes.firstIndex(where: { $0.key == .font && ($0.value as? UIFont) == Fonts.Content.Title.H3 }) {
+			if let index = textView?.typingAttributes.firstIndex(where: { $0.key == .font && ($0.value as? UIFont) == Fonts.Content.Title.H3 }),
+			   index.hashValue < textView?.typingAttributes.count ?? 0 {
 				
 				textView?.typingAttributes.remove(at: index)
 			}

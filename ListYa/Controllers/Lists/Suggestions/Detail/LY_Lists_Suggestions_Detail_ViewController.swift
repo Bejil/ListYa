@@ -14,55 +14,30 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 		
 		didSet {
 			
-			navigationItem.rightBarButtonItems = [list?.consumables.isEmpty ?? true ? nil : editButtonItem, sortBarButtonItem, exportBarButtonItem].compactMap({ $0 })
+			navigationItem.rightBarButtonItems = [list?.consumables.isEmpty ?? true ? nil : editButtonItem, .init(title: String(key: "suggestions.sort"), menu: .init(children: [
+			
+				UIAction(title: String(key: "suggestions.sort.usageCount"), handler: { [weak self] _ in
+					
+					self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }) ?? []
+					self?.tableView.reloadData()
+				}),
+				UIAction(title: String(key: "suggestions.sort.modificationDate"), handler: { [weak self] _ in
+					
+					self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.modificationDate ?? $0.creationDate > $1.modificationDate ?? $1.creationDate }) ?? []
+					self?.tableView.reloadData()
+				}),
+				UIAction(title: String(key: "suggestions.sort.alphabetical"), handler: { [weak self] _ in
+					
+					self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.name?.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ?? "" < $1.name?.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ?? "" }) ?? []
+					self?.tableView.reloadData()
+				})
+			])), .init(title: String(key: "suggestions.export"), primaryAction: .init(handler: { [weak self] _ in
+				
+				self?.list?.export()
+				
+			}))].compactMap({ $0 })
 		}
 	}
-	private lazy var sortBarButtonItem:UIBarButtonItem = {
-		
-		let button:LY_Button = .init()
-		button.style = .transparent
-		button.showsMenuAsPrimaryAction = true
-		button.menu = .init(children: [
-			
-			UIAction(title: String(key: "inspirations.sort.usageCount"), handler: { [weak self] _ in
-				
-				self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }) ?? []
-				self?.tableView.reloadData()
-			}),
-			UIAction(title: String(key: "inspirations.sort.modificationDate"), handler: { [weak self] _ in
-				
-				self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.modificationDate ?? $0.creationDate > $1.modificationDate ?? $1.creationDate }) ?? []
-				self?.tableView.reloadData()
-			}),
-			UIAction(title: String(key: "inspirations.sort.alphabetical"), handler: { [weak self] _ in
-				
-				self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.name?.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ?? "" < $1.name?.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ?? "" }) ?? []
-				self?.tableView.reloadData()
-			})
-		])
-		button.snp.removeConstraints()
-		button.showTouchEffect = false
-		button.image = UIImage(systemName: "arrow.up.arrow.down")?.applyingSymbolConfiguration(.init(scale: .small))
-		button.configuration?.contentInsets = .init(horizontal: UI.Margins/2, vertical: UI.Margins/3)
-		$0.customView = button
-		return $0
-		
-	}(UIBarButtonItem())
-	private lazy var exportBarButtonItem:UIBarButtonItem = {
-		
-		let button:LY_Button = .init() { [weak self] button in
-			
-			self?.export()
-		}
-		button.style = .transparent
-		button.snp.removeConstraints()
-		button.showTouchEffect = false
-		button.image = UIImage(systemName: "arrow.up.square")?.applyingSymbolConfiguration(.init(scale: .small))
-		button.configuration?.contentInsets = .init(horizontal: UI.Margins/2, vertical: UI.Margins/3)
-		$0.customView = button
-		return $0
-		
-	}(UIBarButtonItem())
 	private lazy var selectAllButton:LY_Button = {
 		
 		$0.style = .tinted

@@ -116,8 +116,7 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 			
 			.init(customView: favoriteButton),
 			.init(customView: voteDownButton),
-			.init(customView: voteUpButton),
-			navigationItem.rightBarButtonItem
+			.init(customView: voteUpButton)
 			
 		].compactMap({ $0 })
 		
@@ -125,8 +124,8 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 		placeholderView.image = UIImage(named: "placeholder_empty")
 		placeholderView.addLabel(String(key: "list.placeholder.label"))
 		
+		tableView.register(LY_List_Inspiration_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Inspiration_Consumable_TableViewCell.identifier)
 		tableView.allowsSelection = false
-		tableView.register(LY_List_Suggestions_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Suggestions_Consumable_TableViewCell.identifier)
 		
 		descriptionView.addGestureRecognizer(UITapGestureRecognizer(block: { [weak self] _ in
 			
@@ -291,7 +290,7 @@ extension LY_Lists_Inspirations_Detail_ViewController {
 	
 	public override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 		
-		if let cell = super.tableView(tableView, cellForRowAt: indexPath) as? LY_List_Suggestions_Consumable_TableViewCell {
+		if let cell = super.tableView(tableView, cellForRowAt: indexPath) as? LY_List_Inspiration_Consumable_TableViewCell {
 			
 			cell.consumable = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section })[indexPath.row]
 			cell.copyHandler = { [weak self] consumable in
@@ -381,14 +380,14 @@ extension LY_Lists_Inspirations_Detail_ViewController {
 			
 		}) { (suggestedActions) -> UIMenu? in
 			
-			let cell = tableView.cellForRow(at: indexPath) as? LY_List_Suggestions_Consumable_TableViewCell
+			let cell = tableView.cellForRow(at: indexPath) as? LY_List_Inspiration_Consumable_TableViewCell
 			return cell?.menu
 		}
 	}
 	
 	public func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
 		
-		let cell = tableView.cellForRow(at: indexPath) as? LY_List_Suggestions_Consumable_TableViewCell
+		let cell = tableView.cellForRow(at: indexPath) as? LY_List_Inspiration_Consumable_TableViewCell
 		return cell?.trailingSwipeActionsConfiguration
 	}
 }

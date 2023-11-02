@@ -18,6 +18,9 @@
 		D404D7D32A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */; };
 		D40E70022AE6B10B006ECAFD /* LY_ImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */; };
 		D40E70042AE71812006ECAFD /* LY_List_Suggestions_Tip_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */; };
+		D40E700E2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E700D2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift */; };
+		D40E70112AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70102AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift */; };
+		D40E70142AF3E9A8006ECAFD /* LY_List_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70132AF3E9A8006ECAFD /* LY_List_Extension.swift */; };
 		D4501EF329D85A65006241C5 /* LY_TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EF229D85A65006241C5 /* LY_TabBarController.swift */; };
 		D4501EFD29DABB2D006241C5 /* LY_UrlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */; };
 		D4501F0029DABDBD006241C5 /* UNNotificationAction_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */; };
@@ -128,7 +131,6 @@
 		D4D2FD7F2A30C6AE00114C39 /* TT Interphases Pro Trial Bold Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D4D2FD7E2A30C6AE00114C39 /* TT Interphases Pro Trial Bold Italic.ttf */; };
 		D4E49C4D2A2C649D0070ADA4 /* LY_Units.json in Resources */ = {isa = PBXBuildFile; fileRef = D4E49C4C2A2C649D0070ADA4 /* LY_Units.json */; };
 		D4EC71AE2A62D4A200F2AD8F /* LY_Share_Tip_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4EC71AD2A62D49D00F2AD8F /* LY_Share_Tip_View.swift */; };
-		D4F79A832A2A902C00570BAC /* LY_ChatGPT.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F79A822A2A902C00570BAC /* LY_ChatGPT.swift */; };
 		D4FE153829E70537003BF664 /* UIApplicationShortcutItem_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FE153729E70537003BF664 /* UIApplicationShortcutItem_Extension.swift */; };
 		D4FE153A29E70822003BF664 /* Notification_Name_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FE153929E70822003BF664 /* Notification_Name_Extension.swift */; };
 		D4FE153E29E712CF003BF664 /* LY_Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FE153D29E712CF003BF664 /* LY_Notifications.swift */; };
@@ -159,6 +161,9 @@
 		D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Custom_Share_AlertController.swift; sourceTree = "<group>"; };
 		D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_ImageView.swift; sourceTree = "<group>"; };
 		D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Suggestions_Tip_View.swift; sourceTree = "<group>"; };
+		D40E700D2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSDirectionalEdgeInsets_Extension.swift; sourceTree = "<group>"; };
+		D40E70102AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Inspiration_Consumable_TableViewCell.swift; sourceTree = "<group>"; };
+		D40E70132AF3E9A8006ECAFD /* LY_List_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Extension.swift; sourceTree = "<group>"; };
 		D4501EF229D85A65006241C5 /* LY_TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TabBarController.swift; sourceTree = "<group>"; };
 		D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_UrlScheme.swift; sourceTree = "<group>"; };
 		D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UNNotificationAction_Extension.swift; sourceTree = "<group>"; };
@@ -259,7 +264,6 @@
 		D4D2FD7E2A30C6AE00114C39 /* TT Interphases Pro Trial Bold Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TT Interphases Pro Trial Bold Italic.ttf"; sourceTree = "<group>"; };
 		D4E49C4C2A2C649D0070ADA4 /* LY_Units.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = LY_Units.json; sourceTree = "<group>"; };
 		D4EC71AD2A62D49D00F2AD8F /* LY_Share_Tip_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Share_Tip_View.swift; sourceTree = "<group>"; };
-		D4F79A822A2A902C00570BAC /* LY_ChatGPT.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_ChatGPT.swift; sourceTree = "<group>"; };
 		D4FE153729E70537003BF664 /* UIApplicationShortcutItem_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIApplicationShortcutItem_Extension.swift; sourceTree = "<group>"; };
 		D4FE153929E70822003BF664 /* Notification_Name_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Notification_Name_Extension.swift; sourceTree = "<group>"; };
 		D4FE153B29E7113A003BF664 /* ListYa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ListYa.entitlements; sourceTree = "<group>"; };
@@ -299,6 +303,7 @@
 		D404D7A62A1526FE00F9273B /* NSDirectionalEdgeInsets */ = {
 			isa = PBXGroup;
 			children = (
+				D40E700D2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift */,
 			);
 			path = NSDirectionalEdgeInsets;
 			sourceTree = "<group>";
@@ -350,6 +355,22 @@
 				D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */,
 			);
 			path = UIImageView;
+			sourceTree = "<group>";
+		};
+		D40E700F2AF3C7B5006ECAFD /* Consumable */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70102AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift */,
+			);
+			path = Consumable;
+			sourceTree = "<group>";
+		};
+		D40E70122AF3E99B006ECAFD /* Objects */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70132AF3E9A8006ECAFD /* LY_List_Extension.swift */,
+			);
+			path = Objects;
 			sourceTree = "<group>";
 		};
 		D4501EF129D85A65006241C5 /* TabBarController */ = {
@@ -460,6 +481,7 @@
 		D486940529C527BB00285AD6 /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70122AF3E99B006ECAFD /* Objects */,
 				D404D7A62A1526FE00F9273B /* NSDirectionalEdgeInsets */,
 				D4FE153F29E714A0003BF664 /* UserDefaults */,
 				D490697729D7253600A20895 /* Numeric */,
@@ -678,7 +700,6 @@
 				D486942D29C7448B00285AD6 /* Constants.swift */,
 				D486942229C690DA00285AD6 /* Localizable.strings */,
 				D4E49C4B2A2C648B0070ADA4 /* Units */,
-				D4F79A812A2A902C00570BAC /* ChatGPT */,
 				D4C538422A210E5500F4B625 /* InAppPurchase */,
 				D4C5383C2A20E80000F4B625 /* Ads */,
 				D4C5381F2A1FA13900F4B625 /* OCR */,
@@ -797,6 +818,7 @@
 			children = (
 				D4B6F7582A13E3A700DC3144 /* LY_List_Inspiration_Favorite_Tip_View.swift */,
 				D4B6F73D2A0F575D00DC3144 /* LY_List_Inspiration_TableViewCell.swift */,
+				D40E700F2AF3C7B5006ECAFD /* Consumable */,
 			);
 			path = Inspiration;
 			sourceTree = "<group>";
@@ -911,14 +933,6 @@
 				D4EC71AD2A62D49D00F2AD8F /* LY_Share_Tip_View.swift */,
 			);
 			path = Share;
-			sourceTree = "<group>";
-		};
-		D4F79A812A2A902C00570BAC /* ChatGPT */ = {
-			isa = PBXGroup;
-			children = (
-				D4F79A822A2A902C00570BAC /* LY_ChatGPT.swift */,
-			);
-			path = ChatGPT;
 			sourceTree = "<group>";
 		};
 		D4FE153629E70525003BF664 /* Application */ = {
@@ -1086,6 +1100,7 @@
 				D4732C7E29C8C2510071053C /* LY_Lists_Custom_Detail_ViewController.swift in Sources */,
 				D404D7D32A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift in Sources */,
 				D4FE154129E714A0003BF664 /* UserDefaults_Extension.swift in Sources */,
+				D40E700E2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift in Sources */,
 				D4C5381C2A1C7B1900F4B625 /* LY_List_Custom_Share_StackView.swift in Sources */,
 				D4B6F6DE2A0A569B00DC3144 /* LY_Lists_Inspirations_ViewController.swift in Sources */,
 				D486944429C748A200285AD6 /* LY_Button.swift in Sources */,
@@ -1144,14 +1159,15 @@
 				D404D7AD2A176D3900F9273B /* LY_Lists_Suggestions_Detail_ViewController.swift in Sources */,
 				D4501F0129DABDBD006241C5 /* UNNotificationCategory_Extension.swift in Sources */,
 				D475E93429D4676600DFD369 /* LY_Speech_Wave_View.swift in Sources */,
+				D40E70142AF3E9A8006ECAFD /* LY_List_Extension.swift in Sources */,
 				D490697629D724C400A20895 /* LY_TextView.swift in Sources */,
 				D404D7D12A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift in Sources */,
 				D490696129D4DB3A00A20895 /* LY_OCR_ViewController.swift in Sources */,
 				D486943B29C747C400285AD6 /* LY_Placeholder_View.swift in Sources */,
 				D404D7BF2A19EBF300F9273B /* LY_Switch.swift in Sources */,
-				D4F79A832A2A902C00570BAC /* LY_ChatGPT.swift in Sources */,
 				D486945629C8554000285AD6 /* LY_TextField.swift in Sources */,
 				D4732CA529CA1CBD0071053C /* LY_TagCollectionViewCell.swift in Sources */,
+				D40E70112AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift in Sources */,
 				D4C5382A2A20BCE000F4B625 /* LY_Lists_Inspirations_Search_ViewController.swift in Sources */,
 				D4B6F7042A0BA02600DC3144 /* LY_Account_ViewController.swift in Sources */,
 				D490697129D5CE3E00A20895 /* LY_Recipe_WordTagger.swift in Sources */,

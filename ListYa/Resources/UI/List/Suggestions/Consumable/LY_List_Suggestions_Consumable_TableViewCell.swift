@@ -12,7 +12,17 @@ public class LY_List_Suggestions_Consumable_TableViewCell : LY_List_Consumable_T
 	
 	public var copyHandler:((LY_List.Consumable?)->Void)?
 	public var deleteHandler:((LY_List.Consumable?)->Void)?
-	private lazy var copyButton:LY_Button = {
+	public override var consumable: LY_List.Consumable? {
+		
+		didSet {
+			
+			if let usageCount = consumable?.usageCount {
+				
+				subtitleLabel.text = [String(key: "consumable.usageCount.0"),"\(usageCount)",String(key: "consumable.usageCount.1")].joined(separator: " ")
+			}
+		}
+	}
+	public lazy var copyButton:LY_Button = {
 		
 		$0.style = .transparent
 		$0.image = UIImage(systemName: "doc.on.doc")?.applyingSymbolConfiguration(.init(scale: .medium))

@@ -51,7 +51,26 @@ public class LY_Lists_Custom_ViewController: LY_Lists_ViewController {
 				tableView.headerView = tipPinView
 			}
 			
-			navigationItem.rightBarButtonItems = [searchBarButtonItem, state ? editButtonItem : nil].compactMap({ $0 })
+			navigationItem.rightBarButtonItems = [searchBarButtonItem, state ? editButtonItem : nil, .init(title: String(key: "lists.custom.sort.button"), menu: UIMenu(title: String(key: "lists.inspirations.sort.title"), children: [
+				
+				UIAction(title: String(key: "lists.custom.sort.creationDate"), image: UIImage(systemName: "calendar.badge.plus"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.creationDate > $1.creationDate })
+				}),
+				UIAction(title: String(key: "lists.custom.sort.modificationDate"), image: UIImage(systemName: "calendar.badge.clock"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.modificationDate > $1.modificationDate })
+				}),
+				UIAction(title: String(key: "lists.custom.sort.name"), image: UIImage(systemName: "textformat"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.name ?? "" < $1.name ?? "" })
+				}),
+				UIAction(title: String(key: "lists.custom.sort.consumables"), image: UIImage(systemName: "list.bullet"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.consumables.count > $1.consumables.count })
+				})
+				
+			]))].compactMap({ $0 })
 		}
 	}
 	private lazy var tipPinView:LY_List_Custom_Pin_Tip_View = .init()

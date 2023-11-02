@@ -27,12 +27,25 @@ public class LY_List_Consumable_TableViewCell : LY_TableViewCell {
 		$0.axis = .horizontal
 		$0.spacing = UI.Margins
 		$0.alignment = .center
+		
+		let stackView:UIStackView = .init(arrangedSubviews: [titleLabel,subtitleLabel])
+		stackView.axis = .vertical
+		$0.addArrangedSubview(stackView)
+		$0.addArrangedSubview(quantityLabel)
+		
 		return $0
 		
-	}(UIStackView(arrangedSubviews: [titleLabel,quantityLabel]))
+	}(UIStackView())
 	public lazy var titleLabel:LY_Label = {
 		
 		$0.font = Fonts.Content.Text.Bold
+		$0.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+		return $0
+		
+	}(LY_Label())
+	public lazy var subtitleLabel:LY_Label = {
+		
+		$0.font = Fonts.Content.Text.Regular.withSize(Fonts.Size-4)
 		$0.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 		return $0
 		

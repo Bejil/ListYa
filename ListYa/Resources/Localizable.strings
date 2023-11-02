@@ -127,14 +127,19 @@
 "lists.placeholder.label" = "Vous n'avez aucune liste pour le moment. Lancez-vous en créant votre première liste dès maintenant !";
 "lists.create.button" = "Créer une nouvelle liste";
 "lists.order.error" = "Une erreur s'est produite pendant la réorganisation de vos listes";
-"lists.title.suggestions" = "Nos recommandations";
+"lists.title.suggestions" = "Recommandations";
 "lists.title.unchecked" = "En cours";
 "lists.title.checked" = "Complètes";
+"lists.custom.sort.button" = "Trier";
+"lists.custom.sort.creationDate" = "Date de création";
+"lists.custom.sort.modificationDate" = "Date de modification";
+"lists.custom.sort.name" = "Nom";
+"lists.custom.sort.consumables" = "Nombre d'éléments";
 "lists.custom.tip.pin.title" = "Listes épinglées";
 "lists.custom.tip.pin.content" = "Épinglez vos listes favorites ou celles que vous utilisez le plus pour toujours pouvoir y avoir accès rapidement";
-"lists.custom.tip.suggestions.title" = "Nos recommandations";
+"lists.custom.tip.suggestions.title" = "Recommandations";
 "lists.custom.tip.suggestions.content" = "Explorez une liste complète d'éléments spécialement conçue en fonction de votre fréquence d'utilisation habituelle";
-"lists.suggestions.tip.title" = "Nos recommandations";
+"lists.suggestions.tip.title" = "Recommandations";
 "lists.suggestions.tip.content" = "Cette liste est composée des éléments que vous avez ajouté le plus souvent. Cela peut être un bon point de départ pour créer une nouvelle liste";
 "lists.inspirations.favorites.action" = "Favoris";
 "lists.inspirations.favorites.title" = "Favoris";
@@ -148,6 +153,7 @@
 "lists.inspirations.sort.button" = "Trier";
 "lists.inspirations.sort.title" = "Trier par";
 "lists.inspirations.sort.creationDate" = "Date de création";
+"lists.inspirations.sort.name" = "Nom";
 "lists.inspirations.sort.style" = "Type";
 "lists.inspirations.sort.diet" = "Régime";
 "lists.inspirations.sort.votes" = "Votes";
@@ -176,7 +182,6 @@
 "list.unchecked.label.single" = "élément restant";
 "list.unchecked.label.multiple" = "éléments restants";
 "list.suggestions.emoji" = "👍";
-"list.suggestions.name" = "Souvent ajoutés";
 "list.lock.action" = "Verrouiller";
 "list.unlock.action" = "Déverrouiller";
 "list.lock.succes.alert" = "Verrouillé";
@@ -204,9 +209,7 @@
 "list.publish.alert.button" = "Publier";
 "list.publish.alert.success" = "Publiée";
 "list.share.action" = "Partager";
-"list.edit.action" = "Modifier";
-"list.quantity.action.on" = "Afficher les quantités";
-"list.quantity.action.off" = "Masquer les quantités";
+"list.rename.action" = "Renommer";
 "list.creationDate.default" = "Créée le";
 "list.creationDate.ago" = "Créée il y a";
 "list.creationDate.hour" = " heure";
@@ -232,8 +235,8 @@
 "list.alert.create.textField.placeholder" = "Nom de la liste";
 "list.alert.create.button" = "Valider";
 "list.alert.create.success.alert" = "Créée";
-"list.alert.edit.title" = "Modifier";
-"list.alert.edit.success.alert" = "Modifié";
+"list.alert.edit.title" = "Renommer";
+"list.alert.edit.success.alert" = "Renommé";
 "list.alert.delete.label" = "Souhaitez-vous supprimer cette liste ?\nAttention, cette opération est définitive.";
 "list.alert.delete.button" = "Supprimer";
 "list.alert.delete.success.alert" = "Supprimé";
@@ -264,6 +267,7 @@
 "list.import.error.content" = "Une erreur est survenue pendant la récupération de la liste. Cette liste a déjà été ajoutée ou vous essayez peut-être de vous partager une de votre liste...";
 "list.import.alert.content" = "La nouvelle liste a été importée avec succès";
 "list.share.delete.alert" = "Vous avez été retiré de cette liste par son propriétaire";
+"list.settings.rename" = "Renommer";
 "list.settings.edit" = "Modifier";
 "list.settings.lock.on" = "Verouiller";
 "list.settings.lock.on.success" = "Verouillé";
@@ -290,6 +294,8 @@
 "consumable.delete.action" = "Supprimer";
 "consumable.rename.action" = "Renommer";
 "consumable.copy.action" = "Copier";
+"consumable.usageCount.0" = "Utilisé";
+"consumable.usageCount.1" = "fois";
 "consumable.alert.add.title" = "Ajouter";
 "consumable.alert.add.label" = "Créez ou ajoutez un élément parmi la liste de vos éléments les plus utilisés";
 "consumable.alert.add.textField.placeholder" = "Rechercher ou créer un élément";
@@ -333,9 +339,12 @@
 "inspirations.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "inspirations.copy.button" = "Copier";
 "inspirations.add.button" = "Ajouter à...";
-"inspirations.sort.usageCount" = "Récurrence d'usage";
-"inspirations.sort.modificationDate" = "Dernière utilisation";
-"inspirations.sort.alphabetical" = "Ordre alphabétique";
+
+"suggestions.export" = "Exporter";
+"suggestions.sort" = "Trier";
+"suggestions.sort.usageCount" = "Récurrence d'usage";
+"suggestions.sort.modificationDate" = "Dernière utilisation";
+"suggestions.sort.alphabetical" = "Ordre alphabétique";
 
 "list.tag.style.name.starter" = "Entrée";
 "list.tag.style.name.dish" = "Plat";

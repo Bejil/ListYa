@@ -23,133 +23,20 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			
 			shareStackView.list = list
 			
-			let state = !(list?.consumables.isEmpty ?? true)
-			navigationItem.rightBarButtonItems = [state ? editButtonItem : nil, .init(customView: shareStackView)].compactMap({ $0 })
+			navigationItem.rightBarButtonItems = [editButtonItem, .init(customView: shareStackView)].compactMap({ $0 })
 			
-			var children = [
+			var menuChildren = list?.menu.children ?? []
+			
+			if !(list?.consumables.isEmpty ?? true) {
 				
-				UIAction(title: String(key: "list.settings.edit"), image: UIImage(systemName: "list.bullet.indent"), handler: { [weak self] _ in
+				menuChildren.insert(UIAction(title: String(key: "list.settings.edit"), image: UIImage(systemName: "list.bullet.indent"), handler: { [weak self] _ in
 					
 					self?.setEditing(!(self?.isEditing ?? true), animated: true)
-				}),
-				UIAction(title: String(key: list?.isLocked ?? false ? "list.settings.lock.off" : "list.settings.lock.on"), image: UIImage(systemName: list?.isLocked ?? false ? "lock.open" : "lock"), handler: { [weak self] _ in
 					
-					self?.list?.isLocked = !(self?.list?.isLocked ?? false)
-					self?.list?.updateCustom() { [weak self] error in
-						
-						if let error = error {
-							
-							self?.list?.isLocked = !(self?.list?.isLocked ?? false)
-							LY_Alert_Controller.present(error)
-						}
-						else {
-							
-							LY_AlertView.present(title: String(key: self?.list?.isLocked ?? false ? "list.settings.lock.on.success" : "list.settings.lock.off.success"), preset: .custom(UIImage(systemName: self?.list?.isLocked ?? false ? "lock.open" : "lock")!))
-						}
-					}
-				}),
-				UIAction(title: String(key: list?.isPinned ?? false ? "list.pin.off.action" : "list.pin.on.action"), image: UIImage(systemName: list?.isPinned ?? false ? "pin.slash" : "pin"), handler: { [weak self] _ in
-					
-					self?.list?.isPinned = !(self?.list?.isPinned ?? false)
-					self?.list?.updateCustom({ [weak self] error in
-						
-						if let error = error {
-							
-							LY_Alert_Controller.present(error)
-							self?.list?.isPinned = !(self?.list?.isPinned ?? false)
-						}
-						else {
-							
-							LY_AlertView.present(title: String(key: self?.list?.isPinned ?? false ? "list.pin.on.succes" : "list.pin.off.succes"), preset: .custom(UIImage(systemName: self?.list?.isPinned ?? false ? "pin" : "pin.slash")!))
-						}
-					})
-				})
-			]
-			
-			if list?.isOwner ?? false {
-				
-				children.append(UIAction(title: String(key: "list.share.action"), image: UIImage(systemName: "paperplane"), handler: { [weak self] _ in
-					
-					LY_Ads.shared.presentRewardedInterstitial(LY_Ads.Identifiers.FullScreen.CustomShare) { [weak self] in
-						
-						let alertController:LY_List_Custom_Share_AlertController = .init()
-						alertController.list = self?.list
-						alertController.present()
-					}
-				}))
+				}), at: 0)
 			}
 			
-			children.append(UIAction(title: String(key: "list.export.action"), image: UIImage(systemName: "square.and.arrow.up"), handler: { [weak self] _ in
-				
-				self?.export()
-			}))
-			
-			if LY_User.current?.isAdmin ?? false {
-				
-				children.append(UIAction(title: String(key: "list.publish.action"), image: UIImage(systemName: "icloud.and.arrow.up"), handler: { [weak self] _ in
-					
-					let alertController:LY_Alert_Controller = .init()
-					alertController.title = String(key: "list.publish.alert.title")
-					alertController.add(String(key: "list.publish.alert.content.0"))
-					alertController.add(String(key: "list.publish.alert.content.1"))
-					alertController.add(String(key: "list.publish.alert.content.2"))
-					
-					let tagTextField:LY_TextField = .init()
-					tagTextField.placeholder = String(key: "list.publish.alert.tag")
-					tagTextField.type = .select
-					tagTextField.selectButton?.showsMenuAsPrimaryAction = true
-					tagTextField.selectButton?.menu = .init(children: LY_List.Tag.Style.allCases.filter({ $0 != .Custom }).compactMap({ style in
-						
-						UIAction(title: style.name, handler: { [weak self] _ in
-							
-							self?.list?.tag = .init()
-							self?.list?.tag?.style = style
-							tagTextField.text = style.name
-						})
-					}))
-					alertController.add(tagTextField)
-					
-					let dietTextField:LY_TextField = .init()
-					dietTextField.placeholder = String(key: "list.publish.alert.diet")
-					dietTextField.type = .select
-					dietTextField.selectButton?.showsMenuAsPrimaryAction = true
-					dietTextField.selectButton?.menu = .init(children: LY_List.Diet.allCases.compactMap({ diet in
-						
-						UIAction(title: diet.name, handler: { [weak self] _ in
-							
-							self?.list?.diet = diet
-							dietTextField.text = diet.name
-						})
-					}))
-					alertController.add(dietTextField)
-					
-					alertController.addButton(title: String(key: "list.publish.alert.button")) { [weak self] button in
-						
-						button?.isLoading = true
-						
-						self?.list?.saveInspirations({ error in
-							
-							button?.isLoading = false
-							
-							alertController.close {
-								
-								if let error = error {
-									
-									LY_Alert_Controller.present(error)
-								}
-								else {
-									
-									LY_AlertView.present(title: String(key: "list.publish.alert.success"), preset: .done)
-								}
-							}
-						})
-					}
-					alertController.addCancelButton()
-					alertController.present()
-				}))
-			}
-			
-			editButton.menu = .init(children: children)
+			editButton.menu = UIMenu(children: menuChildren)
 			
 			buttonsStackView.isHidden = list?.isLocked ?? false
 			
@@ -163,14 +50,84 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 					}
 					else if change == .removed {
 						
-						let alertController = LY_Alert_Controller.present(LY_Error(String(key: "list.share.delete.alert")))
-						alertController.dismissHandler = { [weak self] in
+						if !(list?.isOwner ?? false) {
+							
+							let alertController = LY_Alert_Controller.present(LY_Error(String(key: "list.share.delete.alert")))
+							alertController.dismissHandler = { [weak self] in
+								
+								self?.navigationController?.popViewController(animated: true)
+							}
+						}
+						else {
 							
 							self?.navigationController?.popViewController(animated: true)
 						}
 					}
 				}
 			}
+			
+//			LY_List.getAllInspirations { [weak self] lists, error in
+//				
+//				var inspirationWithLeastDifference:LY_List? = nil
+//				
+//				lists?.forEach({
+//					
+//					let inspirationWithLeastDifferenceConsumables = inspirationWithLeastDifference?.consumables.filter({ !(self?.list?.consumables.contains($0) ?? false)})
+//					let diffConsumables = $0.consumables.filter({ !(self?.list?.consumables.contains($0) ?? false)})
+//					
+//					if (1...5).contains(diffConsumables.count), diffConsumables.count < inspirationWithLeastDifferenceConsumables?.count ?? 0 {
+//						
+//						inspirationWithLeastDifference = $0
+//					}
+//				})
+//				
+//				if let inspiration = inspirationWithLeastDifference {
+//					
+//					let consumables = inspiration.consumables.filter { !(self?.list?.consumables.contains($0) ?? false) }
+//					
+//					let alertController:LY_Alert_Controller = .init()
+//					alertController.title = String(key: "Suggestions")
+//					alertController.add(String(key: "Votre liste semble rassembler des éléments similaires à celle-ci"))
+//					
+//					let titleLabel = alertController.add(inspiration.name)
+//					titleLabel.font = Fonts.Content.Title.H3
+//					
+//					alertController.add(String(key: "Voulez-vous ajouter les éléments manquants ?"))
+//					
+//					let consumablesNames = consumables.compactMap({ $0.name })
+//					consumablesNames.forEach({
+//						
+//						let label = alertController.add($0)
+//						label.contentInsets = .init(vertical: UI.Margins/3)
+//						
+//						if $0 != consumablesNames.last {
+//							
+//							label.addLine(position: .bottom)
+//							alertController.contentStackView.setCustomSpacing(0, after: label)
+//						}
+//					})
+//					
+//					alertController.addButton(title: String(key: "Oui")) { [weak self] _ in
+//						
+//						self?.list?.consumables.append(contentsOf: consumables)
+//						self?.list?.updateCustom({ [weak self] error in
+//							
+//							if let error = error {
+//								
+//								LY_Alert_Controller.present(error)
+//							}
+//							else {
+//								
+//								LY_AlertView.present(title: String(key: "consumable.alert.add.success.alert"), preset: .done)
+//								
+//								self?.list = self?.list
+//							}
+//						})
+//					}
+//					alertController.addCancelButton()
+//					alertController.present()
+//				}
+//			}
 		}
 	}
 	private var listener:ListenerRegistration?
