@@ -17,8 +17,6 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			
 			navigationItem.title = list?.fullName
 			
-			updateBarButtonItems()
-			
 			imageView.url = list?.pictureUrl
 			imageView.isHidden = imageView.url?.isEmpty ?? true
 			
@@ -31,6 +29,25 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 				
 				label.text = String(key: "list.description.placeholder")
 				textView.text = String(key: "list.description.placeholder")
+			}
+			
+			if list?.pictureUrl?.isEmpty ?? true && list?.description?.isEmpty ?? true {
+				
+				let placeholderView:LY_Placeholder_View = view.showPlaceholder(.Empty)
+				placeholderView.addLabel(String(key: "list.description.placeholder"))
+				placeholderView.addButton(String(key: "list.description.placeholder.button")) { [weak self] _ in
+					
+					self?.view.dismissPlaceholder()
+					
+					if self?.list?.isOwner ?? false || LY_User.current?.isAdmin ?? false {
+						
+						self?.setEditing(true, animated: false)
+					}
+				}
+			}
+			else {
+				
+				updateBarButtonItems()
 			}
 		}
 	}

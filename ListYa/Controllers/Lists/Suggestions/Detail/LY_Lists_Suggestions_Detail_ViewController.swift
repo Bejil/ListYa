@@ -417,7 +417,7 @@ extension LY_Lists_Suggestions_Detail_ViewController {
 			}
 			cell.copyHandler = { [weak self] consumable in
 				
-				consumable?.copy(source: self?.list, nil)
+				consumable?.copy(source: self?.list)
 			}
 			
 			return cell

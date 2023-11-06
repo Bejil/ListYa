@@ -421,7 +421,7 @@ extension LY_List.Consumable {
 		}
 	}
 	
-	public func copy(source:LY_List?, _ completion:((((Error?)->Void)?)->Void)?) {
+	public func copy(source:LY_List?) {
 		
 		let alertController = LY_Alert_Controller.presentLoading()
 		
@@ -462,7 +462,7 @@ extension LY_List.Consumable {
 									list.consumables.append(consumable)
 								}
 								
-								completion?({ error in
+								list.updateCustom { error in
 									
 									button?.isLoading = false
 									
@@ -477,7 +477,7 @@ extension LY_List.Consumable {
 											LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
 										}
 									}
-								})
+								}
 							}
 							button.style = .tinted
 							button.configuration?.baseBackgroundColor = list.color?.color
@@ -526,5 +526,97 @@ extension LY_List.Consumable {
 		button.isDelete = true
 		alertController.addCancelButton()
 		alertController.present()
+	}
+	
+	public func move(source:LY_List?) {
+		
+		let alertController = LY_Alert_Controller.presentLoading()
+		
+		LY_List.getAllCustom { [weak self] lists, error in
+			
+			alertController.close() {
+				
+				if let error = error {
+					
+					LY_Alert_Controller.present(error)
+				}
+				else {
+					
+					let lc_lists = lists?.filter({ $0 != source })
+					
+					if lc_lists?.isEmpty ?? true {
+						
+						LY_Alert_Controller.present(LY_Error("placeholder.empty.content"))
+					}
+					else {
+						
+						let alertController:LY_Alert_Controller = .init()
+						alertController.title = String(key: "consumable.alert.move.title")
+						alertController.add(String(key: "consumable.alert.move.content"))
+						
+						lc_lists?.forEach({ list in
+							
+							let button = alertController.addButton(title: list.fullName) { [weak self] button in
+								
+								button?.isLoading = true
+								
+								if let existingConsumable = list.consumables.first(where: { $0 == self }) {
+									
+									existingConsumable.quantity = (existingConsumable.quantity ?? 0) + (self?.quantity ?? 0)
+								}
+								else if let consumable = self {
+									
+									list.consumables.append(consumable)
+								}
+								
+								list.updateCustom { error in
+									
+									button?.isLoading = false
+									
+									if let error = error {
+										
+										alertController.close() {
+											
+											LY_Alert_Controller.present(error)
+										}
+									}
+									else {
+										
+										if let consumable = self, let index = source?.consumables.firstIndex(of: consumable) {
+											
+											source?.consumables.remove(at: index)
+										}
+										
+										button?.isLoading = true
+										
+										source?.updateCustom { error in
+											
+											button?.isLoading = false
+											
+											alertController.close() {
+												
+												if let error = error {
+													
+													LY_Alert_Controller.present(error)
+												}
+												else {
+													
+													LY_AlertView.present(title: String(key: "consumable.alert.move.success.alert"), preset: .done)
+												}
+											}
+										}
+									}
+								}
+							}
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
+						})
+						
+						alertController.addCancelButton()
+						alertController.present(as: .Sheet)
+					}
+				}
+			}
+		}
 	}
 }

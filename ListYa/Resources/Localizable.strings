@@ -283,8 +283,11 @@
 "consumables.delete.error" = "Une erreur s'est produite pendant la suppression";
 
 //MARK: - Consumable
-"consumable.alert.copy.title" = "Ajouter à...";
-"consumable.alert.copy.content" = "Sélectionnez la liste à laquelle vous voulez ajouter ces éléments";
+"consumable.alert.copy.title" = "Copier dans...";
+"consumable.alert.copy.content" = "Sélectionnez la liste dans laquelle vous voulez copier ces éléments";
+"consumable.alert.move.title" = "Déplacer dans...";
+"consumable.alert.move.content" = "Sélectionnez la liste dans laquelle vous voulez déplacer ces éléments";
+"consumable.alert.move.success.alert" = "Déplacé";
 "consumable.alert.delete.label" = "Souhaitez-vous supprimer ce ou ces éléments ?\nAttention, cette opération est définitive.";
 "consumable.alert.delete.button" = "Supprimer";
 "consumable.alert.delete.success.alert" = "Supprimé";
@@ -294,6 +297,7 @@
 "consumable.delete.action" = "Supprimer";
 "consumable.rename.action" = "Renommer";
 "consumable.copy.action" = "Copier";
+"consumable.move.action" = "Déplacer";
 "consumable.usageCount.0" = "Utilisé";
 "consumable.usageCount.1" = "fois";
 "consumable.alert.add.title" = "Ajouter";

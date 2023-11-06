@@ -269,13 +269,13 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				
 				let viewController:LY_Lists_Detail_Description_ViewController = .init()
 				viewController.list = self?.list
-				self?.navigationController?.pushViewController(viewController, animated: true)
+				UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
 			}
 			else {
 				
 				let viewController:LY_Lists_Custom_Detail_Description_ViewController = .init()
 				viewController.list = self?.list
-				self?.navigationController?.pushViewController(viewController, animated: true)
+				UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
 			}
 		}))
 		
@@ -995,12 +995,14 @@ extension LY_Lists_Custom_Detail_ViewController {
 				})
 			}
 			
+			cell.moveHandler = { [weak self] consumable in
+				
+				consumable?.move(source: self?.list)
+			}
+			
 			cell.copyHandler = { [weak self] consumable in
 				
-				consumable?.copy(source: self?.list, { [weak self] closure in
-					
-					self?.list?.updateCustom(closure)
-				})
+				consumable?.copy(source: self?.list)
 			}
 			
 			cell.deleteHandler = { [weak self] consumable in

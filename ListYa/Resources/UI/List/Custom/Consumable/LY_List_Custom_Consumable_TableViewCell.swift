@@ -37,6 +37,7 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 	}
 	public var deleteHandler:((LY_List.Consumable?)->Void)?
 	public var renameHandler:((LY_List.Consumable?)->Void)?
+	public var moveHandler:((LY_List.Consumable?)->Void)?
 	public var copyHandler:((LY_List.Consumable?)->Void)?
 	public var quantityHandler:((LY_List.Consumable?)->Void)?
 	public lazy var statusButton:LY_Button = {
@@ -90,6 +91,11 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 				self?.copy()
 			})
 			
+			children.append(UIAction(title: String(key: "consumable.move.action"), image: UIImage(systemName: "tray.and.arrow.down")) { [weak self] action in
+				
+				self?.move()
+			})
+			
 			children.append(UIAction(title: String(key: "consumable.delete.action"), image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] action in
 				
 				self?.delete()
@@ -112,6 +118,15 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 			deleteContextualAction.image = UIImage(systemName: "trash")
 			deleteContextualAction.backgroundColor = Colors.Button.Delete.Background
 			actionsArray.append(deleteContextualAction)
+			
+			let moveContextualAction:UIContextualAction = .init(style: .destructive, title: String(key: "consumable.move.action")) { [weak self] _, _, completion in
+				
+				self?.move()
+				completion(true)
+			}
+			moveContextualAction.image = UIImage(systemName: "tray.and.arrow.down")
+			moveContextualAction.backgroundColor = Colors.Primary
+			actionsArray.append(moveContextualAction)
 			
 			let copyContextualAction:UIContextualAction = .init(style: .destructive, title: String(key: "consumable.copy.action")) { [weak self] _, _, completion in
 				
@@ -182,6 +197,11 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 	private func rename() {
 		
 		renameHandler?(consumable)
+	}
+	
+	private func move() {
+		
+		moveHandler?(consumable)
 	}
 	
 	private func copy() {

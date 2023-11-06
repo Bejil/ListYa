@@ -15,6 +15,8 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 		didSet {
 			
 			updateNavigationButtons()
+			
+			descriptionView.isHidden = list?.pictureUrl?.isEmpty ?? true && list?.description?.isEmpty ?? true && !(LY_User.current?.isAdmin ?? false)
 		}
 	}
 	private lazy var voteDownButton:LY_Button = {
@@ -177,7 +179,7 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 			
 			let viewController:LY_Lists_Inspirations_Detail_Description_ViewController = .init()
 			viewController.list = self?.list
-			self?.navigationController?.pushViewController(viewController, animated: true)
+			UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
 		}))
 		
 		let copyButton:LY_Button = .init(String(key: "inspirations.copy.button")) { [weak self] button in
@@ -716,10 +718,7 @@ extension LY_Lists_Inspirations_Detail_ViewController {
 			cell.consumable = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section })[indexPath.row]
 			cell.copyHandler = { [weak self] consumable in
 				
-				consumable?.copy(source: self?.list, { [weak self] closure in
-					
-					self?.list?.updateInspirations(closure)
-				})
+				consumable?.copy(source: self?.list)
 			}
 			
 			if LY_User.current?.isAdmin ?? false {
