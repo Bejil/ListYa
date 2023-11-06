@@ -385,114 +385,39 @@ extension LY_Lists_Suggestions_Detail_ViewController {
 			cell.consumable = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section })[indexPath.row]
 			cell.deleteHandler = { [weak self] consumable in
 				
-				if let consumable = consumable {
+				consumable?.delete(source: self?.list, { [weak self] closure in
 					
-					let alertController:LY_Alert_Controller = .init()
-					alertController.title = consumable.name
-					alertController.add(String(key: "consumable.alert.delete.label"))
-					
-					let button = alertController.addButton(title: String(key: "consumable.alert.delete.button")) { [weak self] button in
+					LY_User.current?.consumables.removeAll(where: { $0 == consumable })
+					LY_User.current?.update { [weak self] error in
 						
-						button?.isLoading = true
-						
-						LY_User.current?.consumables.removeAll(where: { $0 == consumable })
-						self?.list?.consumables.removeAll(where: { $0 == consumable })
-						
-						LY_User.current?.update({ error in
+						if error == nil {
 							
-							button?.isLoading = false
-							
-							alertController.close() { [weak self] in
-								
-								if let error = error {
-									
-									LY_Alert_Controller.present(error)
-								}
-								else {
-									
-									LY_AlertView.present(title: String(key: "consumable.alert.delete.success.alert"), preset: .done)
-									
-									self?.list = self?.list
-								}
-							}
-						})
+							self?.list = self?.list
+						}
+						
+						closure?(error)
 					}
-					button.isDelete = true
-					alertController.addCancelButton()
-					alertController.present()
-				}
+				})
+			}
+			cell.renameHandler = { [weak self] consumable in
+				
+				consumable?.rename(source: self?.list, { [weak self] closure in
+					
+					LY_User.current?.consumables.first(where: { $0 == consumable })?.name = consumable?.name
+					LY_User.current?.update { [weak self] error in
+						
+						if error == nil {
+							
+							self?.list = self?.list
+						}
+						
+						closure?(error)
+					}
+				})
 			}
 			cell.copyHandler = { [weak self] consumable in
 				
-				if let consumable = consumable {
-					
-					let alertController = LY_Alert_Controller.presentLoading()
-					
-					LY_List.getAllCustom { [weak self] lists, error in
-						
-						alertController.close() {
-							
-							if let error = error {
-								
-								LY_Alert_Controller.present(error)
-							}
-							else {
-								
-								let lc_lists = lists?.filter({ $0 != self?.list })
-								
-								if lc_lists?.isEmpty ?? true {
-									
-									LY_Alert_Controller.present(LY_Error("placeholder.empty.content"))
-								}
-								else {
-									
-									let alertController:LY_Alert_Controller = .init()
-									alertController.title = String(key: "consumable.alert.copy.title")
-									alertController.add(String(key: "consumable.alert.copy.content"))
-									
-									lc_lists?.forEach({ list in
-										
-										let button = alertController.addButton(title: list.fullName) { button in
-											
-											button?.isLoading = true
-											
-											if let existingConsumable = list.consumables.first(where: { $0 == consumable }) {
-												
-												existingConsumable.quantity = (existingConsumable.quantity ?? 0) + (consumable.quantity ?? 0)
-											}
-											else {
-												
-												list.consumables.append(consumable)
-											}
-											
-											list.updateCustom { error in
-												
-												button?.isLoading = false
-												
-												alertController.close {
-													
-													if let error = error {
-														
-														LY_Alert_Controller.present(error)
-													}
-													else {
-														
-														LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
-													}
-												}
-											}
-										}
-										button.style = .tinted
-										button.configuration?.baseBackgroundColor = list.color?.color
-									})
-									
-									alertController.addCancelButton()
-									alertController.present(as: .Sheet)
-								}
-							}
-						}
-					}
-				}
+				consumable?.copy(source: self?.list, nil)
 			}
 			
 			return cell

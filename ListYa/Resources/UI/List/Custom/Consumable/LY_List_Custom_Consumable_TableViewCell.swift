@@ -80,7 +80,7 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 			
 			var children:[UIMenuElement] = .init()
 			
-			children.append(UIAction(title: String(key: "consumable.rename.action"), image: UIImage(systemName: "square.and.pencil")) { [weak self] action in
+			children.append(UIAction(title: String(key: "consumable.rename.action"), image: UIImage(systemName: "textformat")) { [weak self] action in
 				
 				self?.rename()
 			})
@@ -127,7 +127,7 @@ public class LY_List_Custom_Consumable_TableViewCell : LY_List_Consumable_TableV
 				self?.rename()
 				completion(true)
 			}
-			renameContextualAction.image = UIImage(systemName: "square.and.pencil")
+			renameContextualAction.image = UIImage(systemName: "textformat")
 			renameContextualAction.backgroundColor = Colors.Secondary
 			actionsArray.append(renameContextualAction)
 			

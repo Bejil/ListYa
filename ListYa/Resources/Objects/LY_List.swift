@@ -316,6 +316,13 @@ extension LY_List {
 		
 		do {
 			
+			
+			sharedUids = nil
+			shares = nil
+			isLocked = false
+			isPinned = false
+			isOwner = false
+			
 			try Firestore.firestore().collection("listsInspirations").addDocument(from: self)
 			completion?(nil)
 		}

@@ -265,9 +265,8 @@ extension LY_List {
 	
 	public func export() {
 		
-		let fullName = fullName
 		let consumables = consumables.compactMap({ $0.fullName }).map({ "• \($0)" })
-		let strings = ([fullName] + consumables).compactMap({ $0 }).joined(separator: "\n")
+		let strings = [fullName, consumables.compactMap({ $0 }).joined(separator: "\n"), description?.rtfAttributedString?.string].compactMap({ $0 }).joined(separator: "\n\n")
 		
 		UI.MainController.present(UIActivityViewController(activityItems: [strings], applicationActivities: nil), animated: true, completion: nil)
 	}
@@ -306,6 +305,223 @@ extension LY_List {
 					}
 				}
 			}
+		}
+		button.isDelete = true
+		alertController.addCancelButton()
+		alertController.present()
+	}
+}
+
+extension LY_List.Consumable {
+	
+	public func rename(source:LY_List?, _ completion:((((Error?)->Void)?)->Void)?) {
+		
+		let alertController:LY_Alert_Controller = .init()
+		alertController.title = String(key: "consumable.alert.rename.title")
+		
+		let textField:LY_TextField = .init()
+		textField.placeholder = String(key: "consumable.alert.rename.textField.placeholder")
+		textField.text = name
+		textField.isMandatory = true
+		alertController.add(textField)
+		
+		let tagsView:LY_TagsView = .init()
+		tagsView.isHidden = true
+		
+		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
+			
+			tagsView.reset()
+			
+			consumables?.prefix(10).forEach({ consumable in
+				
+				if let name = consumable.name {
+					
+					let tag:LY_Tag = .init()
+					tag.text = name
+					tag.customData = consumable
+					tag.actionHandler = { _ in
+						
+						textField.text = consumable.name
+						textField.changeHandler?(textField)
+					}
+					tagsView.add(tag)
+				}
+			})
+		}
+		
+		let mostUsedClosure:(()->Void) = {
+			
+			fillTagsView(textField.text?.isEmpty ?? false ? LY_List.Consumable.mostUsed?.filter({
+				
+				$0.name?.folding(options: .diacriticInsensitive, locale: nil) != textField.text?.folding(options: .diacriticInsensitive, locale: nil) &&
+				!(source?.consumables.contains($0) ?? false)
+			}) : nil)
+		}
+		
+		alertController.add(tagsView)
+		mostUsedClosure()
+		
+		let button = alertController.addButton(title: String(key: "consumable.alert.rename.button")) { [weak self] button in
+			
+			self?.name = textField.text
+			
+			button?.isLoading = true
+			
+			completion?({ error in
+				
+				button?.isLoading = false
+				
+				alertController.close() {
+					
+					if let error = error {
+						
+						LY_Alert_Controller.present(error)
+					}
+					else {
+						
+						LY_AlertView.present(title: String(key: "consumable.alert.rename.success.alert"), preset: .done)
+					}
+				}
+			})
+		}
+		
+		textField.changeHandler = { textField in
+			
+			button.isEnabled = !(textField?.text?.isEmpty ?? true)
+			
+			let searchedConsumables = LY_User.current?.consumables.filter({
+				
+				$0.name?.folding(options: .diacriticInsensitive, locale: nil).localizedCaseInsensitiveContains(textField?.text ?? "") ?? false &&
+				$0.name?.folding(options: .diacriticInsensitive, locale: nil) != textField?.text?.folding(options: .diacriticInsensitive, locale: nil) &&
+				!(source?.consumables.contains($0) ?? true)
+			})
+			
+			if searchedConsumables?.isEmpty ?? true {
+				
+				mostUsedClosure()
+			}
+			else {
+				
+				fillTagsView(searchedConsumables)
+			}
+		}
+		
+		textField.returnHandler = { _ in
+			
+			if button.isEnabled {
+				
+				button.sendActions(for: .touchUpInside)
+			}
+		}
+		
+		alertController.addCancelButton()
+		alertController.present {
+			
+			textField.becomeFirstResponder()
+		}
+	}
+	
+	public func copy(source:LY_List?, _ completion:((((Error?)->Void)?)->Void)?) {
+		
+		let alertController = LY_Alert_Controller.presentLoading()
+		
+		LY_List.getAllCustom { [weak self] lists, error in
+			
+			alertController.close() {
+				
+				if let error = error {
+					
+					LY_Alert_Controller.present(error)
+				}
+				else {
+					
+					let lc_lists = lists?.filter({ $0 != source })
+					
+					if lc_lists?.isEmpty ?? true {
+						
+						LY_Alert_Controller.present(LY_Error("placeholder.empty.content"))
+					}
+					else {
+						
+						let alertController:LY_Alert_Controller = .init()
+						alertController.title = String(key: "consumable.alert.copy.title")
+						alertController.add(String(key: "consumable.alert.copy.content"))
+						
+						lc_lists?.forEach({ list in
+							
+							let button = alertController.addButton(title: list.fullName) { [weak self] button in
+								
+								button?.isLoading = true
+								
+								if let existingConsumable = list.consumables.first(where: { $0 == self }) {
+									
+									existingConsumable.quantity = (existingConsumable.quantity ?? 0) + (self?.quantity ?? 0)
+								}
+								else if let consumable = self {
+									
+									list.consumables.append(consumable)
+								}
+								
+								completion?({ error in
+									
+									button?.isLoading = false
+									
+									alertController.close() {
+										
+										if let error = error {
+											
+											LY_Alert_Controller.present(error)
+										}
+										else {
+											
+											LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
+										}
+									}
+								})
+							}
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
+						})
+						
+						alertController.addCancelButton()
+						alertController.present(as: .Sheet)
+					}
+				}
+			}
+		}
+	}
+	
+	public func delete(source:LY_List?, _ completion:((((Error?)->Void)?)->Void)?) {
+		
+		let alertController:LY_Alert_Controller = .init()
+		alertController.title = name
+		alertController.add(String(key: "consumable.alert.delete.label"))
+		
+		let button = alertController.addButton(title: String(key: "consumable.alert.delete.button")) { [weak self] button in
+			
+			button?.isLoading = true
+			
+			if let consumable = self, let index = source?.consumables.firstIndex(of: consumable) {
+				
+				source?.consumables.remove(at: index)
+			}
+			
+			completion?({ error in
+				
+				button?.isLoading = false
+				
+				alertController.close() {
+					
+					if let error = error {
+						
+						LY_Alert_Controller.present(error)
+					}
+					else {
+						
+						LY_AlertView.present(title: String(key: "consumable.alert.delete.success.alert"), preset: .done)
+					}
+				}
+			})
 		}
 		button.isDelete = true
 		alertController.addCancelButton()
