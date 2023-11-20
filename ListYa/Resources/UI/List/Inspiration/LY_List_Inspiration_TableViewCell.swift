@@ -43,6 +43,7 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 			favoriteButton.configuration?.baseForegroundColor =  favoriteState ? Colors.Primary : Colors.Content.Text.withAlphaComponent(0.5)
 			
 			editButton.menu = menu
+			editButton.isHidden = !(LY_User.current?.isAdmin ?? false)
 		}
 	}
 	private lazy var tagsStackView:UIStackView = {
