@@ -13,8 +13,9 @@ public class LY_TabBarController : UITabBarController {
 	public enum Indexes : Int {
 		
 		case Lists = 0
-		case Inspirations = 1
-		case Account = 2
+		case Menu = 1
+		case Inspirations = 2
+		case Account = 3
 	}
 	
 	private lazy var indicatorView:UIView = {
@@ -59,6 +60,7 @@ public class LY_TabBarController : UITabBarController {
 		tabBar.tintColor = .white
 		
 		viewControllers = [LY_NavigationController(rootViewController: LY_Lists_Custom_ViewController()),
+						   LY_NavigationController(rootViewController: LY_Menu_ViewController()),
 						   LY_NavigationController(rootViewController: LY_Lists_Inspirations_ViewController()),
 						   LY_NavigationController(rootViewController: LY_Account_ViewController())]
 		delegate = self

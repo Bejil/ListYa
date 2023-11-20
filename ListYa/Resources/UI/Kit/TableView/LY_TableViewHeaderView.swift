@@ -17,8 +17,7 @@ public class LY_TableViewHeaderView : UITableViewHeaderFooterView {
 	public lazy var label:LY_Label = {
 		
 		$0.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-1)
-		$0.textColor = Colors.Content.Text.withAlphaComponent(0.5)
-		$0.backgroundColor = Colors.Background.View
+		$0.textColor = Colors.Content.Text.withAlphaComponent(0.75)
 		return $0
 		
 	}(LY_Label())
@@ -27,13 +26,16 @@ public class LY_TableViewHeaderView : UITableViewHeaderFooterView {
 		
 		super.init(reuseIdentifier: reuseIdentifier)
 		
-		backgroundView = .init()
-		backgroundView?.backgroundColor = Colors.Background.View
+		let blurredEffectView = UIVisualEffectView(effect: UIBlurEffect(style: .extraLight))
+		contentView.addSubview(blurredEffectView)
+		blurredEffectView.snp.makeConstraints { make in
+			make.edges.equalToSuperview()
+		}
 		
 		contentView.addSubview(label)
 		label.snp.makeConstraints { make in
-			make.left.top.right.equalToSuperview().inset(UI.Margins)
-			make.bottom.equalToSuperview().inset(UI.Margins/2)
+			make.left.right.equalToSuperview().inset(UI.Margins)
+			make.top.bottom.equalToSuperview().inset(UI.Margins/2)
 		}
 	}
 	

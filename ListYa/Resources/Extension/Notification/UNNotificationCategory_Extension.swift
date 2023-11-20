@@ -13,6 +13,7 @@ extension UNNotificationCategory {
 	public enum Category : String, CaseIterable {
 
 		case Lists = "lists"
+		case Menu = "menu"
 		case Inspirations = "inspirations"
 		case Account = "account"
 		case Share = "share"

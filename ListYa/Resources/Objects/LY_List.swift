@@ -111,6 +111,12 @@ public class LY_List : Codable, Equatable {
 		case LactoseFree = "lactoseFree"
 	}
 	
+	public class ScheduleDate : Codable {
+		
+		public var start:Date?
+		public var end:Date?
+	}
+	
 	public static func == (lhs: LY_List, rhs: LY_List) -> Bool {
 		
 		return lhs.id == rhs.id
@@ -135,6 +141,7 @@ public class LY_List : Codable, Equatable {
 	public var diet:Diet? = .Flexitarian
 	public var isLocked:Bool?
 	public var pictureUrl:String?
+	public var scheduleDates:[ScheduleDate]?
 }
 
 extension LY_List {
@@ -316,7 +323,7 @@ extension LY_List {
 		
 		do {
 			
-			
+			scheduleDates = nil
 			sharedUids = nil
 			shares = nil
 			isLocked = false
@@ -483,28 +490,6 @@ extension LY_List {
 	public func getShareUrl(_ withSync:Bool) -> URL? {
 		
 		return URL(string: "listya://share?id=\(id ?? "")&isSynch=\(withSync ? "true" : "false")")
-	}
-	
-	public func scheduleLastConsultation() {
-		
-		let consumables = consumables.unchecked
-		
-		if !(consumables?.isEmpty ?? true) {
-			
-			let count = consumables?.count ?? 0
-			
-			let content:UNMutableNotificationContent = .init()
-			content.title = name ?? ""
-			content.body = [String(key: "list.lastConsultation.notification.content"),"\(count) " + String(key: count < 2 ? "list.unchecked.label.single" : "list.unchecked.label.multiple")].joined(separator: "\n")
-			content.sound = UNNotificationSound.default
-			content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
-			content.userInfo = ["id": id ?? ""]
-			
-			let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
-			
-			let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.ListLastConsultation.rawValue, content: content, trigger: trigger)
-			LY_Notifications.shared.schedule(request)
-		}
 	}
 	
 	public var votesUpCount:Int? {

@@ -66,68 +66,49 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				}
 			}
 			
-//			LY_List.getAllInspirations { [weak self] lists, error in
-//				
-//				var inspirationWithLeastDifference:LY_List? = nil
-//				
-//				lists?.forEach({
-//					
-//					let inspirationWithLeastDifferenceConsumables = inspirationWithLeastDifference?.consumables.filter({ !(self?.list?.consumables.contains($0) ?? false)})
-//					let diffConsumables = $0.consumables.filter({ !(self?.list?.consumables.contains($0) ?? false)})
-//					
-//					if (1...5).contains(diffConsumables.count), diffConsumables.count < inspirationWithLeastDifferenceConsumables?.count ?? 0 {
-//						
-//						inspirationWithLeastDifference = $0
-//					}
-//				})
-//				
-//				if let inspiration = inspirationWithLeastDifference {
-//					
-//					let consumables = inspiration.consumables.filter { !(self?.list?.consumables.contains($0) ?? false) }
-//					
-//					let alertController:LY_Alert_Controller = .init()
-//					alertController.title = String(key: "Suggestions")
-//					alertController.add(String(key: "Votre liste semble rassembler des éléments similaires à celle-ci"))
-//					
-//					let titleLabel = alertController.add(inspiration.name)
-//					titleLabel.font = Fonts.Content.Title.H3
-//					
-//					alertController.add(String(key: "Voulez-vous ajouter les éléments manquants ?"))
-//					
-//					let consumablesNames = consumables.compactMap({ $0.name })
-//					consumablesNames.forEach({
-//						
-//						let label = alertController.add($0)
-//						label.contentInsets = .init(vertical: UI.Margins/3)
-//						
-//						if $0 != consumablesNames.last {
-//							
-//							label.addLine(position: .bottom)
-//							alertController.contentStackView.setCustomSpacing(0, after: label)
-//						}
-//					})
-//					
-//					alertController.addButton(title: String(key: "Oui")) { [weak self] _ in
-//						
-//						self?.list?.consumables.append(contentsOf: consumables)
-//						self?.list?.updateCustom({ [weak self] error in
-//							
-//							if let error = error {
-//								
-//								LY_Alert_Controller.present(error)
-//							}
-//							else {
-//								
-//								LY_AlertView.present(title: String(key: "consumable.alert.add.success.alert"), preset: .done)
-//								
-//								self?.list = self?.list
-//							}
-//						})
-//					}
-//					alertController.addCancelButton()
-//					alertController.present()
-//				}
-//			}
+			tableView.tableHeaderView = nil
+			
+			if let nextScheduleDate = list?.scheduleDates?.filter({ $0.end ?? Date() > Date() }).sorted(by: { $0.start ?? Date() < $1.start ?? Date() }).first?.start {
+				
+				let imageView:LY_ImageView = .init(image: UIImage(systemName: "calendar"))
+				imageView.tintColor = Colors.Primary
+				imageView.snp.makeConstraints { make in
+					make.size.equalTo(1.25*UI.Margins)
+				}
+				
+				let titleLabel:LY_Label = .init([String(key: "list.programmed.title"),RelativeDateTimeFormatter().string(for: nextScheduleDate)].compactMap({ $0 }).joined(separator: " "))
+				titleLabel.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+				
+				let button:LY_Button = .init() { _ in
+					
+					LY_TabBarController.select(.Menu)
+					(((UI.MainController.tabBarController as? LY_TabBarController)?.selectedViewController as? LY_NavigationController)?.viewControllers.first as? LY_Menu_ViewController)?.selectedDate = nextScheduleDate
+				}
+				button.isPrimary = false
+				button.style = .transparent
+				button.image = UIImage(systemName: "chevron.right.circle.fill")?.withConfiguration(UIImage.SymbolConfiguration(scale: .medium))
+				button.configuration?.baseForegroundColor = Colors.Content.Text.withAlphaComponent(0.25)
+				button.snp.makeConstraints { make in
+					make.size.equalTo(1.5*UI.Margins)
+				}
+				
+				let stackView:UIStackView = .init(arrangedSubviews: [imageView,titleLabel,button])
+				stackView.axis = .horizontal
+				stackView.spacing = UI.Margins
+				stackView.alignment = .center
+				stackView.isLayoutMarginsRelativeArrangement = true
+				stackView.layoutMargins = .init(horizontal: UI.Margins, vertical: UI.Margins/2)
+				stackView.backgroundColor = Colors.Content.Text.withAlphaComponent(0.05)
+				stackView.layer.cornerRadius = UI.CornerRadius/3
+				
+				let view:UIView = .init()
+				view.addSubview(stackView)
+				stackView.snp.makeConstraints { make in
+					make.edges.equalToSuperview().inset(UI.Margins)
+				}
+				
+				tableView.headerView = view
+			}
 		}
 	}
 	private var listener:ListenerRegistration?
@@ -342,13 +323,6 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		super.viewWillAppear(animated)
 		
 		updateBannerView()
-	}
-	
-	public override func viewWillDisappear(_ animated: Bool) {
-		
-		super.viewWillDisappear(animated)
-		
-		list?.scheduleLastConsultation()
 	}
 	
 	private func updateBannerView() {

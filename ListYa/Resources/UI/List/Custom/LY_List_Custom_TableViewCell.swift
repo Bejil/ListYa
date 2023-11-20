@@ -75,7 +75,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		}
 	}
 	private lazy var progressView:UIView = .init()
-	private lazy var lockImageView:UIImageView = {
+	public lazy var lockImageView:UIImageView = {
 		
 		$0.backgroundColor = .white
 		$0.tintColor = .lightGray
@@ -94,7 +94,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		return $0
 		
 	}(LY_Label())
-	private lazy var pinButton:LY_Button = {
+	public lazy var pinButton:LY_Button = {
 		
 		$0.style = .transparent
 		$0.image = UIImage(systemName: "pin")?.applyingSymbolConfiguration(.init(scale: .small))
@@ -125,6 +125,54 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		
 		return list?.menu
 	}
+	public var leadingSwipeActionsConfiguration:UISwipeActionsConfiguration {
+		
+		get {
+			
+			var actionsArray:[UIContextualAction] = .init()
+			
+			let pinState = list?.isPinned ?? false
+			
+			let pinContextualAction:UIContextualAction = .init(style: .normal, title: String(key: pinState ? "list.pin.off.action" : "list.pin.on.action")) { [weak self] _, _, completion in
+				
+				self?.list?.pin()
+				
+				completion(true)
+			}
+			pinContextualAction.image = UIImage(systemName: pinState ? "pin.slash" : "pin")
+			pinContextualAction.backgroundColor = Colors.Primary
+			actionsArray.append(pinContextualAction)
+			
+			if list?.isOwner ?? false {
+				
+				let isLocked = list?.isLocked ?? false
+				
+				let lockContextualAction:UIContextualAction = .init(style: .normal, title: String(key: isLocked ? "list.unlock.action" : "list.lock.action")) { [weak self] _, _, completion in
+					
+					self?.list?.lock()
+					
+					completion(true)
+				}
+				lockContextualAction.image = UIImage(systemName: isLocked ? "lock.open" : "lock")
+				lockContextualAction.backgroundColor = .lightGray
+				actionsArray.append(lockContextualAction)
+				
+				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.rename.action")) { [weak self] _, _, completion in
+					
+					self?.list?.rename()
+					
+					completion(true)
+				}
+				renameContextualAction.image = UIImage(systemName: "textformat")
+				renameContextualAction.backgroundColor = Colors.Tertiary
+				actionsArray.append(renameContextualAction)
+			}
+			
+			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
+			actionsConfiguration.performsFirstActionWithFullSwipe = true
+			return actionsConfiguration
+		}
+	}
 	public var trailingSwipeActionsConfiguration:UISwipeActionsConfiguration {
 		
 		get{
@@ -143,28 +191,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			if list?.isOwner ?? false {
 				
-				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.rename.action")) { [weak self] _, _, completion in
-					
-					self?.list?.rename()
-					
-					completion(true)
-				}
-				renameContextualAction.image = UIImage(systemName: "textformat")
-				renameContextualAction.backgroundColor = Colors.Tertiary
-				actionsArray.append(renameContextualAction)
-				
-				let isLocked = list?.isLocked ?? false
-				
-				let lockContextualAction:UIContextualAction = .init(style: .normal, title: String(key: isLocked ? "list.unlock.action" : "list.lock.action")) { [weak self] _, _, completion in
-					
-					self?.list?.lock()
-					
-					completion(true)
-				}
-				lockContextualAction.image = UIImage(systemName: isLocked ? "lock.open" : "lock")
-				lockContextualAction.backgroundColor = .lightGray
-				actionsArray.append(lockContextualAction)
-				
 				let shareContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.share.action")) { [weak self] _, _, completion in
 					
 					self?.list?.share()
@@ -175,18 +201,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 				shareContextualAction.backgroundColor = Colors.Secondary
 				actionsArray.append(shareContextualAction)
 			}
-			
-			let pinState = list?.isPinned ?? false
-			
-			let pinContextualAction:UIContextualAction = .init(style: .normal, title: String(key: pinState ? "list.pin.off.action" : "list.pin.on.action")) { [weak self] _, _, completion in
-				
-				self?.list?.pin()
-				
-				completion(true)
-			}
-			pinContextualAction.image = UIImage(systemName: pinState ? "pin.slash" : "pin")
-			pinContextualAction.backgroundColor = Colors.Primary
-			actionsArray.append(pinContextualAction)
 			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
 			actionsConfiguration.performsFirstActionWithFullSwipe = true

@@ -44,14 +44,14 @@
 
 //MARK: - TabBar
 "tabBar.lists" = "Listes";
+"tabBar.menu" = "Menu";
 "tabBar.inspirations" = "Inspirations";
-"tabBar.consumables" = "Éléments";
 "tabBar.account" = "Compte";
 
 //MARK: - Shortcuts
 "shortcuts.lists" = "Listes";
+"shortcuts.menu" = "Menu";
 "shortcuts.inspirations" = "Inspirations";
-"shortcuts.consumables" = "Éléments";
 "shortcuts.account" = "Compte";
 
 //MARK: - Onboarding
@@ -190,7 +190,6 @@
 "list.reminder.action" = "Rappel";
 "list.reminder.action.on" = "Rappel (activé)";
 "list.reminder.notification.content" = "N'oubliez pas de compléter votre liste !";
-"list.lastConsultation.notification.content" = "Votre liste n'est pas complète !";
 "list.edit.button" = "Modifier";
 "list.delete.button" = "Supprimer";
 "list.delete.action" = "Supprimer";
@@ -267,6 +266,7 @@
 "list.import.error.content" = "Une erreur est survenue pendant la récupération de la liste. Cette liste a déjà été ajoutée ou vous essayez peut-être de vous partager une de votre liste...";
 "list.import.alert.content" = "La nouvelle liste a été importée avec succès";
 "list.share.delete.alert" = "Vous avez été retiré de cette liste par son propriétaire";
+"list.programmed.title" = "Prochaine échéance";
 "list.settings.rename" = "Renommer";
 "list.settings.edit" = "Modifier";
 "list.settings.lock.on" = "Verouiller";
@@ -383,3 +383,31 @@
 "share.tip.title" = "Partager l'application";
 "share.tip.content" = "Partagez l'application avec vos proches et créez des listes ensemble !";
 "share.tip.button" = "Partager";
+
+//MARK: - Menu
+"menu.title" = "Menu";
+"menu.settings.program.delete" = "Déprogrammer";
+"menu.settings.program.update" = "Modifier";
+"menu.placeholder.title" = "Gérez vos menus";
+"menu.placeholder.content" = "Planifiez votre semaine avec des listes organisées ou créez des menus pour simplifier votre quotidien. Une gestion facile et efficace à portée de main.";
+"menu.placeholder.button" = "Programmer une liste ce jour";
+"menu.program.button" = "Programmer une liste ce jour";
+"menu.date.alert.title" = "Sélectionnez une date";
+"menu.date.alert.button" = "Valider";
+"menu.navigationItem.today" = "Aujourd'hui";
+"menu.program.alert.title" = "Programmer";
+"menu.program.alert.content" = "Choisissez une liste prévue ce jour";
+"menu.program.alert.list.content" = "Choisissez une plage horaire pour cette liste";
+"menu.program.alert.list.morning" = "🌘 Matin";
+"menu.program.alert.list.noon" = "☀️ Midi";
+"menu.program.alert.list.evening" = "🌒 Soir";
+"menu.program.alert.list.start" = "Début";
+"menu.program.alert.list.end" = "Fin";
+"menu.program.alert.list.button" = "Programmer";
+"menu.program.alert.list.error" = "Cette liste est déjà programmée ce jour";
+"menu.date.fromTo.start" = "De";
+"menu.date.fromTo.end" = "à";
+"menu.date.from" = "À partir de";
+"menu.date.until" = "Jusqu'à";
+"menu.deprogram.alert.content" = "Souhaitez-vous vraiment déprogrammer cette liste ?";
+"menu.deprogram.alert.button" = "Déprogrammer";

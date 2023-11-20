@@ -113,17 +113,20 @@ public class LY_Lists_Custom_ViewController: LY_Lists_ViewController {
 			self?.create()
 		}
 		
+		let buttonsView:UIView = .init()
+		buttonsView.backgroundColor = Colors.Background.View
+		buttonsView.addLine(position: .top)
+		stackView.addArrangedSubview(buttonsView)
+		
 		let button:LY_Button = .init(String(key: "lists.create.button")) { [weak self] _ in
 			
 			self?.create()
 		}
-		
-		let buttonView:UIView = .init()
-		buttonView.addSubview(button)
+		buttonsView.addSubview(button)
 		button.snp.makeConstraints { make in
-			make.edges.equalToSuperview().inset(UI.Margins)
+			make.top.left.right.equalToSuperview().inset(UI.Margins)
+			make.bottom.equalTo(buttonsView.safeAreaLayoutGuide).inset(UI.Margins)
 		}
-		stackView.addArrangedSubview(buttonView)
 		
 		if let bannerView = bannerView {
 			
@@ -409,6 +412,12 @@ extension LY_Lists_Custom_ViewController {
 			let cell = tableView.cellForRow(at: indexPath) as? LY_List_Custom_TableViewCell
 			return cell?.menu
 		}
+	}
+	
+	public func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+		
+		let cell = tableView.cellForRow(at: indexPath) as? LY_List_Custom_TableViewCell
+		return cell?.leadingSwipeActionsConfiguration
 	}
 	
 	public func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {

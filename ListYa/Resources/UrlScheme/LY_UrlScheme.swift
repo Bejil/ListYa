@@ -115,6 +115,7 @@ public class LY_UrlScheme : Codable {
 			else if let tabBarIndex = [
 				
 				(LY_TabBarController.Indexes.Lists,UNNotificationCategory.Category.Lists),
+				(LY_TabBarController.Indexes.Menu,UNNotificationCategory.Category.Menu),
 				(LY_TabBarController.Indexes.Inspirations,UNNotificationCategory.Category.Inspirations),
 				(LY_TabBarController.Indexes.Account,UNNotificationCategory.Category.Account)
 				

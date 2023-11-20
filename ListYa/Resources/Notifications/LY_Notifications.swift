@@ -13,7 +13,6 @@ public class LY_Notifications : NSObject {
 	
 	public enum Identifiers:String {
 		
-		case ListLastConsultation = "notificationsListLastConsultation"
 		case WalkingDead = "notificationsWalkingDead"
 	}
 	
