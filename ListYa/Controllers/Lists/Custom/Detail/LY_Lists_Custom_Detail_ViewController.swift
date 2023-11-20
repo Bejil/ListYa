@@ -38,7 +38,55 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			
 			editButton.menu = UIMenu(children: menuChildren)
 			
-			buttonsStackView.isHidden = list?.isLocked ?? false
+			placeholderView.isHidden = true
+			stackView.isHidden = false
+			
+			tableView.dismissPlaceholder()
+			
+			if list?.consumables.isEmpty ?? true {
+				
+				let placeholderView = tableView.showPlaceholder()
+				placeholderView.title = nil
+				placeholderView.image = UIImage(named: "placeholder_empty")
+				
+				if list?.isLocked ?? false {
+					
+					placeholderView.addLabel(String(key: "list.placeholder.label.locked"))
+				}
+				else {
+					
+					placeholderView.addLabel(String(key: "list.placeholder.label"))
+					placeholderView.addButton(String(key: "list.placeholder.add.button")) { [weak self] _ in
+						
+						self?.addConsumable()
+					}
+					
+					let placeholderSpeechButton:LY_Button = .init(String(key: "list.placeholder.speech.button")) { [weak self] _ in
+						
+						self?.speech()
+					}
+					placeholderSpeechButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+					placeholderSpeechButton.image = UIImage(systemName: "mic")
+					placeholderSpeechButton.style = .tinted
+					
+					let placeholderOcrButton:LY_Button = .init(String(key: "list.placeholder.ocr.button")) { [weak self] _ in
+						
+						self?.ocr()
+					}
+					placeholderOcrButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+					placeholderOcrButton.image = UIImage(systemName: "doc.viewfinder")
+					placeholderOcrButton.style = .tinted
+					
+					let placeholderButtonsStackView:UIStackView = .init(arrangedSubviews: [placeholderSpeechButton,placeholderOcrButton])
+					placeholderButtonsStackView.axis = .horizontal
+					placeholderButtonsStackView.spacing = UI.Margins
+					placeholderButtonsStackView.alignment = .center
+					placeholderButtonsStackView.distribution = .fillEqually
+					placeholderView.contentStackView.addArrangedSubview(placeholderButtonsStackView)
+				}
+			}
+			
+			buttonsStackView.isHidden = list?.isLocked ?? false || list?.consumables.isEmpty ?? true
 			
 			if listener == nil {
 				
@@ -207,37 +255,6 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 		super.loadView()
 		
-		placeholderView.title = nil
-		placeholderView.image = UIImage(named: "placeholder_empty")
-		placeholderView.addLabel(String(key: "list.placeholder.label"))
-		placeholderView.addButton(String(key: "list.placeholder.add.button")) { [weak self] _ in
-			
-			self?.addConsumable()
-		}
-		
-		let placeholderSpeechButton:LY_Button = .init(String(key: "list.placeholder.speech.button")) { [weak self] _ in
-			
-			self?.speech()
-		}
-		placeholderSpeechButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
-		placeholderSpeechButton.image = UIImage(systemName: "mic")
-		placeholderSpeechButton.style = .tinted
-		
-		let placeholderOcrButton:LY_Button = .init(String(key: "list.placeholder.ocr.button")) { [weak self] _ in
-			
-			self?.ocr()
-		}
-		placeholderOcrButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
-		placeholderOcrButton.image = UIImage(systemName: "doc.viewfinder")
-		placeholderOcrButton.style = .tinted
-		
-		let placeholderButtonsStackView:UIStackView = .init(arrangedSubviews: [placeholderSpeechButton,placeholderOcrButton])
-		placeholderButtonsStackView.axis = .horizontal
-		placeholderButtonsStackView.spacing = UI.Margins
-		placeholderButtonsStackView.alignment = .center
-		placeholderButtonsStackView.distribution = .fillEqually
-		placeholderView.contentStackView.addArrangedSubview(placeholderButtonsStackView)
-		
 		tableView.allowsMultipleSelectionDuringEditing = true
 		tableView.dragInteractionEnabled = true
 		tableView.dragDelegate = self
@@ -348,7 +365,7 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			self.descriptionView.alpha = self.descriptionView.isHidden ? 0.0 : 1.0
 			self.descriptionView.superview?.layoutIfNeeded()
 			
-			self.buttonsStackView.isHidden = editing || self.list?.isLocked ?? false
+			self.buttonsStackView.isHidden = editing || self.list?.isLocked ?? false || self.list?.consumables.isEmpty ?? true
 			self.buttonsStackView.alpha = self.buttonsStackView.isHidden ? 0.0 : 1.0
 			self.buttonsStackView.superview?.layoutIfNeeded()
 			
@@ -884,7 +901,8 @@ extension LY_Lists_Custom_Detail_ViewController {
 	public func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
 		
 		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true && list?.isLocked ?? false) ||
-			(section == 1 && list?.consumables.checked?.isEmpty ?? true) {
+			(section == 1 && list?.consumables.checked?.isEmpty ?? true) ||
+			list?.consumables.isEmpty ?? true {
 			
 			return nil
 		}
@@ -897,7 +915,8 @@ extension LY_Lists_Custom_Detail_ViewController {
 	public func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
 		
 		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true && list?.isLocked ?? false) ||
-			(section == 1 && list?.consumables.checked?.isEmpty ?? true) {
+			(section == 1 && list?.consumables.checked?.isEmpty ?? true) ||
+			list?.consumables.isEmpty ?? true {
 			
 			return 0.0
 		}
@@ -907,7 +926,7 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
 		
-		if section == 0 && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
+		if section == 0 && !(list?.consumables.isEmpty ?? true) && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
 			
 			let view:LY_List_Custom_Consumable_TableViewFooterView = .init(reuseIdentifier: LY_List_Custom_Consumable_TableViewFooterView.identifier)
 			view.handler = { [weak self] in
@@ -924,7 +943,7 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
 		
-		if section == 0 && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
+		if section == 0 && (list?.consumables.isEmpty ?? true) && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
 			
 			return UITableView.automaticDimension
 		}
