@@ -160,6 +160,8 @@
 "lists.inspirations.sort.favorites" = "Favoris";
 
 //MARK: - List
+"list.persons.unknown" = "n/c";
+"list.persons.label" = "personnes";
 "list.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "list.description.placeholder.button" = "Écrire une description";
 "list.description.picture.button" = "Ajouter une photo";
