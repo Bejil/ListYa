@@ -372,25 +372,22 @@ public class LY_Menu_ViewController : LY_ViewController {
 		}
 		button.isEnabled = false
 		
-		segmentedControl.addAction(.init(handler: { [weak self] _ in
+		segmentedControl.addAction(.init(handler: { _ in
 			
-			if let date = self?.selectedDate {
+			let selectedHourSegment = hoursSegments[segmentedControl.selectedSegmentIndex]
+			
+			let calendar = Calendar.current
+			
+			var startDateComponents = calendar.dateComponents([.year, .month, .day], from: startDatePicker.date)
+			startDateComponents.hour = selectedHourSegment.1
+			
+			var endDateComponents = calendar.dateComponents([.year, .month, .day], from: startDatePicker.date)
+			endDateComponents.hour = selectedHourSegment.2
+			
+			if let startDate = calendar.date(from: startDateComponents), let endDate = calendar.date(from: endDateComponents) {
 				
-				let selectedHourSegment = hoursSegments[segmentedControl.selectedSegmentIndex]
-				
-				let calendar = Calendar.current
-				
-				var startDateComponents = calendar.dateComponents([.year, .month, .day], from: date)
-				startDateComponents.hour = selectedHourSegment.1
-				
-				var endDateComponents = calendar.dateComponents([.year, .month, .day], from: date)
-				endDateComponents.hour = selectedHourSegment.2
-				
-				if let startDate = calendar.date(from: startDateComponents), let endDate = calendar.date(from: endDateComponents) {
-					
-					startDatePicker.date = startDate
-					endDatePicker.date = endDate
-				}
+				startDatePicker.date = startDate
+				endDatePicker.date = endDate
 			}
 			
 			button.isEnabled = startDatePicker.date != endDatePicker.date
