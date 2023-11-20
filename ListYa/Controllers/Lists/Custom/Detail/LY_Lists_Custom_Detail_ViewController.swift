@@ -48,34 +48,42 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				let placeholderView = tableView.showPlaceholder()
 				placeholderView.title = nil
 				placeholderView.image = UIImage(named: "placeholder_empty")
-				placeholderView.addLabel(String(key: "list.placeholder.label"))
-				placeholderView.addButton(String(key: "list.placeholder.add.button")) { [weak self] _ in
-					
-					self?.addConsumable()
-				}
 				
-				let placeholderSpeechButton:LY_Button = .init(String(key: "list.placeholder.speech.button")) { [weak self] _ in
+				if list?.isLocked ?? false {
 					
-					self?.speech()
+					placeholderView.addLabel(String(key: "list.placeholder.label.locked"))
 				}
-				placeholderSpeechButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
-				placeholderSpeechButton.image = UIImage(systemName: "mic")
-				placeholderSpeechButton.style = .tinted
-				
-				let placeholderOcrButton:LY_Button = .init(String(key: "list.placeholder.ocr.button")) { [weak self] _ in
+				else {
 					
-					self?.ocr()
+					placeholderView.addLabel(String(key: "list.placeholder.label"))
+					placeholderView.addButton(String(key: "list.placeholder.add.button")) { [weak self] _ in
+						
+						self?.addConsumable()
+					}
+					
+					let placeholderSpeechButton:LY_Button = .init(String(key: "list.placeholder.speech.button")) { [weak self] _ in
+						
+						self?.speech()
+					}
+					placeholderSpeechButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+					placeholderSpeechButton.image = UIImage(systemName: "mic")
+					placeholderSpeechButton.style = .tinted
+					
+					let placeholderOcrButton:LY_Button = .init(String(key: "list.placeholder.ocr.button")) { [weak self] _ in
+						
+						self?.ocr()
+					}
+					placeholderOcrButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+					placeholderOcrButton.image = UIImage(systemName: "doc.viewfinder")
+					placeholderOcrButton.style = .tinted
+					
+					let placeholderButtonsStackView:UIStackView = .init(arrangedSubviews: [placeholderSpeechButton,placeholderOcrButton])
+					placeholderButtonsStackView.axis = .horizontal
+					placeholderButtonsStackView.spacing = UI.Margins
+					placeholderButtonsStackView.alignment = .center
+					placeholderButtonsStackView.distribution = .fillEqually
+					placeholderView.contentStackView.addArrangedSubview(placeholderButtonsStackView)
 				}
-				placeholderOcrButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
-				placeholderOcrButton.image = UIImage(systemName: "doc.viewfinder")
-				placeholderOcrButton.style = .tinted
-				
-				let placeholderButtonsStackView:UIStackView = .init(arrangedSubviews: [placeholderSpeechButton,placeholderOcrButton])
-				placeholderButtonsStackView.axis = .horizontal
-				placeholderButtonsStackView.spacing = UI.Margins
-				placeholderButtonsStackView.alignment = .center
-				placeholderButtonsStackView.distribution = .fillEqually
-				placeholderView.contentStackView.addArrangedSubview(placeholderButtonsStackView)
 			}
 			
 			buttonsStackView.isHidden = list?.isLocked ?? false || list?.consumables.isEmpty ?? true

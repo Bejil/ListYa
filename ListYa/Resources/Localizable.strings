@@ -171,6 +171,7 @@
 "list.edit.selectAll.button" = "Tout";
 "list.edit.selectNone.button" = "Aucun";
 "list.placeholder.label" = "Votre liste est vide pour le moment. Lancez-vous en ajoutant votre premier élément dès maintenant !";
+"list.placeholder.label.locked" = "Votre liste est vide pour le moment";
 "list.placeholder.add.button" = "Ajouter un élément";
 "list.placeholder.speech.button" = "Reconnaissance vocale";
 "list.placeholder.ocr.button" = "Reconnaissance de texte";
