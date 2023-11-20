@@ -89,26 +89,10 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		return $0
 		
 	}(LY_Label())
-	private lazy var personsStepper:LY_Stepper = {
+	public lazy var personsStepper:LY_Stepper = {
 		
 		$0.setContentHuggingPriority(.init(1000), for: .horizontal)
 		$0.transform = .init(scaleX: 0.9, y: 0.9)
-		$0.addAction(.init(handler: { [weak self] _ in
-			
-			self?.personsStepper.showLoadingIndicatorView()
-			
-			self?.list?.persons = Int(self?.personsStepper.value ?? 0.0)
-			self?.list?.updateCustom { error in
-				
-				self?.personsStepper.dismissLoadingIndicatorView()
-				
-				if let error = error {
-					
-					LY_Alert_Controller.present(error)
-				}
-			}
-			
-		}), for: .valueChanged)
 		return $0
 		
 	}(LY_Stepper())

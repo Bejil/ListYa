@@ -425,6 +425,15 @@
 			path = Stepper;
 			sourceTree = "<group>";
 		};
+		D40E702C2B0B9AF8006ECAFD /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				D4B6F7322A0CE1C900DC3144 /* LY_Lists_Detail_ViewController.swift */,
+				D4B6F7342A0CE3C600DC3144 /* LY_Lists_Detail_Description_ViewController.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
 		D4501EF129D85A65006241C5 /* TabBarController */ = {
 			isa = PBXGroup;
 			children = (
@@ -621,8 +630,7 @@
 			children = (
 				D4B6F72A2A0CD96700DC3144 /* LY_Lists_ViewController.swift */,
 				D4C538252A1FB29800F4B625 /* LY_Lists_Search_ViewController.swift */,
-				D4B6F7322A0CE1C900DC3144 /* LY_Lists_Detail_ViewController.swift */,
-				D4B6F7342A0CE3C600DC3144 /* LY_Lists_Detail_Description_ViewController.swift */,
+				D40E702C2B0B9AF8006ECAFD /* Detail */,
 				D4B6F7272A0CD45800DC3144 /* Custom */,
 				D404D7AB2A176D0600F9273B /* Suggestions */,
 				D4B6F7282A0CD49A00DC3144 /* Inspirations */,

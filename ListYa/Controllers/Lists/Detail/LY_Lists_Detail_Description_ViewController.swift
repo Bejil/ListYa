@@ -21,16 +21,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			imageView.isHidden = imageView.url?.isEmpty ?? true
 			addPictureButton.title = String(key: !imageView.isHidden ? "list.description.picture.button.edit" : "list.description.picture.button")
 			
-			if let description = list?.description, !description.isEmpty {
-				
-				label.attributedText = description.rtfAttributedString
-				textView.attributedText = description.rtfAttributedString
-			}
-			else {
-				
-				label.text = String(key: "list.description.placeholder")
-				textView.text = String(key: "list.description.placeholder")
-			}
+			setDescription()
 			
 			if list?.pictureUrl?.isEmpty ?? true && list?.description?.isEmpty ?? true {
 				
@@ -52,6 +43,51 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			}
 		}
 	}
+	private lazy var fontSizeStepperValue:Int = 0
+	private lazy var fontSizeStepper:LY_Stepper = {
+		
+		$0.setDecrementImage(UIImage(systemName: "textformat.size.smaller"), for: .normal)
+		$0.setDecrementImage(UIImage(systemName: "textformat.size.smaller")?.withTintColor(Colors.Content.Text.withAlphaComponent(0.5), renderingMode: .alwaysOriginal), for: .disabled)
+		$0.setIncrementImage(UIImage(systemName: "textformat.size.larger"), for: .normal)
+		$0.setIncrementImage(UIImage(systemName: "textformat.size.larger")?.withTintColor(Colors.Content.Text.withAlphaComponent(0.5), renderingMode: .alwaysOriginal), for: .disabled)
+		$0.addAction(.init(handler: { [weak self] _ in
+			
+			let stepperValue = Int(self?.fontSizeStepper.value ?? 0.0)
+			
+			let fontClosure:((NSAttributedString?)->NSAttributedString?) = { attributedText in
+				
+				if let attributedText = attributedText {
+					
+					let mutableAttributedString = NSMutableAttributedString(attributedString: attributedText)
+					
+					mutableAttributedString.enumerateAttributes(in: NSRange(location: 0, length: mutableAttributedString.length), options: []) { attributes, range, _ in
+						
+						var updatedAttributes = attributes
+						
+						if let existingFont = attributes[NSAttributedString.Key.font] as? UIFont {
+							
+							let updatedFont = existingFont.withSize(existingFont.pointSize + (stepperValue > self?.fontSizeStepperValue ?? 0 ? 1 : -1))
+							updatedAttributes[NSAttributedString.Key.font] = updatedFont
+						}
+						
+						mutableAttributedString.setAttributes(updatedAttributes, range: range)
+					}
+					
+					return mutableAttributedString
+				}
+				
+				return nil
+			}
+			
+			self?.label.attributedText = fontClosure(self?.label.attributedText)
+			self?.textView.attributedText = fontClosure(self?.textView.attributedText)
+			
+			self?.fontSizeStepperValue = stepperValue
+			
+		}), for: .valueChanged)
+		return $0
+		
+	}(LY_Stepper())
 	private lazy var scrollView:UIScrollView = {
 		
 		$0.clipsToBounds = false
@@ -128,12 +164,20 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		}
 		$0.didBeginEditing = { [weak self] textView in
 			
+			self?.fontSizeStepperValue = 0
+			self?.fontSizeStepper.isEnabled = false
+			self?.fontSizeStepper.value = Double(self?.fontSizeStepperValue ?? 0)
+			
+			self?.setDescription()
+			
 			if textView?.text == String(key: "list.description.placeholder") {
 				
 				textView?.text = nil
 			}
 		}
 		$0.didEndEditing = { [weak self] textView in
+			
+			self?.fontSizeStepper.isEnabled = true
 			
 			if textView?.text.isEmpty ?? false {
 				
@@ -258,7 +302,10 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 	
 	private func updateBarButtonItems() {
 		
-		var rightBarButtonItems:[UIBarButtonItem] = .init()
+		var rightBarButtonItems:[UIBarButtonItem] = [
+		
+			.init(customView: fontSizeStepper)
+		]
 		
 		if list?.isOwner ?? false || (LY_User.current?.isAdmin ?? false && isEditing) {
 			
@@ -451,6 +498,20 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		}
 		
 		completion?(nil)
+	}
+	
+	private func setDescription() {
+		
+		if let description = list?.description, !description.isEmpty {
+			
+			label.attributedText = description.rtfAttributedString
+			textView.attributedText = description.rtfAttributedString
+		}
+		else {
+			
+			label.text = String(key: "list.description.placeholder")
+			textView.text = String(key: "list.description.placeholder")
+		}
 	}
 }
 
