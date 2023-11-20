@@ -63,15 +63,14 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		$0.layer.cornerRadius = (2.5*UI.Margins)/2.5
 		$0.layer.masksToBounds = true
 		$0.snp.makeConstraints { make in
-			make.width.equalTo(5*UI.Margins)
-			make.height.equalTo(3*UI.Margins)
+			make.size.equalTo(3*UI.Margins)
 		}
 		return $0
 		
 	}(LY_ImageView(image: UIImage(systemName: "text.below.photo.fill")))
 	public lazy var descriptionView:UIView = {
 		
-		let stackView:UIStackView = .init(arrangedSubviews: [descriptionLabel,descriptionImageView])
+		let stackView:UIStackView = .init(arrangedSubviews: [descriptionImageView,descriptionLabel])
 		stackView.addLine(position: .top)
 		stackView.axis = .horizontal
 		stackView.alignment = .center

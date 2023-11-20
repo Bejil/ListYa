@@ -163,6 +163,7 @@
 "list.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "list.description.placeholder.button" = "Écrire une description";
 "list.description.picture.button" = "Ajouter une photo";
+"list.description.picture.button.edit" = "Modifier une photo";
 "list.description.picture.alert.title" = "Photo";
 "list.description.picture.alert.content" = "Ajoutez une photo à cette liste pour l'illustrer ou en montrer le résultat";
 "list.description.picture.alert.library" = "Bibliothèque";

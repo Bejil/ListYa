@@ -19,6 +19,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			
 			imageView.url = list?.pictureUrl
 			imageView.isHidden = imageView.url?.isEmpty ?? true
+			addPictureButton.title = String(key: !imageView.isHidden ? "list.description.picture.button.edit" : "list.description.picture.button")
 			
 			if let description = list?.description, !description.isEmpty {
 				
