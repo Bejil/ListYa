@@ -27,6 +27,7 @@
 		D40E701F2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E701E2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift */; };
 		D40E70222AF951C5006ECAFD /* LY_DatePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70212AF951C5006ECAFD /* LY_DatePicker.swift */; };
 		D40E70282B066928006ECAFD /* LY_Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70272B066928006ECAFD /* LY_Calendar.swift */; };
+		D40E702B2B0B8BE0006ECAFD /* LY_Stepper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E702A2B0B8BE0006ECAFD /* LY_Stepper.swift */; };
 		D4501EF329D85A65006241C5 /* LY_TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EF229D85A65006241C5 /* LY_TabBarController.swift */; };
 		D4501EFD29DABB2D006241C5 /* LY_UrlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */; };
 		D4501F0029DABDBD006241C5 /* UNNotificationAction_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */; };
@@ -174,6 +175,7 @@
 		D40E701E2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Menu_TableViewCell.swift; sourceTree = "<group>"; };
 		D40E70212AF951C5006ECAFD /* LY_DatePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_DatePicker.swift; sourceTree = "<group>"; };
 		D40E70272B066928006ECAFD /* LY_Calendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Calendar.swift; sourceTree = "<group>"; };
+		D40E702A2B0B8BE0006ECAFD /* LY_Stepper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Stepper.swift; sourceTree = "<group>"; };
 		D4501EF229D85A65006241C5 /* LY_TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TabBarController.swift; sourceTree = "<group>"; };
 		D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_UrlScheme.swift; sourceTree = "<group>"; };
 		D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UNNotificationAction_Extension.swift; sourceTree = "<group>"; };
@@ -415,6 +417,14 @@
 			path = Calendar;
 			sourceTree = "<group>";
 		};
+		D40E70292B0B8BD4006ECAFD /* Stepper */ = {
+			isa = PBXGroup;
+			children = (
+				D40E702A2B0B8BE0006ECAFD /* LY_Stepper.swift */,
+			);
+			path = Stepper;
+			sourceTree = "<group>";
+		};
 		D4501EF129D85A65006241C5 /* TabBarController */ = {
 			isa = PBXGroup;
 			children = (
@@ -550,6 +560,7 @@
 		D486943529C7472800285AD6 /* Kit */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70292B0B8BD4006ECAFD /* Stepper */,
 				D40E70262B06691C006ECAFD /* Calendar */,
 				D40E70202AF951B9006ECAFD /* DatePicker */,
 				D40E70002AE6B0F9006ECAFD /* UIImageView */,
@@ -1237,6 +1248,7 @@
 				D40E70162AF8E39D006ECAFD /* LY_Lists_Inspirations_Detail_Description_ViewController.swift in Sources */,
 				D486946129C85DAD00285AD6 /* LY_Onboarding_ViewController.swift in Sources */,
 				D4C538442A210E5500F4B625 /* LY_InAppPurchase.swift in Sources */,
+				D40E702B2B0B8BE0006ECAFD /* LY_Stepper.swift in Sources */,
 				D4732C8529C8C5670071053C /* UIEdgeInsets_Extension.swift in Sources */,
 				D4B6F6D52A05337D00DC3144 /* LY_SpeechRecognizer.swift in Sources */,
 				D4EC71AE2A62D4A200F2AD8F /* LY_Share_Tip_View.swift in Sources */,

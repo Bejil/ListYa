@@ -142,6 +142,7 @@ public class LY_List : Codable, Equatable {
 	public var isLocked:Bool?
 	public var pictureUrl:String?
 	public var scheduleDates:[ScheduleDate]?
+	public var persons:Int?
 }
 
 extension LY_List {

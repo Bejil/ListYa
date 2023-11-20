@@ -38,6 +38,19 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 				descriptionImageView.url = pictureUrl
 				descriptionImageView.contentMode = .scaleAspectFill
 			}
+			
+			let personsNumber = list?.persons ?? 0
+			let personsString = personsNumber == 0 ? String(key: "list.persons.unknown") : "\(personsNumber)"
+			
+			personsStepper.value = Double(list?.persons ?? 0)
+			personsStepper.isHidden = !(list?.isOwner ?? false || LY_User.current?.isAdmin ?? false) || list?.isLocked ?? false
+			
+			personsLabel.text = [personsString,personsStepper.isHidden ? "\n" : nil,String(key: "list.persons.label")].compactMap({ $0 }).joined(separator: " ")
+			
+			if personsStepper.isHidden {
+				
+				personsLabel.set(font:Fonts.Content.Title.H3, color: personsNumber == 0 ? Colors.Content.Text.withAlphaComponent(0.5) : Colors.Primary, string: personsString)
+			}
 		}
 	}
 	public lazy var tableView:LY_TableView = {
@@ -58,7 +71,7 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 	}(LY_Label())
 	private lazy var descriptionImageView:LY_ImageView = {
 		
-		$0.contentMode = .scaleAspectFit
+		$0.contentMode = .center
 		$0.tintColor = Colors.Content.Text.withAlphaComponent(0.5)
 		$0.layer.cornerRadius = (2.5*UI.Margins)/2.5
 		$0.layer.masksToBounds = true
@@ -67,20 +80,58 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		}
 		return $0
 		
-	}(LY_ImageView(image: UIImage(systemName: "text.below.photo.fill")))
+	}(LY_ImageView(image: UIImage(systemName: "text.justify.left")?.applyingSymbolConfiguration(.init(scale: .medium))))
+	private lazy var personsLabel:LY_Label = {
+		
+		$0.setContentCompressionResistancePriority(.init(1000), for: .vertical)
+		$0.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-3)
+		$0.textAlignment = .center
+		return $0
+		
+	}(LY_Label())
+	private lazy var personsStepper:LY_Stepper = {
+		
+		$0.setContentHuggingPriority(.init(1000), for: .horizontal)
+		$0.transform = .init(scaleX: 0.9, y: 0.9)
+		$0.addAction(.init(handler: { [weak self] _ in
+			
+			self?.personsStepper.showLoadingIndicatorView()
+			
+			self?.list?.persons = Int(self?.personsStepper.value ?? 0.0)
+			self?.list?.updateCustom { error in
+				
+				self?.personsStepper.dismissLoadingIndicatorView()
+				
+				if let error = error {
+					
+					LY_Alert_Controller.present(error)
+				}
+			}
+			
+		}), for: .valueChanged)
+		return $0
+		
+	}(LY_Stepper())
+	public lazy var descriptionStackView:UIStackView = {
+		
+		$0.axis = .horizontal
+		$0.alignment = .center
+		$0.spacing = UI.Margins
+		
+		let personsStackView:UIStackView = .init(arrangedSubviews: [personsLabel,personsStepper])
+		personsStackView.axis = .vertical
+		personsStackView.spacing = UI.Margins/2
+		$0.addArrangedSubview(personsStackView)
+		
+		return $0
+		
+	}(UIStackView(arrangedSubviews: [descriptionImageView,descriptionLabel]))
 	public lazy var descriptionView:UIView = {
 		
-		let stackView:UIStackView = .init(arrangedSubviews: [descriptionImageView,descriptionLabel])
-		stackView.addLine(position: .top)
-		stackView.axis = .horizontal
-		stackView.alignment = .center
-		stackView.spacing = UI.Margins
-		stackView.isLayoutMarginsRelativeArrangement = true
-		stackView.layoutMargins.top = UI.Margins
-		$0.addSubview(stackView)
-		stackView.snp.makeConstraints { make in
-			make.top.equalToSuperview()
-			make.right.bottom.left.equalToSuperview().inset(UI.Margins)
+		$0.addLine(position: .top)
+		$0.addSubview(descriptionStackView)
+		descriptionStackView.snp.makeConstraints { make in
+			make.edges.equalToSuperview().inset(UI.Margins)
 		}
 		
 		return $0
@@ -89,18 +140,19 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 	public lazy var stackView:UIStackView = {
 		
 		$0.axis = .vertical
-		$0.spacing = UI.Margins
 		return $0
 		
 	}(UIStackView(arrangedSubviews: [tableView,descriptionView,buttonsStackView]))
 	public lazy var buttonsStackView:UIStackView = {
 		
+		$0.addLine(position: .top)
 		$0.axis = .horizontal
 		$0.alignment = .center
 		$0.distribution = .fillEqually
 		$0.spacing = UI.Margins
 		$0.isLayoutMarginsRelativeArrangement = true
 		$0.layoutMargins = .init(horizontal: UI.Margins)
+		$0.layoutMargins.top = UI.Margins
 		return $0
 		
 	}(UIStackView())
