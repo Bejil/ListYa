@@ -305,6 +305,23 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 			
 			self?.updateBannerView()
 		}
+		
+		personsStepper.addAction(.init(handler: { [weak self] _ in
+			
+			self?.personsStepper.showLoadingIndicatorView()
+			
+			self?.list?.persons = Int(self?.personsStepper.value ?? 0.0)
+			self?.list?.updateInspirations { error in
+				
+				self?.personsStepper.dismissLoadingIndicatorView()
+				
+				if let error = error {
+					
+					LY_Alert_Controller.present(error)
+				}
+			}
+			
+		}), for: .valueChanged)
 	}
 	
 	public override func viewWillAppear(_ animated: Bool) {
