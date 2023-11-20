@@ -19,9 +19,6 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			
 			imageView.url = list?.pictureUrl
 			imageView.isHidden = imageView.url?.isEmpty ?? true
-			addPictureButton.title = String(key: !imageView.isHidden ? "list.description.picture.button.edit" : "list.description.picture.button")
-			
-			setDescription()
 			
 			if list?.pictureUrl?.isEmpty ?? true && list?.description?.isEmpty ?? true {
 				
@@ -41,6 +38,15 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 				
 				updateBarButtonItems()
 			}
+			
+			let personsNumber = list?.persons ?? 0
+			let personsString = personsNumber == 0 ? String(key: "list.persons.unknown") : "\(personsNumber)"
+			
+			personsLabel.isHidden = personsNumber == 0
+			personsLabel.text = [personsString,"\n",String(key: "list.persons.label")].compactMap({ $0 }).joined(separator: " ")
+			personsLabel.set(font:Fonts.Content.Title.H3, color: personsNumber == 0 ? Colors.Content.Text.withAlphaComponent(0.5) : Colors.Primary, string: personsString)
+			
+			setDescription()
 		}
 	}
 	private lazy var fontSizeStepperValue:Int = 0
@@ -92,7 +98,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		
 		$0.clipsToBounds = false
 		
-		let stackView:UIStackView = .init(arrangedSubviews: [imageView,addPictureButton,label,textView])
+		let stackView:UIStackView = .init(arrangedSubviews: [imageView,detailsStackView,label,textView])
 		stackView.axis = .vertical
 		stackView.spacing = UI.Margins
 		$0.addSubview(stackView)
@@ -121,16 +127,47 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		let cameraState = UIImagePickerController.isSourceTypeAvailable(.camera)
 		$0.isHidden = !libraryState && !cameraState
 		$0.image = UIImage(systemName: "photo")
-		$0.snp.remakeConstraints { make in
-			make.height.equalTo(4*UI.Margins)
-		}
 		$0.style = .tinted
+		$0.titleFont = Fonts.Content.Text.Bold
+		$0.configuration?.contentInsets = .init(horizontal: UI.Margins/3, vertical: 1)
 		return $0
 		
 	}(LY_Button(String(key: "list.description.picture.button")) { [weak self] _ in
 		
 		self?.promptImageAlert()
 	})
+	private lazy var personsLabel:LY_Label = {
+		
+		$0.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-3)
+		$0.textAlignment = .center
+		return $0
+		
+	}(LY_Label())
+	private lazy var consumablesButton:LY_Button = {
+		
+		$0.image = UIImage(systemName: "list.bullet")?.applyingSymbolConfiguration(.init(scale: .medium))
+		$0.style = .tinted
+		$0.isPrimary = false
+		$0.titleFont = Fonts.Content.Text.Bold
+		$0.configuration?.contentInsets = .init(horizontal: UI.Margins/3, vertical: 1)
+		return $0
+		
+	}(LY_Button(String(key: "list.description.elements.button")) { [weak self] _ in
+		
+		let alertController:LY_Alert_Controller = .init()
+		alertController.title = self?.list?.fullName
+		alertController.add(self?.list?.consumables.compactMap({ $0.fullName }).joined(separator: "\n"))
+		alertController.addDismissButton()
+		alertController.present(as: .Sheet)
+	})
+	private lazy var detailsStackView:UIStackView = {
+		
+		$0.axis = .horizontal
+		$0.alignment = .center
+		$0.spacing = UI.Margins
+		return $0
+		
+	}(UIStackView(arrangedSubviews: [personsLabel,consumablesButton,addPictureButton]))
 	private lazy var label:LY_Label = .init()
 	private lazy var titleButton:LY_Button = createStyleButton("textformat")
 	private lazy var boldButton:LY_Button = createStyleButton("bold")
@@ -307,7 +344,13 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			.init(customView: fontSizeStepper)
 		]
 		
-		if list?.isOwner ?? false || (LY_User.current?.isAdmin ?? false && isEditing) {
+		if !(list?.isOwner ?? false || LY_User.current?.isAdmin ?? false) {
+			
+			addPictureButton.isHidden = true
+			label.isHidden = false
+			textView.isHidden = true
+		}
+		else {
 			
 			rightBarButtonItems.append(.init(systemItem: .save, primaryAction: .init(handler: { [weak self] _ in
 				
@@ -331,12 +374,6 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			addPictureButton.isHidden = false
 			label.isHidden = true
 			textView.isHidden = false
-		}
-		else {
-			
-			addPictureButton.isHidden = true
-			label.isHidden = false
-			textView.isHidden = true
 		}
 		
 		if !(list?.isOwner ?? false) && LY_User.current?.isAdmin ?? false {
