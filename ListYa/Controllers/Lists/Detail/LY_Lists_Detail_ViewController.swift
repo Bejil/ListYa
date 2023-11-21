@@ -39,18 +39,7 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 				descriptionImageView.contentMode = .scaleAspectFill
 			}
 			
-			let personsNumber = list?.persons ?? 0
-			let personsString = personsNumber == 0 ? String(key: "list.persons.unknown") : "\(personsNumber)"
-			
-			personsStepper.value = Double(list?.persons ?? 0)
-			personsStepper.isHidden = !(list?.isOwner ?? false || LY_User.current?.isAdmin ?? false) || list?.isLocked ?? false
-			
-			personsLabel.text = [personsString,personsStepper.isHidden ? "\n" : nil,String(key: "list.persons.label")].compactMap({ $0 }).joined(separator: " ")
-			
-			if personsStepper.isHidden {
-				
-				personsLabel.set(font:Fonts.Content.Title.H3, color: personsNumber == 0 ? Colors.Content.Text.withAlphaComponent(0.5) : Colors.Primary, string: personsString)
-			}
+			personsStackView.list = list
 		}
 	}
 	public lazy var tableView:LY_TableView = {
@@ -81,35 +70,15 @@ public class LY_Lists_Detail_ViewController : LY_ViewController {
 		return $0
 		
 	}(LY_ImageView(image: UIImage(systemName: "text.justify.left")?.applyingSymbolConfiguration(.init(scale: .medium))))
-	private lazy var personsLabel:LY_Label = {
-		
-		$0.setContentCompressionResistancePriority(.init(1000), for: .vertical)
-		$0.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-3)
-		$0.textAlignment = .center
-		return $0
-		
-	}(LY_Label())
-	public lazy var personsStepper:LY_Stepper = {
-		
-		$0.setContentHuggingPriority(.init(1000), for: .horizontal)
-		$0.transform = .init(scaleX: 0.9, y: 0.9)
-		return $0
-		
-	}(LY_Stepper())
+	public lazy var personsStackView:LY_List_Persons_StackView = .init()
 	public lazy var descriptionStackView:UIStackView = {
 		
 		$0.axis = .horizontal
 		$0.alignment = .center
 		$0.spacing = UI.Margins
-		
-		let personsStackView:UIStackView = .init(arrangedSubviews: [personsLabel,personsStepper])
-		personsStackView.axis = .vertical
-		personsStackView.spacing = UI.Margins/2
-		$0.addArrangedSubview(personsStackView)
-		
 		return $0
 		
-	}(UIStackView(arrangedSubviews: [descriptionImageView,descriptionLabel]))
+	}(UIStackView(arrangedSubviews: [descriptionImageView,descriptionLabel,personsStackView]))
 	public lazy var descriptionView:UIView = {
 		
 		$0.addLine(position: .top)

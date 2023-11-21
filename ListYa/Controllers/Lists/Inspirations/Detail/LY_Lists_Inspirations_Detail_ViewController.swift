@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+import FirebaseFirestore
 
 public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewController {
 	
@@ -17,8 +18,25 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 			updateNavigationButtons()
 			
 			descriptionView.isHidden = list?.pictureUrl?.isEmpty ?? true && list?.description?.isEmpty ?? true && !(LY_User.current?.isAdmin ?? false)
+			personsStackView.isEditing = LY_User.current?.isAdmin ?? false
+			
+			if listener == nil {
+				
+				listener = list?.listen() { [weak self] list, change in
+					
+					if change == .modified && !(self?.isEditing ?? true) {
+						
+						self?.list = list
+					}
+					else if change == .removed {
+						
+						self?.navigationController?.popViewController(animated: true)
+					}
+				}
+			}
 		}
 	}
+	private var listener:ListenerRegistration?
 	private lazy var voteDownButton:LY_Button = {
 		
 		$0.snp.removeConstraints()
@@ -306,14 +324,14 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 			self?.updateBannerView()
 		}
 		
-		personsStepper.addAction(.init(handler: { [weak self] _ in
+		personsStackView.stepper.addAction(.init(handler: { [weak self] _ in
 			
-			self?.personsStepper.showLoadingIndicatorView()
+			self?.personsStackView.stepper.showLoadingIndicatorView()
 			
-			self?.list?.persons = Int(self?.personsStepper.value ?? 0.0)
+			self?.list?.persons = Int(self?.personsStackView.stepper.value ?? 0.0)
 			self?.list?.updateInspirations { error in
 				
-				self?.personsStepper.dismissLoadingIndicatorView()
+				self?.personsStackView.stepper.dismissLoadingIndicatorView()
 				
 				if let error = error {
 					

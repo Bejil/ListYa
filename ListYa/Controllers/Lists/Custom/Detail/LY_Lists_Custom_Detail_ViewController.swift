@@ -157,6 +157,8 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				
 				tableView.headerView = view
 			}
+			
+			personsStackView.isEditing = true
 		}
 	}
 	private var listener:ListenerRegistration?
@@ -263,18 +265,9 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 		descriptionView.addGestureRecognizer(UITapGestureRecognizer(block: { [weak self] _ in
 			
-			if self?.list?.isLocked ?? false {
-				
-				let viewController:LY_Lists_Detail_Description_ViewController = .init()
-				viewController.list = self?.list
-				UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
-			}
-			else {
-				
-				let viewController:LY_Lists_Custom_Detail_Description_ViewController = .init()
-				viewController.list = self?.list
-				UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
-			}
+			let viewController:LY_Lists_Custom_Detail_Description_ViewController = .init()
+			viewController.list = self?.list
+			UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
 		}))
 		
 		let speechButton:LY_Button = .init() { [weak self] _ in
@@ -334,14 +327,14 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			self?.updateBannerView()
 		}
 		
-		personsStepper.addAction(.init(handler: { [weak self] _ in
+		personsStackView.stepper.addAction(.init(handler: { [weak self] _ in
 			
-			self?.personsStepper.showLoadingIndicatorView()
+			self?.personsStackView.stepper.showLoadingIndicatorView()
 			
-			self?.list?.persons = Int(self?.personsStepper.value ?? 0.0)
+			self?.list?.persons = Int(self?.personsStackView.stepper.value ?? 0.0)
 			self?.list?.updateCustom { error in
 				
-				self?.personsStepper.dismissLoadingIndicatorView()
+				self?.personsStackView.stepper.dismissLoadingIndicatorView()
 				
 				if let error = error {
 					
