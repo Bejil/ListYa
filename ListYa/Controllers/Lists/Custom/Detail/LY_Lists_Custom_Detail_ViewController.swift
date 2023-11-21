@@ -404,16 +404,17 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
 			
+			tagsView.isHidden = consumables?.isEmpty ?? true
 			tagsView.reset()
 			
 			consumables?.prefix(10).forEach({ consumable in
 				
 				if let name = consumable.name {
 					
-					let tag:LY_Tag = .init()
-					tag.text = name
+					let tag:LY_TagsView.Item = .init()
+					tag.title = name
 					tag.customData = consumable
-					tag.actionHandler = { _ in
+					tag.handler = { _, _, _ in
 						
 						textField.text = consumable.name
 						textField.changeHandler?(textField)

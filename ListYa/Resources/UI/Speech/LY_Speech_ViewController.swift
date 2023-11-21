@@ -12,29 +12,32 @@ import Speech
 public class LY_Speech_ViewController : LY_ViewController {
 	
 	public var handler:(([LY_List.Consumable]?)->Void)?
-	private var tagsView:LY_TagsView = {
-		
-		$0.isCentered = true
-		$0.tagImage = UIImage(systemName: "xmark.circle.fill")
-		return $0
-		
-	}(LY_TagsView())
+	private var tagsView:LY_TagsView = .init()
 	private var consumables:[LY_List.Consumable] = .init()
 	private lazy var speechRecognizer:LY_SpeechRecognizer = {
 		
 		$0.handler = { [weak self] string in
 			
-			if let string = string, !(self?.tagsView.tags.first?.contains(where: { $0.text == string }) ?? false), let consumable = LY_Recipe_WordTagger.shared.consumable(string) {
+			if let string = string, !(self?.tagsView.items.contains(where: { $0.title == string }) ?? false), let consumable = LY_Recipe_WordTagger.shared.consumable(string) {
 				
 				self?.consumables.append(consumable)
 				
-				let tag:LY_Tag = .init()
-				tag.text = string
-				tag.actionHandler = { [weak self] tag in
+				let tag:LY_TagsView.Item = .init()
+				tag.title = consumable.fullName
+				
+				let imageView:LY_ImageView = .init(image: UIImage(systemName: "xmark.circle.fill"))
+				imageView.tintColor = .white
+				imageView.contentMode = .scaleAspectFit
+				imageView.snp.makeConstraints { make in
+					make.size.equalTo(1.5*UI.Margins)
+				}
+				tag.leftView = imageView
+				
+				tag.handler = { [weak self] _, item, _ in
 					
-					if let tag = tag {
+					if let item = item {
 						
-						self?.consumables.removeAll(where: { $0.name == tag.text })
+						self?.consumables.removeAll(where: { $0.fullName == item.title })
 						self?.tagsView.delete(tag)
 					}
 				}

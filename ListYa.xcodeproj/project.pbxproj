@@ -39,10 +39,6 @@
 		D4732C8D29C99EFC0071053C /* SPAlert in Frameworks */ = {isa = PBXBuildFile; productRef = D4732C8C29C99EFC0071053C /* SPAlert */; };
 		D4732C9029C99F2C0071053C /* LY_AlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732C8F29C99F2C0071053C /* LY_AlertView.swift */; };
 		D4732CA329CA1CBD0071053C /* LY_TagsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732C9E29CA1CBD0071053C /* LY_TagsView.swift */; };
-		D4732CA429CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732C9F29CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift */; };
-		D4732CA529CA1CBD0071053C /* LY_TagCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA029CA1CBD0071053C /* LY_TagCollectionViewCell.swift */; };
-		D4732CA629CA1CBD0071053C /* LY_Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA129CA1CBD0071053C /* LY_Tag.swift */; };
-		D4732CA729CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA229CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift */; };
 		D4732CAA29CA1D5D0071053C /* LY_CollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA929CA1D5D0071053C /* LY_CollectionViewCell.swift */; };
 		D4732CAC29CAFE6F0071053C /* LY_TableViewHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CAB29CAFE6F0071053C /* LY_TableViewHeaderView.swift */; };
 		D4732CAE29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CAD29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift */; };
@@ -187,10 +183,6 @@
 		D4732C8429C8C5670071053C /* UIEdgeInsets_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIEdgeInsets_Extension.swift; sourceTree = "<group>"; };
 		D4732C8F29C99F2C0071053C /* LY_AlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_AlertView.swift; sourceTree = "<group>"; };
 		D4732C9E29CA1CBD0071053C /* LY_TagsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TagsView.swift; sourceTree = "<group>"; };
-		D4732C9F29CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_Tags_CollectionReusableView.swift; sourceTree = "<group>"; };
-		D4732CA029CA1CBD0071053C /* LY_TagCollectionViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TagCollectionViewCell.swift; sourceTree = "<group>"; };
-		D4732CA129CA1CBD0071053C /* LY_Tag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_Tag.swift; sourceTree = "<group>"; };
-		D4732CA229CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TagCollectionViewFlowLayout.swift; sourceTree = "<group>"; };
 		D4732CA929CA1D5D0071053C /* LY_CollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_CollectionViewCell.swift; sourceTree = "<group>"; };
 		D4732CAB29CAFE6F0071053C /* LY_TableViewHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_TableViewHeaderView.swift; sourceTree = "<group>"; };
 		D4732CAD29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Custom_Consumable_TableViewFooterView.swift; sourceTree = "<group>"; };
@@ -501,10 +493,6 @@
 			isa = PBXGroup;
 			children = (
 				D4732C9E29CA1CBD0071053C /* LY_TagsView.swift */,
-				D4732C9F29CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift */,
-				D4732CA029CA1CBD0071053C /* LY_TagCollectionViewCell.swift */,
-				D4732CA129CA1CBD0071053C /* LY_Tag.swift */,
-				D4732CA229CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift */,
 			);
 			path = TagView;
 			sourceTree = "<group>";
@@ -1212,10 +1200,8 @@
 				D486943429C746F000285AD6 /* UIViewController_Extension.swift in Sources */,
 				D4B6F70A2A0BC95600DC3144 /* LY_Account_Social_StackView.swift in Sources */,
 				D4732C6929C878710071053C /* LY_List_TableViewCell.swift in Sources */,
-				D4732CA729CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift in Sources */,
 				D4B6F72B2A0CD96700DC3144 /* LY_Lists_ViewController.swift in Sources */,
 				D47D7ABD29D42F1300376111 /* LY_Authorizations.swift in Sources */,
-				D4732CA429CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift in Sources */,
 				D4B6F6E92A0ABFE100DC3144 /* LY_Lists_Inspirations_Detail_ViewController.swift in Sources */,
 				D4B6F7372A0EAB1900DC3144 /* LY_List_Custom_Consumable_TableViewCell.swift in Sources */,
 				D4B6F7592A13E3A700DC3144 /* LY_List_Inspiration_Favorite_Tip_View.swift in Sources */,
@@ -1239,7 +1225,6 @@
 				D486943B29C747C400285AD6 /* LY_Placeholder_View.swift in Sources */,
 				D404D7BF2A19EBF300F9273B /* LY_Switch.swift in Sources */,
 				D486945629C8554000285AD6 /* LY_TextField.swift in Sources */,
-				D4732CA529CA1CBD0071053C /* LY_TagCollectionViewCell.swift in Sources */,
 				D40E70112AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift in Sources */,
 				D4C5382A2A20BCE000F4B625 /* LY_Lists_Inspirations_Search_ViewController.swift in Sources */,
 				D4B6F7042A0BA02600DC3144 /* LY_Account_ViewController.swift in Sources */,
@@ -1249,7 +1234,6 @@
 				D486944A29C7502100285AD6 /* UIGestureRecognizer_Extension.swift in Sources */,
 				D4B6F7012A0B963500DC3144 /* LY_Account_PasswordValidation_StackView.swift in Sources */,
 				D486945C29C8586100285AD6 /* LY_NavigationController.swift in Sources */,
-				D4732CA629CA1CBD0071053C /* LY_Tag.swift in Sources */,
 				D4732C9029C99F2C0071053C /* LY_AlertView.swift in Sources */,
 				D404D7A52A15112C00F9273B /* LY_Lists_Inspirations_Favorites_ViewController.swift in Sources */,
 				D486944129C7484500285AD6 /* LY_Label.swift in Sources */,

@@ -136,7 +136,17 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		
 		let alertController:LY_Alert_Controller = .init()
 		alertController.title = self?.list?.fullName
-		alertController.add(self?.list?.consumables.compactMap({ $0.fullName }).joined(separator: "\n"))
+		
+		let tagsView:LY_TagsView = .init()
+		alertController.add(tagsView)
+		
+		self?.list?.consumables.forEach({
+			
+			let tag:LY_TagsView.Item = .init()
+			tag.title = $0.fullName
+			tagsView.add(tag)
+		})
+		
 		alertController.addDismissButton()
 		alertController.present(as: .Sheet)
 	})
