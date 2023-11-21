@@ -22,7 +22,7 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 			
 			if listener == nil {
 				
-				listener = list?.listen() { [weak self] list, change in
+				listener = list?.listenInspiration() { [weak self] list, change in
 					
 					if change == .modified && !(self?.isEditing ?? true) {
 						

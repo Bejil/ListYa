@@ -90,7 +90,7 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			
 			if listener == nil {
 				
-				listener = list?.listen() { [weak self] list, change in
+				listener = list?.listenCustom() { [weak self] list, change in
 					
 					if change == .modified && !(self?.isEditing ?? true) {
 						

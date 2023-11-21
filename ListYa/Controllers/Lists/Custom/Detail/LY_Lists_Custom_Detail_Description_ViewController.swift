@@ -19,6 +19,7 @@ public class LY_Lists_Custom_Detail_Description_ViewController : LY_Lists_Detail
 			addPictureButton.isHidden = isLocked
 			label.isHidden = !isLocked
 			textView.isHidden = isLocked
+			personsStackView.isEditing = !isLocked
 			
 			var rightBarButtonItems:[UIBarButtonItem] = [
 				
@@ -30,18 +31,19 @@ public class LY_Lists_Custom_Detail_Description_ViewController : LY_Lists_Detail
 				rightBarButtonItems.append(.init(systemItem: .save, primaryAction: .init(handler: { [weak self] _ in
 					
 					self?.textView.resignFirstResponder()
-					self?.navigationItem.rightBarButtonItems?.forEach({ $0.isEnabled = false })
-					self?.addPictureButton.isLoading = true
+					
+					let alertController:LY_Alert_Controller = .presentLoading()
 					
 					self?.update({ error in
 						
-						self?.navigationItem.rightBarButtonItems?.forEach({ $0.isEnabled = true })
-						self?.addPictureButton.isLoading = false
 						self?.setDescription()
 						
-						if let error = error {
+						alertController.close {
 							
-							LY_Alert_Controller.present(error)
+							if let error = error {
+								
+								LY_Alert_Controller.present(error)
+							}
 						}
 					})
 				})))

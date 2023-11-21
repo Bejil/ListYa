@@ -175,9 +175,23 @@ extension LY_List {
 		}
 	}
 	
-	public func listen(_ completion:((LY_List?,DocumentChangeType?)->Void)?) -> ListenerRegistration {
+	public func listenCustom(_ completion:((LY_List?,DocumentChangeType?)->Void)?) -> ListenerRegistration {
 		
 		return Firestore.firestore().collection("listsCustom").whereField(FieldPath.documentID(), isEqualTo: id ?? "").addSnapshotListener { querySnapshot, error in
+			
+			if error == nil {
+				
+				UIApplication.wait {
+					
+					completion?(try?querySnapshot?.documentChanges.first?.document.data(as: LY_List.self),querySnapshot?.documentChanges.first?.type)
+				}
+			}
+		}
+	}
+	
+	public func listenInspiration(_ completion:((LY_List?,DocumentChangeType?)->Void)?) -> ListenerRegistration {
+		
+		return Firestore.firestore().collection("listsInspirations").whereField(FieldPath.documentID(), isEqualTo: id ?? "").addSnapshotListener { querySnapshot, error in
 			
 			if error == nil {
 				

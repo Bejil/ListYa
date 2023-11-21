@@ -20,11 +20,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			imageView.url = list?.pictureUrl
 			imageView.isHidden = imageView.url?.isEmpty ?? true
 			
-			let personsNumber = list?.persons ?? 0
-			let personsString = personsNumber == 0 ? String(key: "list.persons.unknown") : "\(personsNumber)"
-			
-			personsLabel.text = [personsString,"\n",String(key: "list.persons.label")].compactMap({ $0 }).joined(separator: " ")
-			personsLabel.set(font:Fonts.Content.Title.H3, color: personsNumber == 0 ? Colors.Content.Text.withAlphaComponent(0.5) : Colors.Primary, string: personsString)
+			personsStackView.list = list
 			
 			setDescription()
 		}
@@ -116,13 +112,17 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		
 		self?.promptImageAlert()
 	})
-	private lazy var personsLabel:LY_Label = {
+	public lazy var personsStackView:LY_List_Persons_StackView = {
 		
-		$0.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-3)
-		$0.textAlignment = .center
+		$0.stepper.addAction(.init(handler: { [weak self] _ in
+			
+			self?.list?.persons = Int(self?.personsStackView.stepper.value ?? 0.0)
+			self?.personsStackView.list = self?.list
+			
+		}), for: .valueChanged)
 		return $0
 		
-	}(LY_Label())
+	}(LY_List_Persons_StackView())
 	private lazy var consumablesButton:LY_Button = {
 		
 		$0.image = UIImage(systemName: "list.bullet")?.applyingSymbolConfiguration(.init(scale: .medium))
@@ -147,7 +147,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		$0.spacing = UI.Margins
 		return $0
 		
-	}(UIStackView(arrangedSubviews: [personsLabel,consumablesButton,addPictureButton]))
+	}(UIStackView(arrangedSubviews: [personsStackView,consumablesButton,addPictureButton]))
 	public lazy var label:LY_Label = .init()
 	private lazy var titleButton:LY_Button = createStyleButton("textformat")
 	private lazy var boldButton:LY_Button = createStyleButton("bold")

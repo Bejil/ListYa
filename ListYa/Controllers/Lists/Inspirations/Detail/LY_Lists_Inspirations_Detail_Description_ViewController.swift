@@ -31,18 +31,19 @@ public class LY_Lists_Inspirations_Detail_Description_ViewController : LY_Lists_
 		if !isEditing {
 			
 			textView.resignFirstResponder()
-			navigationItem.rightBarButtonItems?.forEach({ $0.isEnabled = false })
-			addPictureButton.isLoading = true
+			
+			let alertController:LY_Alert_Controller = .presentLoading()
 			
 			update({ [weak self] error in
 				
-				self?.navigationItem.rightBarButtonItems?.forEach({ $0.isEnabled = true })
-				self?.addPictureButton.isLoading = false
 				self?.setDescription()
 				
-				if let error = error {
+				alertController.close {
 					
-					LY_Alert_Controller.present(error)
+					if let error = error {
+						
+						LY_Alert_Controller.present(error)
+					}
 				}
 			})
 		}
@@ -55,6 +56,7 @@ public class LY_Lists_Inspirations_Detail_Description_ViewController : LY_Lists_
 		addPictureButton.isHidden = !editing
 		label.isHidden = editing
 		textView.isHidden = !editing
+		personsStackView.isEditing = editing
 	}
 	
 	private func updateNavigationBarButtonItems() {
