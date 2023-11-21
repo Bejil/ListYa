@@ -396,6 +396,7 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
 			
 			tagsView.reset()
+			tagsView.isHidden = consumables?.isEmpty ?? true
 			
 			consumables?.prefix(10).forEach({ consumable in
 				

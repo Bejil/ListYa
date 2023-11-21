@@ -138,6 +138,7 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 		alertController.title = self?.list?.fullName
 		
 		let tagsView:LY_TagsView = .init()
+		tagsView.isCentered = true
 		alertController.add(tagsView)
 		
 		self?.list?.consumables.forEach({

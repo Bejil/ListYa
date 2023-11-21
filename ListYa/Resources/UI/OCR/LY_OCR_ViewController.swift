@@ -49,7 +49,12 @@ public class LY_OCR_ViewController : LY_ViewController {
 		
 	}(LY_OCR())
 	private var consumables:[LY_List.Consumable] = .init()
-	private var tagsView:LY_TagsView = .init()
+	private lazy var tagsView:LY_TagsView = {
+		
+		$0.isCentered = true
+		return $0
+		
+	}(LY_TagsView())
 	private var validateButton:LY_Button?
 	
 	public override func loadView() {

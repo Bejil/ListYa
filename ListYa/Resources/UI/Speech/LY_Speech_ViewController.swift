@@ -12,7 +12,12 @@ import Speech
 public class LY_Speech_ViewController : LY_ViewController {
 	
 	public var handler:(([LY_List.Consumable]?)->Void)?
-	private var tagsView:LY_TagsView = .init()
+	private lazy var tagsView:LY_TagsView = {
+		
+		$0.isCentered = true
+		return $0
+		
+	}(LY_TagsView())
 	private var consumables:[LY_List.Consumable] = .init()
 	private lazy var speechRecognizer:LY_SpeechRecognizer = {
 		

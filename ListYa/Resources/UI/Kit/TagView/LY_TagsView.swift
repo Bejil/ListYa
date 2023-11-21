@@ -313,6 +313,14 @@ public class LY_TagsView : UIView {
 		
 		return items.isEmpty
 	}
+	public var isCentered:Bool = false {
+		
+		didSet {
+			
+			collectionViewLayout.isCentered = isCentered
+			collectionView.reloadData()
+		}
+	}
 	private lazy var collectionViewLayout:Layout = {
 		
 		$0.isCentered = false

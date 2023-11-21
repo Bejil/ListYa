@@ -331,6 +331,7 @@ extension LY_List.Consumable {
 		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
 			
 			tagsView.reset()
+			tagsView.isHidden = consumables?.isEmpty ?? true
 			
 			consumables?.prefix(10).forEach({ consumable in
 				
