@@ -20,25 +20,6 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			imageView.url = list?.pictureUrl
 			imageView.isHidden = imageView.url?.isEmpty ?? true
 			
-//			if list?.pictureUrl?.isEmpty ?? true && list?.description?.isEmpty ?? true {
-//				
-//				let placeholderView:LY_Placeholder_View = view.showPlaceholder(.Empty)
-//				placeholderView.addLabel(String(key: "list.description.placeholder"))
-//				placeholderView.addButton(String(key: "list.description.placeholder.button")) { [weak self] _ in
-//					
-//					self?.view.dismissPlaceholder()
-//					
-//					if self?.list?.isOwner ?? false || LY_User.current?.isAdmin ?? false {
-//						
-//						self?.setEditing(true, animated: false)
-//					}
-//				}
-//			}
-//			else {
-//				
-//				updateBarButtonItems()
-//			}
-			
 			let personsNumber = list?.persons ?? 0
 			let personsString = personsNumber == 0 ? String(key: "list.persons.unknown") : "\(personsNumber)"
 			
@@ -323,65 +304,6 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			make.edges.equalTo(view.safeAreaLayoutGuide)
 		}
 	}
-	
-//	public override func setEditing(_ editing: Bool, animated: Bool) {
-//		
-//		super.setEditing(editing, animated: animated)
-//		
-//		updateBarButtonItems()
-//		
-//		if !editing {
-//			
-//			textView.resignFirstResponder()
-//		}
-//	}
-	
-//	private func updateBarButtonItems() {
-//		
-//		var rightBarButtonItems:[UIBarButtonItem] = [
-//		
-//			.init(customView: fontSizeStepper)
-//		]
-//		
-//		if !(list?.isOwner ?? false || LY_User.current?.isAdmin ?? false) {
-//			
-//			addPictureButton.isHidden = true
-//			label.isHidden = false
-//			textView.isHidden = true
-//		}
-//		else {
-//			
-//			rightBarButtonItems.append(.init(systemItem: .save, primaryAction: .init(handler: { [weak self] _ in
-//				
-//				self?.textView.resignFirstResponder()
-//				self?.isEditing = false
-//				self?.navigationItem.rightBarButtonItems?.forEach({ $0.isEnabled = false })
-//				self?.addPictureButton.isLoading = true
-//				
-//				self?.update({ error in
-//					
-//					self?.navigationItem.rightBarButtonItems?.forEach({ $0.isEnabled = true })
-//					self?.addPictureButton.isLoading = false
-//					
-//					if let error = error {
-//						
-//						LY_Alert_Controller.present(error)
-//					}
-//				})
-//			})))
-//			
-//			addPictureButton.isHidden = false
-//			label.isHidden = true
-//			textView.isHidden = false
-//		}
-//		
-//		if !(list?.isOwner ?? false) && LY_User.current?.isAdmin ?? false {
-//			
-//			rightBarButtonItems.append(editButtonItem)
-//		}
-//		
-//		navigationItem.rightBarButtonItems = rightBarButtonItems
-//	}
 	
 	private func promptImageAlert() {
 		
