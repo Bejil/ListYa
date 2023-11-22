@@ -205,4 +205,23 @@ extension UIView {
 			}
 		}
 	}
+	
+	func jiggle() {
+		
+		let amplitude: Float = 7.0 // degrees
+		let r = (Float(arc4random()) / Float(RAND_MAX)) - 0.5
+		let angleInDegrees = amplitude * (1.0 + r * 0.1)
+		let animationRotate = angleInDegrees / 180.0 * .pi
+		
+		let duration: TimeInterval = 0.1
+		let animation = CABasicAnimation(keyPath: "transform.rotation")
+		animation.duration = CFTimeInterval(duration)
+		animation.isAdditive = true
+		animation.autoreverses = true
+		animation.repeatCount = 5
+		animation.fromValue = NSNumber(value: -animationRotate)
+		animation.toValue = NSNumber(value: animationRotate)
+		animation.timeOffset = CFTimeInterval((Float(arc4random()) / Float(RAND_MAX)) * Float(duration))
+		layer.add(animation, forKey: "jiggle")
+	}
 }

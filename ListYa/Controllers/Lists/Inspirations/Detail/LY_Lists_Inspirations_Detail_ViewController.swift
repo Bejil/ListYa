@@ -173,6 +173,8 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 		
 		super.loadView()
 		
+		isModal = true
+		
 		navigationItem.rightBarButtonItems = [
 			
 			LY_User.current?.isAdmin ?? false ? editButtonItem : nil,

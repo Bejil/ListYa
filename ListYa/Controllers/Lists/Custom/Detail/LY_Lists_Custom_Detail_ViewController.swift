@@ -114,49 +114,48 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				}
 			}
 			
-			tableView.tableHeaderView = nil
+			tableView.headerView = nil
 			
 			if let nextScheduleDate = list?.scheduleDates?.filter({ $0.end ?? Date() > Date() }).sorted(by: { $0.start ?? Date() < $1.start ?? Date() }).first?.start {
 				
-				let imageView:LY_ImageView = .init(image: UIImage(systemName: "calendar"))
-				imageView.tintColor = Colors.Primary
-				imageView.snp.makeConstraints { make in
-					make.size.equalTo(1.25*UI.Margins)
+				let iconImageView:LY_ImageView = .init(image: UIImage(systemName: "calendar"))
+				iconImageView.tintColor = Colors.Primary
+				iconImageView.snp.makeConstraints { make in
+					make.size.equalTo(1.5*UI.Margins)
 				}
 				
 				let titleLabel:LY_Label = .init([String(key: "list.programmed.title"),RelativeDateTimeFormatter().string(for: nextScheduleDate)].compactMap({ $0 }).joined(separator: " "))
 				titleLabel.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
 				
-				let button:LY_Button = .init() { _ in
-					
-					LY_TabBarController.select(.Menu)
-					(((UI.MainController.tabBarController as? LY_TabBarController)?.selectedViewController as? LY_NavigationController)?.viewControllers.first as? LY_Menu_ViewController)?.selectedDate = nextScheduleDate
-				}
-				button.isPrimary = false
-				button.style = .transparent
-				button.image = UIImage(systemName: "chevron.right.circle.fill")?.withConfiguration(UIImage.SymbolConfiguration(scale: .medium))
-				button.configuration?.baseForegroundColor = Colors.Content.Text.withAlphaComponent(0.25)
-				button.snp.makeConstraints { make in
+				let arrowImageView:LY_ImageView = .init(image: UIImage(systemName: "chevron.right.circle.fill"))
+				arrowImageView.tintColor = Colors.Content.Text.withAlphaComponent(0.5)
+				arrowImageView.snp.makeConstraints { make in
 					make.size.equalTo(1.5*UI.Margins)
 				}
 				
-				let stackView:UIStackView = .init(arrangedSubviews: [imageView,titleLabel,button])
+				let stackView:UIStackView = .init(arrangedSubviews: [iconImageView,titleLabel,arrowImageView])
 				stackView.axis = .horizontal
 				stackView.spacing = UI.Margins
 				stackView.alignment = .center
 				stackView.isLayoutMarginsRelativeArrangement = true
-				stackView.layoutMargins = .init(horizontal: UI.Margins, vertical: UI.Margins/2)
+				stackView.layoutMargins = .init(horizontal: UI.Margins, vertical: 3*UI.Margins/4)
 				stackView.backgroundColor = Colors.Content.Text.withAlphaComponent(0.05)
 				stackView.layer.cornerRadius = UI.CornerRadius/3
+				stackView.addGestureRecognizer(UITapGestureRecognizer(block: { _ in
+					
+					LY_TabBarController.select(.Menu)
+					(((UI.MainController.tabBarController as? LY_TabBarController)?.selectedViewController as? LY_NavigationController)?.viewControllers.first as? LY_Menu_ViewController)?.selectedDate = nextScheduleDate
+				}))
 				
 				let view:UIView = .init()
 				view.addSubview(stackView)
 				stackView.snp.makeConstraints { make in
 					make.edges.equalToSuperview().inset(UI.Margins)
 				}
-				
 				tableView.headerView = view
 			}
+			
+			getIdea()
 			
 			personsStackView.isEditing = true
 		}
@@ -247,10 +246,34 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 	}(UIStackView(arrangedSubviews: [selectAllButton,checkButton,uncheckButton,copyButton,deleteButton]))
 	private lazy var bannerView = LY_Ads.shared.presentBanner(LY_Ads.Identifiers.Banner.CustomDetail, self)
+	private var ideaButtonTimer:Timer?
+	private lazy var ideaButton:LY_Button = {
+		
+		$0.isHidden = true
+		$0.isPrimary = false
+		$0.image = UIImage(systemName: "lightbulb.fill")
+		let size = 4*UI.Margins
+		$0.configuration?.background.cornerRadius = size/2
+		$0.snp.makeConstraints { make in
+			
+			make.size.equalTo(size)
+		}
+		
+		ideaButtonTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true, block: { [weak self] _ in
+			
+			self?.ideaButton.pulse(Colors.Secondary)
+			self?.ideaButton.jiggle()
+		})
+		
+		return $0
+		
+	}(LY_Button())
 	
 	deinit {
 		
 		listener?.remove()
+		ideaButtonTimer?.invalidate()
+		ideaButtonTimer = nil
 	}
 	
 	public override func loadView() {
@@ -262,6 +285,11 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		tableView.dragDelegate = self
 		tableView.dropDelegate = self
 		tableView.register(LY_List_Custom_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Custom_Consumable_TableViewCell.identifier)
+		
+		view.addSubview(ideaButton)
+		ideaButton.snp.makeConstraints { make in
+			make.right.bottom.equalTo(tableView).inset(UI.Margins)
+		}
 		
 		descriptionView.addGestureRecognizer(UITapGestureRecognizer(block: { [weak self] _ in
 			
@@ -897,6 +925,86 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				button.isDelete = true
 				alertController.addCancelButton()
 				alertController.present()
+			}
+		}
+	}
+	
+	private func getIdea() {
+		
+		ideaButton.isHidden = true
+		
+		LY_List.getAllInspirations { [weak self] lists, error in
+			
+			var maxCommonCount = 0
+			var listWithMostCommonConsumables:LY_List?
+			
+			lists?.forEach({ list in
+				
+				if let listConsumables = self?.list?.consumables {
+					
+					let commonElements = listConsumables.filter { list.consumables.contains($0) }
+					
+					if commonElements.count > maxCommonCount {
+						
+						maxCommonCount = commonElements.count
+						listWithMostCommonConsumables = list
+					}
+				}
+			})
+			
+			if let consumables = listWithMostCommonConsumables?.consumables.filter({ !(self?.list?.consumables.contains($0) ?? false) }), !consumables.isEmpty, consumables.count <= 5 {
+				
+				self?.ideaButton.isHidden = false
+				self?.ideaButton.action = { [weak self] button in
+					
+					let alertController:LY_Alert_Controller = .init()
+					alertController.title = String(key: "list.idea.alert.title")
+					alertController.add(String(key: "list.idea.alert.content"))
+					let label = alertController.add(listWithMostCommonConsumables?.fullName)
+					label.font = Fonts.Content.Title.H4
+					
+					let tagsView:LY_TagsView = .init()
+					tagsView.isCentered = true
+					consumables.forEach({
+						
+						tagsView.add($0.fullName)
+					})
+					
+					alertController.add(tagsView)
+					
+					alertController.addButton(title: String(key: "list.idea.alert.button.add")) { [weak self] button in
+						
+						button?.isLoading = true
+						
+						self?.list?.consumables.append(contentsOf: consumables)
+						self?.list?.updateCustom { error in
+							
+							alertController.close {
+								
+								if let error = error {
+									
+									LY_Alert_Controller.present(error)
+								}
+								else {
+									
+									LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
+								}
+							}
+						}
+					}
+					
+					let button = alertController.addButton(title: String(key: "list.idea.alert.button.see")) { _ in
+						
+						let viewController:LY_Lists_Inspirations_Detail_ViewController = .init()
+						viewController.list = listWithMostCommonConsumables
+						
+						UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
+					}
+					button.isPrimary = false
+					button.style = .tinted
+					alertController.addCancelButton()
+					alertController.present(as: .Sheet)
+				}
 			}
 		}
 	}
