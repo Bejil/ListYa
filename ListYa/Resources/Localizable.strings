@@ -160,6 +160,10 @@
 "lists.inspirations.sort.favorites" = "Favoris";
 
 //MARK: - List
+"list.idea.alert.title" = "Suggestion";
+"list.idea.alert.content" = "Avec quelques éléments de plus vous pourriez réaliser";
+"list.idea.alert.button.add" = "Ajouter les éléments manquants";
+"list.idea.alert.button.see" = "Voir la liste";
 "list.persons.unknown" = "n/c";
 "list.persons.label" = "personnes";
 "list.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";

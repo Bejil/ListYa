@@ -21,12 +21,12 @@ public class LY_TableViewHeaderView : UITableViewHeaderFooterView {
 		return $0
 		
 	}(LY_Label())
+	private lazy var blurredEffectView:UIVisualEffectView = .init(effect: UIBlurEffect(style: traitCollection.userInterfaceStyle == .dark ? .dark : .extraLight))
 	
 	public override init(reuseIdentifier: String?) {
 		
 		super.init(reuseIdentifier: reuseIdentifier)
 		
-		let blurredEffectView = UIVisualEffectView(effect: UIBlurEffect(style: .extraLight))
 		contentView.addSubview(blurredEffectView)
 		blurredEffectView.snp.makeConstraints { make in
 			make.edges.equalToSuperview()
@@ -42,5 +42,12 @@ public class LY_TableViewHeaderView : UITableViewHeaderFooterView {
 	required init?(coder: NSCoder) {
 		
 		fatalError("init(coder:) has not been implemented")
+	}
+	
+	public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+		
+		super.traitCollectionDidChange(previousTraitCollection)
+		
+		blurredEffectView.effect = UIBlurEffect(style: traitCollection.userInterfaceStyle == .dark ? .dark : .extraLight)
 	}
 }
