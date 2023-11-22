@@ -1019,7 +1019,7 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
 		
-		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true && list?.isLocked ?? false) ||
+		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true) ||
 			(section == 1 && list?.consumables.checked?.isEmpty ?? true) ||
 			list?.consumables.isEmpty ?? true {
 			
@@ -1033,7 +1033,7 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
 		
-		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true && list?.isLocked ?? false) ||
+		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true) ||
 			(section == 1 && list?.consumables.checked?.isEmpty ?? true) ||
 			list?.consumables.isEmpty ?? true {
 			

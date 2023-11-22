@@ -73,7 +73,7 @@ public class LY_Lists_Inspirations_ViewController : LY_Lists_ViewController {
 		super.loadView()
 		
 		navigationItem.title = String(key: "inspirations.title")
-		navigationItem.leftBarButtonItem = .init(image: UIImage(systemName: "star"), primaryAction: .init(handler: { _ in
+		navigationItem.leftBarButtonItem = .init(title: String(key: "inspirations.favorites"), primaryAction: .init(handler: { _ in
 			
 			UI.MainController.present(LY_NavigationController(rootViewController: LY_Lists_Inspirations_Favorites_ViewController()), animated: true)
 		}))

@@ -348,6 +348,7 @@
 
 //MARK: - Inspirations
 "inspirations.title" = "Inspirations";
+"inspirations.favorites" = "Favoris";
 "inspirations.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "inspirations.copy.button" = "Copier";
 "inspirations.add.button" = "Ajouter à...";
