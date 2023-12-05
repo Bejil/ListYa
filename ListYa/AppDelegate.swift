@@ -50,12 +50,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 			}
 		}
 		
-		if UMPConsentInformation.sharedInstance.consentStatus == .obtained {
-			
-			LY_Ads.shared.start()
-			presentAdAppOpening()
-		}
-		
 		return true
 	}
 	
