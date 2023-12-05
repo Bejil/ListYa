@@ -15,7 +15,7 @@ public class LY_Ads : NSObject {
 		public struct FullScreen {
 			
 			#if DEBUG
-			static let AppOpening:String = "ca-app-pub-3940256099942544/4411468910"
+			static let AppOpening:String = "ca-app-pub-3940256099942544/5662855259"
 			static let CustomShare:String = "ca-app-pub-3940256099942544/6978759866"
 			static let CustomExport:String = "ca-app-pub-3940256099942544/6978759866"
 			static let CustomSuccess:String = "ca-app-pub-3940256099942544/4411468910"
@@ -74,10 +74,6 @@ public class LY_Ads : NSObject {
 		if shouldDisplayAd {
 			
 			GADAppOpenAd.load(withAdUnitID: Identifiers.FullScreen.AppOpening, request: GADRequest()) { ad, error in
-				
-				if let error = error {
-					print("#### ad:didFailToLoadWithError: \(error.localizedDescription)")
-				}
 				
 				ad?.fullScreenContentDelegate = self
 				ad?.present(fromRootViewController: UI.MainController)
