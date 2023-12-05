@@ -7,6 +7,7 @@
 
 import UIKit
 import IQKeyboardManagerSwift
+import UserMessagingPlatform
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -16,7 +17,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 		
 		LY_Firebase.shared.start()
-		LY_Ads.shared.start()
 		_ = LY_Account.shared
 		LY_Notifications.shared.cancelAll()
 		
@@ -31,7 +31,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		window?.rootViewController = LY_TabBarController()
 		window?.makeKeyAndVisible()
 		
-		presentAdAppOpening()
+		let parameters = UMPRequestParameters()
+		parameters.tagForUnderAgeOfConsent = false
+		
+		UMPConsentInformation.sharedInstance.requestConsentInfoUpdate(with: parameters) { [weak self] _ in
+			
+			UMPConsentForm.load { [weak self] form, _ in
+				
+				if UMPConsentInformation.sharedInstance.consentStatus == .obtained {
+					
+					LY_Ads.shared.start()
+					self?.presentAdAppOpening()
+				}
+				else if UMPConsentInformation.sharedInstance.consentStatus == .unknown {
+					
+					form?.present(from: UI.MainController)
+				}
+			}
+		}
 		
 		return true
 	}

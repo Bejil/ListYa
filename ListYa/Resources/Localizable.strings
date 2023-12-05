@@ -82,7 +82,6 @@
 "account.title" = "Votre compte";
 "account.placeholder.title" = "Votre compte";
 "account.placeholder.label" = "Vous pouvez modifier les informations de votre compte";
-"account.inapp.removeAds" = "Supprimer les pubs";
 "account.signOut.button" = "Déconnexion";
 "account.signOut.alert.success" = "Déconnecté";
 "account.email.placeholder" = "Email";
