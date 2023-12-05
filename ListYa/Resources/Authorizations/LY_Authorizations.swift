@@ -289,7 +289,7 @@ public class LY_Authorizations : NSObject {
 				}
 			}
 		}
-		alertController.backgroundView.isUserInteractionEnabled = false
+		alertController.addCancelButton()
 		alertController.present()
 	}
 	

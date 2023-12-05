@@ -14,6 +14,7 @@ public class LY_Notifications : NSObject {
 	public enum Identifiers:String {
 		
 		case WalkingDead = "notificationsWalkingDead"
+		case Welcome = "notificationsWelcome"
 	}
 	
 	static let shared:LY_Notifications = .init()
@@ -141,7 +142,7 @@ public class LY_Notifications : NSObject {
 		
 		let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
 		
-		let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.WalkingDead.rawValue, content: content, trigger: trigger)
+		let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.Welcome.rawValue, content: content, trigger: trigger)
 		schedule(request)
 	}
 }
