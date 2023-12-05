@@ -55,7 +55,7 @@ public class LY_Ads : NSObject {
 	private var rewardedInterstitialAd:GADRewardedInterstitialAd?
 	public var shouldDisplayAd:Bool {
 		
-		return !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false)
+		return !(LY_User.current?.isAdmin ?? false) && !(UserDefaults.get(.inAppRemoveAds) as? Bool ?? false)
 	}
 	
 	public func start() {
