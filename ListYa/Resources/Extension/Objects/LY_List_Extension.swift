@@ -265,10 +265,13 @@ extension LY_List {
 	
 	public func export() {
 		
-		let consumables = consumables.compactMap({ $0.fullName }).map({ "• \($0)" })
-		let strings = [fullName, consumables.compactMap({ $0 }).joined(separator: "\n"), description?.rtfAttributedString?.string].compactMap({ $0 }).joined(separator: "\n\n")
-		
-		UI.MainController.present(UIActivityViewController(activityItems: [strings], applicationActivities: nil), animated: true, completion: nil)
+		LY_Ads.shared.presentRewardedInterstitial(LY_Ads.Identifiers.FullScreen.CustomShare) { [weak self] in
+			
+			let consumables = self?.consumables.compactMap({ $0.fullName }).map({ "• \($0)" })
+			let strings = [self?.fullName, consumables?.compactMap({ $0 }).joined(separator: "\n"), self?.description?.rtfAttributedString?.string].compactMap({ $0 }).joined(separator: "\n\n")
+			
+			UI.MainController.present(UIActivityViewController(activityItems: [strings], applicationActivities: nil), animated: true, completion: nil)
+		}
 	}
 	
 	public func delete() {

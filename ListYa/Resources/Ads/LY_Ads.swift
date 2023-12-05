@@ -17,15 +17,19 @@ public class LY_Ads : NSObject {
 			#if DEBUG
 			static let AppOpening:String = "ca-app-pub-3940256099942544/4411468910"
 			static let CustomShare:String = "ca-app-pub-3940256099942544/6978759866"
+			static let CustomExport:String = "ca-app-pub-3940256099942544/6978759866"
 			static let CustomSuccess:String = "ca-app-pub-3940256099942544/4411468910"
 			static let InspirationAdd:String = "ca-app-pub-3940256099942544/6978759866"
 			static let InspirationCopy:String = "ca-app-pub-3940256099942544/6978759866"
+			static let InspirationExport:String = "ca-app-pub-3940256099942544/6978759866"
 			#else
 			static let AppOpening:String = "ca-app-pub-9540216894729209/9859035260"
 			static let CustomShare:String = "ca-app-pub-9540216894729209/4249300149"
+			static let CustomExport:String = "ca-app-pub-9540216894729209/5499178613"
 			static let CustomSuccess:String = "ca-app-pub-9540216894729209/5925343894"
 			static let InspirationAdd:String = "ca-app-pub-9540216894729209/6959702898"
 			static let InspirationCopy:String = "ca-app-pub-9540216894729209/2553075093"
+			static let InspirationExport:String = "ca-app-pub-9540216894729209/2786181524"
 			#endif
 		}
 		

@@ -175,9 +175,20 @@ public class LY_Lists_Inspirations_Detail_ViewController : LY_Lists_Detail_ViewC
 		
 		isModal = true
 		
+		let shareButton:LY_Button = .init() { [weak self] _ in
+			
+			self?.list?.export()
+		}
+		shareButton.style = .transparent
+		shareButton.snp.removeConstraints()
+		shareButton.showTouchEffect = false
+		shareButton.image = UIImage(systemName: "square.and.arrow.up")?.applyingSymbolConfiguration(.init(scale: .small))
+		shareButton.configuration?.contentInsets = .init(horizontal: UI.Margins/2, vertical: UI.Margins/3)
+		
 		navigationItem.rightBarButtonItems = [
 			
 			LY_User.current?.isAdmin ?? false ? editButtonItem : nil,
+			.init(customView: shareButton),
 			.init(customView: favoriteButton),
 			.init(customView: voteDownButton),
 			.init(customView: voteUpButton)
