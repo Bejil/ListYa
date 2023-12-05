@@ -18,7 +18,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		
 		LY_Firebase.shared.start()
 		_ = LY_Account.shared
-		LY_Notifications.shared.cancelAll()
+		LY_Notifications.shared.cancel([LY_Notifications.Identifiers.Welcome.rawValue,LY_Notifications.Identifiers.WalkingDead.rawValue])
 		
 		IQKeyboardManager.shared.enable = true
 		IQKeyboardManager.shared.toolbarTintColor = Colors.Button.Primary.Background
@@ -73,7 +73,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 	
 	func applicationWillEnterForeground(_ application: UIApplication) {
 		
-		LY_Notifications.shared.cancelAll()
+		LY_Notifications.shared.cancel([LY_Notifications.Identifiers.Welcome.rawValue,LY_Notifications.Identifiers.WalkingDead.rawValue])
 		presentAdAppOpening()
 	}
 	

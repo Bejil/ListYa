@@ -278,7 +278,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		}
 	}
 	
-	private func programAction(_ list:LY_List?) {
+	private func programAction(_ list:LY_List?, editing:Bool = false) {
 		
 		let alertController:LY_Alert_Controller = .init()
 		alertController.title = list?.fullName
@@ -313,10 +313,21 @@ public class LY_Menu_ViewController : LY_ViewController {
 		endDateStackView.alignment = .center
 		alertController.add(endDateStackView)
 		
-		let button = alertController.addButton(title: String(key: "menu.program.alert.list.button")) { [weak self] button in
+		let notificationLabel:LY_Label = .init(String(key: "menu.program.alert.list.notification"))
+		
+		let notificationSwitch:LY_Switch = .init()
+		notificationSwitch.isOn = true
+		
+		let notificationStackView:UIStackView = .init(arrangedSubviews: [notificationLabel,notificationSwitch])
+		notificationStackView.axis = .horizontal
+		notificationStackView.alignment = .center
+		alertController.add(notificationStackView)
+		
+		alertController.addButton(title: String(key: "menu.program.alert.list.button")) { [weak self] button in
 			
-			if self?.fullLists?.contains(where: {
+			if let scheduledList = self?.fullLists?.first(where: {
 				
+				$0 == list &&
 				$0.scheduleDates?.contains(where: {
 					
 					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: startDatePicker.date) ||
@@ -326,13 +337,59 @@ public class LY_Menu_ViewController : LY_ViewController {
 					
 				}) ?? false
 				
-			}) ?? false {
+			}), !editing {
 				
-				LY_Alert_Controller.present(LY_Error(String(key: "menu.program.alert.list.error")))
+				let alertController:LY_Alert_Controller = .init()
+				alertController.titleLabel.text = String(key: "alert.error.title")
+				alertController.add(UIImage(named: "placeholder_error"))
+				alertController.add(String(key: "menu.program.alert.list.error"))
+				alertController.addButton(title: String(key: "Remplacer")) { replaceButton in
+					
+					if let index = scheduledList.scheduleDates?.firstIndex(where: {
+						
+						Calendar.current.isDate($0.start ?? Date(), inSameDayAs: startDatePicker.date) ||
+						Calendar.current.isDate($0.end ?? Date(), inSameDayAs: endDatePicker.date) ||
+						Calendar.current.isDate($0.start ?? Date(), inSameDayAs: endDatePicker.date) ||
+						Calendar.current.isDate($0.end ?? Date(), inSameDayAs: startDatePicker.date)
+					}) {
+						
+						scheduledList.scheduleDates?.remove(at: index)
+						
+						replaceButton?.isLoading = true
+						
+						scheduledList.updateCustom() { error in
+							
+							alertController.close {
+								
+								if let error = error {
+									
+									LY_Alert_Controller.present(error)
+								}
+								else {
+									
+									button?.sendActions(for: .touchUpInside)
+								}
+							}
+						}
+					}
+				}
+				alertController.addCancelButton()
+				alertController.present()
 			}
 			else {
 				
 				list?.scheduleDates = list?.scheduleDates ?? .init()
+				
+				if let index = list?.scheduleDates?.firstIndex(where: {
+					
+					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: startDatePicker.date) ||
+					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: endDatePicker.date) ||
+					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: endDatePicker.date) ||
+					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: startDatePicker.date)
+				}) {
+					
+					list?.scheduleDates?.remove(at: index)
+				}
 				
 				if let dates:LY_List.ScheduleDate = list?.scheduleDates?.first(where: {
 					
@@ -343,6 +400,15 @@ public class LY_Menu_ViewController : LY_ViewController {
 					
 					dates.start = startDatePicker.date
 					dates.end = endDatePicker.date
+					
+					if notificationSwitch.isOn {
+						
+						LY_Notifications.shared.scheduleMenu(list,dates)
+					}
+					else {
+						
+						LY_Notifications.shared.cancelMenu(list)
+					}
 				}
 				else {
 					
@@ -350,6 +416,15 @@ public class LY_Menu_ViewController : LY_ViewController {
 					dates.start = startDatePicker.date
 					dates.end = endDatePicker.date
 					list?.scheduleDates?.append(dates)
+					
+					if notificationSwitch.isOn {
+						
+						LY_Notifications.shared.scheduleMenu(list,dates)
+					}
+					else {
+						
+						LY_Notifications.shared.cancelMenu(list)
+					}
 				}
 				
 				button?.isLoading = true
@@ -370,7 +445,6 @@ public class LY_Menu_ViewController : LY_ViewController {
 				}
 			}
 		}
-		button.isEnabled = false
 		
 		segmentedControl.addAction(.init(handler: { _ in
 			
@@ -390,23 +464,18 @@ public class LY_Menu_ViewController : LY_ViewController {
 				endDatePicker.date = endDate
 			}
 			
-			button.isEnabled = startDatePicker.date != endDatePicker.date
-			
 		}), for: .valueChanged)
 		
 		startDatePicker.addAction(.init(handler: { _ in
 			
 			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
 			endDatePicker.minimumDate = startDatePicker.date
-			button.isEnabled = startDatePicker.date != endDatePicker.date
 			
 		}), for: .valueChanged)
 		
 		endDatePicker.addAction(.init(handler: { _ in
 			
 			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
-			startDatePicker.maximumDate = endDatePicker.date
-			button.isEnabled = startDatePicker.date != endDatePicker.date
 			
 		}), for: .valueChanged)
 		
@@ -509,7 +578,15 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 		
 		if let startDate = scheduleDate?.start, let endDate = scheduleDate?.end {
 			
-			if Calendar.current.isDate(startDate, inSameDayAs: selectedDate ?? Date()) &&
+			let calendar = Calendar.current
+			let startComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: startDate)
+			let endComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: endDate)
+			
+			if calendar.date(from: startComponents) == calendar.date(from: endComponents) {
+				
+				view.label.text = [String(key: "menu.date.exact"),dateFormatter.string(from: startDate)].joined(separator: " ")
+			}
+			else if Calendar.current.isDate(startDate, inSameDayAs: selectedDate ?? Date()) &&
 				Calendar.current.isDate(endDate, inSameDayAs: selectedDate ?? Date()) {
 				
 				view.label.text = [String(key: "menu.date.fromTo.start"),dateFormatter.string(from: startDate),String(key: "menu.date.fromTo.end"),dateFormatter.string(from: endDate)].joined(separator: " ")
@@ -554,6 +631,8 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: self?.selectedDate ?? Date())
 				})
 				
+				LY_Notifications.shared.cancelMenu(list)
+				
 				list?.updateCustom() { error in
 					
 					alertController.close {
@@ -572,7 +651,7 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 		}
 		cell.updateHandler = { [weak self] in
 			
-			self?.programAction(self?.lists?[indexPath.section])
+			self?.programAction(self?.lists?[indexPath.section], editing: true)
 		}
 		return cell
 	}
