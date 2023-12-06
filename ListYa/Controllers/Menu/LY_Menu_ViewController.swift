@@ -293,7 +293,6 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let startDatePicker:LY_DatePicker = .init()
 		startDatePicker.datePickerMode = .dateAndTime
-		startDatePicker.date = selectedDate ?? Date()
 		startDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let startDateStackView:UIStackView = .init(arrangedSubviews: [startDateLabel,startDatePicker])
@@ -305,7 +304,6 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let endDatePicker:LY_DatePicker = .init()
 		endDatePicker.datePickerMode = .dateAndTime
-		endDatePicker.date = selectedDate ?? Date()
 		endDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let endDateStackView:UIStackView = .init(arrangedSubviews: [endDateLabel,endDatePicker])
@@ -403,7 +401,10 @@ public class LY_Menu_ViewController : LY_ViewController {
 					
 					if notificationSwitch.isOn {
 						
-						LY_Notifications.shared.scheduleMenu(list,dates)
+						LY_Notifications.shared.check { _ in
+							
+							LY_Notifications.shared.scheduleMenu(list,dates)
+						}
 					}
 					else {
 						
@@ -419,7 +420,10 @@ public class LY_Menu_ViewController : LY_ViewController {
 					
 					if notificationSwitch.isOn {
 						
-						LY_Notifications.shared.scheduleMenu(list,dates)
+						LY_Notifications.shared.check { _ in
+							
+							LY_Notifications.shared.scheduleMenu(list,dates)
+						}
 					}
 					else {
 						
@@ -501,8 +505,21 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let segmentedControlDates = hoursSegments.map({ segmentedControlDateClosure($0.1,$0.2) })
 		segmentedControl.selectedSegmentIndex = segmentedControlDates.firstIndex(where: { scheduleDate?.start == $0.0 && scheduleDate?.end == $0.1 }) ?? LY_SegmentedControl.noSegment
 		
-		startDatePicker.date = scheduleDate?.start ?? selectedDate ?? Date()
-		endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
+		let calendar = Calendar.current
+		let components = calendar.dateComponents([.hour, .minute, .second], from: Date())
+		
+		if !editing,
+		   let hour = components.hour, let minute = components.minute, let second = components.second,
+		   let selectedDate = selectedDate, let date = calendar.date(bySettingHour: hour, minute: minute, second: second, of: selectedDate) {
+			
+			startDatePicker.date = date
+			endDatePicker.date = date
+		}
+		else {
+			
+			startDatePicker.date = scheduleDate?.start ?? selectedDate ?? Date()
+			endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
+		}
 		
 		alertController.addCancelButton()
 		alertController.present()
