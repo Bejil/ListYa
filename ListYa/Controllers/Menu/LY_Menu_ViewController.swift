@@ -340,8 +340,8 @@ public class LY_Menu_ViewController : LY_ViewController {
 				let alertController:LY_Alert_Controller = .init()
 				alertController.titleLabel.text = String(key: "alert.error.title")
 				alertController.add(UIImage(named: "placeholder_error"))
-				alertController.add(String(key: "menu.program.alert.list.error"))
-				alertController.addButton(title: String(key: "Remplacer")) { replaceButton in
+				alertController.add(String(key: "menu.program.alert.list.error.content"))
+				alertController.addButton(title: String(key: "menu.program.alert.list.error.button")) { replaceButton in
 					
 					if let index = scheduledList.scheduleDates?.firstIndex(where: {
 						
