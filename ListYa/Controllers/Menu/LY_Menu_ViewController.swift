@@ -311,6 +311,47 @@ public class LY_Menu_ViewController : LY_ViewController {
 		endDateStackView.alignment = .center
 		alertController.add(endDateStackView)
 		
+		let recurrenceLabel:LY_Label = .init(String(key: "menu.program.alert.list.recurrence"))
+		
+		let recurrenceButton:LY_Button = .init(String(key: "Non"))
+		recurrenceButton.setContentHuggingPriority(.init(1000), for: .horizontal)
+		recurrenceButton.style = .tinted
+		recurrenceButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+		recurrenceButton.showsMenuAsPrimaryAction = true
+		recurrenceButton.menu = .init(children: [
+			
+			UIAction(title:String(key: "Non"), handler: { action in
+				
+				recurrenceButton.title = action.title
+			}),
+			UIAction(title:String(key: "Quotidienne"), handler: { action in
+				
+				recurrenceButton.title = action.title
+			}),
+			UIAction(title:String(key: "Hebdomadaire"), handler: { action in
+				
+				recurrenceButton.title = action.title
+			}),
+			UIAction(title:String(key: "Mensuelle"), handler: { action in
+				
+				recurrenceButton.title = action.title
+			}),
+			UIAction(title:String(key: "Annuelle"), handler: { action in
+				
+				recurrenceButton.title = action.title
+			})
+		])
+		recurrenceButton.snp.remakeConstraints { make in
+			
+			make.size.greaterThanOrEqualTo(2*UI.Margins)
+		}
+		
+		let recurrenceStackView:UIStackView = .init(arrangedSubviews: [recurrenceLabel,recurrenceButton])
+		recurrenceStackView.axis = .horizontal
+		recurrenceStackView.alignment = .center
+		recurrenceStackView.spacing = UI.Margins
+		alertController.add(recurrenceStackView)
+		
 		let notificationLabel:LY_Label = .init(String(key: "menu.program.alert.list.notification"))
 		
 		let notificationSwitch:LY_Switch = .init()

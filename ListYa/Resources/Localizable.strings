@@ -413,6 +413,7 @@
 "menu.program.alert.list.start" = "Début";
 "menu.program.alert.list.end" = "Fin";
 "menu.program.alert.list.notification" = "Programmer une notification avant chaque événement";
+"menu.program.alert.list.recurrence" = "Récurrence";
 "menu.program.alert.list.button" = "Programmer";
 "menu.program.alert.list.error.content" = "Cette liste est déjà programmée ce jour";
 "menu.program.alert.list.error.button" = "Remplacer";
