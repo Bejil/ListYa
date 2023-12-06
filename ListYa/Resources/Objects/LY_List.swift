@@ -115,10 +115,11 @@ public class LY_List : Codable, Equatable {
 		
 		public var start:Date?
 		public var end:Date?
+		public var recurrence: Recurrence?
 		
-		public enum Recurrence: String, Codable {
+		public enum Recurrence: String, CaseIterable, Codable {
 			
-			case none
+			case never
 			case daily
 			case weekly
 			case monthly

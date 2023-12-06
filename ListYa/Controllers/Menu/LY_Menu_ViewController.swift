@@ -198,12 +198,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 			
 			self?.lists = lists?.filter({ 
 				
-				$0.scheduleDates?.contains(where: {
-					
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: self?.selectedDate ?? Date()) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: self?.selectedDate ?? Date())
-					
-				}) ?? false && $0.isOwner ?? false
+				$0.isDateMatchingSchedule(self?.selectedDate ?? Date()) != nil
 				
 			}).sorted(by: {
 				
@@ -313,34 +308,11 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let recurrenceLabel:LY_Label = .init(String(key: "menu.program.alert.list.recurrence"))
 		
-		let recurrenceButton:LY_Button = .init(String(key: "Non"))
+		let recurrenceButton:LY_Button = .init()
 		recurrenceButton.setContentHuggingPriority(.init(1000), for: .horizontal)
 		recurrenceButton.style = .tinted
 		recurrenceButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
 		recurrenceButton.showsMenuAsPrimaryAction = true
-		recurrenceButton.menu = .init(children: [
-			
-			UIAction(title:String(key: "Non"), handler: { action in
-				
-				recurrenceButton.title = action.title
-			}),
-			UIAction(title:String(key: "Quotidienne"), handler: { action in
-				
-				recurrenceButton.title = action.title
-			}),
-			UIAction(title:String(key: "Hebdomadaire"), handler: { action in
-				
-				recurrenceButton.title = action.title
-			}),
-			UIAction(title:String(key: "Mensuelle"), handler: { action in
-				
-				recurrenceButton.title = action.title
-			}),
-			UIAction(title:String(key: "Annuelle"), handler: { action in
-				
-				recurrenceButton.title = action.title
-			})
-		])
 		recurrenceButton.snp.remakeConstraints { make in
 			
 			make.size.greaterThanOrEqualTo(2*UI.Margins)
@@ -440,6 +412,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 					
 					dates.start = startDatePicker.date
 					dates.end = endDatePicker.date
+					dates.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
 					
 					if notificationSwitch.isOn {
 						
@@ -458,6 +431,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 					let dates:LY_List.ScheduleDate = .init()
 					dates.start = startDatePicker.date
 					dates.end = endDatePicker.date
+					dates.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
 					list?.scheduleDates?.append(dates)
 					
 					if notificationSwitch.isOn {
@@ -563,6 +537,16 @@ public class LY_Menu_ViewController : LY_ViewController {
 			endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
 		}
 		
+		recurrenceButton.title = (scheduleDate?.recurrence ?? .never).name
+		recurrenceButton.menu = .init(children: LY_List.ScheduleDate.Recurrence.allCases.map({ recurrence in
+			
+			UIAction(title:recurrence.name, handler: { action in
+				
+				scheduleDate?.recurrence = recurrence
+				recurrenceButton.title = recurrence.name
+			})
+		}))
+		
 		alertController.addCancelButton()
 		alertController.present()
 	}
@@ -604,12 +588,7 @@ extension LY_Menu_ViewController : FSCalendarDelegate, FSCalendarDataSource {
 		
 		return fullLists?.filter({
 			
-			$0.scheduleDates?.contains(where: {
-				
-				Calendar.current.isDate($0.start ?? Date(), inSameDayAs: date) ||
-				Calendar.current.isDate($0.end ?? Date(), inSameDayAs: date)
-				
-			}) ?? false
+			$0.isDateMatchingSchedule(date) != nil
 			
 		}).count ?? 0
 	}
@@ -626,11 +605,7 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 		
 		let view:LY_TableViewHeaderView = .init(reuseIdentifier: LY_TableViewHeaderView.identifier)
 		
-		let scheduleDate = lists?[section].scheduleDates?.first(where: {
-			
-			Calendar.current.isDate($0.start ?? Date(), inSameDayAs: selectedDate ?? Date()) ||
-			Calendar.current.isDate($0.end ?? Date(), inSameDayAs: selectedDate ?? Date())
-		})
+		let scheduleDate = lists?[section].isDateMatchingSchedule(selectedDate ?? Date())
 		
 		let dateFormatter:DateFormatter = .init()
 		dateFormatter.dateFormat = "HH:mm"
