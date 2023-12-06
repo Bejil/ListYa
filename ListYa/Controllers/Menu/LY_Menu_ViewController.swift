@@ -319,6 +319,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let notificationStackView:UIStackView = .init(arrangedSubviews: [notificationLabel,notificationSwitch])
 		notificationStackView.axis = .horizontal
 		notificationStackView.alignment = .center
+		notificationStackView.spacing = UI.Margins
 		alertController.add(notificationStackView)
 		
 		alertController.addButton(title: String(key: "menu.program.alert.list.button")) { [weak self] button in
