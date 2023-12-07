@@ -273,7 +273,7 @@ public class LY_Lists_Custom_ViewController: LY_Lists_ViewController {
 						viewController.list = list
 						self?.navigationController?.pushViewController(viewController, animated: true)
 						
-						LY_Authorizations.shared.askIfNeeded(.notifications, nil)
+						LY_Notifications.shared.check()
 					}
 				}
 			}

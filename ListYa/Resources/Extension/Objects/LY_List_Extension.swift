@@ -313,6 +313,63 @@ extension LY_List {
 		alertController.addCancelButton()
 		alertController.present()
 	}
+	
+	public func isDateMatchingSchedule(_ dateToCheck: Date) -> ScheduleDate? {
+		
+		guard let scheduleDates = scheduleDates else { return nil }
+		
+		let calendar = Calendar.current
+		
+		for scheduleDate in scheduleDates {
+			
+			var state = false
+			
+			if let startDate = scheduleDate.start, let endDate = scheduleDate.end {
+				
+				switch scheduleDate.recurrence {
+				case .never, .none:
+					
+					state = calendar.isDate(startDate, inSameDayAs: dateToCheck) || calendar.isDate(endDate, inSameDayAs: dateToCheck)
+					
+				case .daily:
+					
+					state = true
+					
+				case .weekly:
+					
+					let startComponents = calendar.dateComponents([.weekday], from: startDate)
+					let endComponents = calendar.dateComponents([.weekday], from: endDate)
+					let distantComponents = calendar.dateComponents([.weekday], from: dateToCheck)
+					
+					state = startComponents.weekday == distantComponents.weekday || endComponents.weekday == distantComponents.weekday
+					
+				case .monthly:
+					
+					let startComponents = calendar.dateComponents([.day], from: startDate)
+					let endComponents = calendar.dateComponents([.day], from: endDate)
+					let distantComponents = calendar.dateComponents([.day], from: dateToCheck)
+					
+					state = startComponents.day == distantComponents.day || endComponents.day == distantComponents.day
+					
+				case .annually:
+					
+					let startComponents = calendar.dateComponents([.day,.month], from: startDate)
+					let endComponents = calendar.dateComponents([.day,.month], from: endDate)
+					let distantComponents = calendar.dateComponents([.day,.month], from: dateToCheck)
+					
+					state = (startComponents.day == distantComponents.day && startComponents.month == distantComponents.month) ||
+					(endComponents.day == distantComponents.day && endComponents.month == distantComponents.month)
+				}
+			}
+			
+			if state {
+				
+				return scheduleDate
+			}
+		}
+		
+		return nil
+	}
 }
 
 extension LY_List.Consumable {
@@ -622,5 +679,13 @@ extension LY_List.Consumable {
 				}
 			}
 		}
+	}
+}
+
+extension LY_List.ScheduleDate.Recurrence {
+	
+	public var name:String {
+		
+		return String(key: "menu.program.alert.list.recurrence.name.\(rawValue)")
 	}
 }

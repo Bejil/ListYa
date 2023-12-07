@@ -115,6 +115,16 @@ public class LY_List : Codable, Equatable {
 		
 		public var start:Date?
 		public var end:Date?
+		public var recurrence: Recurrence?
+		
+		public enum Recurrence: String, CaseIterable, Codable {
+			
+			case never
+			case daily
+			case weekly
+			case monthly
+			case annually
+		}
 	}
 	
 	public static func == (lhs: LY_List, rhs: LY_List) -> Bool {

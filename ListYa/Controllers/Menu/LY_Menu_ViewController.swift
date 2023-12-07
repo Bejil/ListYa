@@ -15,6 +15,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		didSet {
 			
 			calendar.select(selectedDate, scrollToDate: true)
+			scheduleButton.isEnabled = Calendar.current.isDate(selectedDate ?? Date(), inSameDayAs: Date()) || selectedDate ?? Date() > Date()
 			launchRequest()
 		}
 	}
@@ -43,10 +44,11 @@ public class LY_Menu_ViewController : LY_ViewController {
 				placeholderView.image = UIImage(named: "placeholder_menu")
 				placeholderView.title = String(key: "menu.placeholder.title")
 				placeholderView.addLabel(String(key: "menu.placeholder.content"))
-				placeholderView.addButton(String(key: "menu.placeholder.button")) { [weak self] button in
+				let button = placeholderView.addButton(String(key: "menu.placeholder.button")) { [weak self] button in
 					
 					self?.scheduleAction(button: button)
 				}
+				button.isEnabled = Calendar.current.isDate(selectedDate ?? Date(), inSameDayAs: Date()) || selectedDate ?? Date() > Date()
 			}
 		}
 	}
@@ -73,12 +75,8 @@ public class LY_Menu_ViewController : LY_ViewController {
 		view.backgroundColor = Colors.Background.View
 		view.addLine(position: .top)
 		
-		let button:LY_Button = .init(String(key: "menu.program.button")) { [weak self] button in
-			
-			self?.scheduleAction(button: button)
-		}
-		view.addSubview(button)
-		button.snp.makeConstraints { make in
+		view.addSubview(scheduleButton)
+		scheduleButton.snp.makeConstraints { make in
 			make.top.left.right.equalToSuperview().inset(UI.Margins)
 			make.bottom.equalTo(view.safeAreaLayoutGuide).inset(UI.Margins)
 		}
@@ -86,6 +84,10 @@ public class LY_Menu_ViewController : LY_ViewController {
 		return view
 		
 	}(UIView())
+	private lazy var scheduleButton:LY_Button = .init(String(key: "menu.program.button")) { [weak self] button in
+		
+		self?.scheduleAction(button: button)
+	}
 	
 	public override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
 		
@@ -198,12 +200,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 			
 			self?.lists = lists?.filter({ 
 				
-				$0.scheduleDates?.contains(where: {
-					
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: self?.selectedDate ?? Date()) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: self?.selectedDate ?? Date())
-					
-				}) ?? false && $0.isOwner ?? false
+				$0.isDateMatchingSchedule(self?.selectedDate ?? Date()) != nil
 				
 			}).sorted(by: {
 				
@@ -293,7 +290,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let startDatePicker:LY_DatePicker = .init()
 		startDatePicker.datePickerMode = .dateAndTime
-		startDatePicker.date = selectedDate ?? Date()
+		startDatePicker.minimumDate = Date()
 		startDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let startDateStackView:UIStackView = .init(arrangedSubviews: [startDateLabel,startDatePicker])
@@ -305,13 +302,31 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let endDatePicker:LY_DatePicker = .init()
 		endDatePicker.datePickerMode = .dateAndTime
-		endDatePicker.date = selectedDate ?? Date()
+		endDatePicker.minimumDate = startDatePicker.date
 		endDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let endDateStackView:UIStackView = .init(arrangedSubviews: [endDateLabel,endDatePicker])
 		endDateStackView.axis = .horizontal
 		endDateStackView.alignment = .center
 		alertController.add(endDateStackView)
+		
+		let recurrenceLabel:LY_Label = .init(String(key: "menu.program.alert.list.recurrence"))
+		
+		let recurrenceButton:LY_Button = .init()
+		recurrenceButton.setContentHuggingPriority(.init(1000), for: .horizontal)
+		recurrenceButton.style = .tinted
+		recurrenceButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+		recurrenceButton.showsMenuAsPrimaryAction = true
+		recurrenceButton.snp.remakeConstraints { make in
+			
+			make.size.greaterThanOrEqualTo(2*UI.Margins)
+		}
+		
+		let recurrenceStackView:UIStackView = .init(arrangedSubviews: [recurrenceLabel,recurrenceButton])
+		recurrenceStackView.axis = .horizontal
+		recurrenceStackView.alignment = .center
+		recurrenceStackView.spacing = UI.Margins
+		alertController.add(recurrenceStackView)
 		
 		let notificationLabel:LY_Label = .init(String(key: "menu.program.alert.list.notification"))
 		
@@ -321,6 +336,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let notificationStackView:UIStackView = .init(arrangedSubviews: [notificationLabel,notificationSwitch])
 		notificationStackView.axis = .horizontal
 		notificationStackView.alignment = .center
+		notificationStackView.spacing = UI.Margins
 		alertController.add(notificationStackView)
 		
 		alertController.addButton(title: String(key: "menu.program.alert.list.button")) { [weak self] button in
@@ -342,8 +358,8 @@ public class LY_Menu_ViewController : LY_ViewController {
 				let alertController:LY_Alert_Controller = .init()
 				alertController.titleLabel.text = String(key: "alert.error.title")
 				alertController.add(UIImage(named: "placeholder_error"))
-				alertController.add(String(key: "menu.program.alert.list.error"))
-				alertController.addButton(title: String(key: "Remplacer")) { replaceButton in
+				alertController.add(String(key: "menu.program.alert.list.error.content"))
+				alertController.addButton(title: String(key: "menu.program.alert.list.error.button")) { replaceButton in
 					
 					if let index = scheduledList.scheduleDates?.firstIndex(where: {
 						
@@ -400,10 +416,14 @@ public class LY_Menu_ViewController : LY_ViewController {
 					
 					dates.start = startDatePicker.date
 					dates.end = endDatePicker.date
+					dates.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
 					
 					if notificationSwitch.isOn {
 						
-						LY_Notifications.shared.scheduleMenu(list,dates)
+						LY_Notifications.shared.check { _ in
+							
+							LY_Notifications.shared.scheduleMenu(list,dates)
+						}
 					}
 					else {
 						
@@ -415,11 +435,15 @@ public class LY_Menu_ViewController : LY_ViewController {
 					let dates:LY_List.ScheduleDate = .init()
 					dates.start = startDatePicker.date
 					dates.end = endDatePicker.date
+					dates.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
 					list?.scheduleDates?.append(dates)
 					
 					if notificationSwitch.isOn {
 						
-						LY_Notifications.shared.scheduleMenu(list,dates)
+						LY_Notifications.shared.check { _ in
+							
+							LY_Notifications.shared.scheduleMenu(list,dates)
+						}
 					}
 					else {
 						
@@ -501,8 +525,31 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let segmentedControlDates = hoursSegments.map({ segmentedControlDateClosure($0.1,$0.2) })
 		segmentedControl.selectedSegmentIndex = segmentedControlDates.firstIndex(where: { scheduleDate?.start == $0.0 && scheduleDate?.end == $0.1 }) ?? LY_SegmentedControl.noSegment
 		
-		startDatePicker.date = scheduleDate?.start ?? selectedDate ?? Date()
-		endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
+		let calendar = Calendar.current
+		let components = calendar.dateComponents([.hour, .minute, .second], from: Date())
+		
+		if !editing,
+		   let hour = components.hour, let minute = components.minute, let second = components.second,
+		   let selectedDate = selectedDate, let date = calendar.date(bySettingHour: hour, minute: minute, second: second, of: selectedDate) {
+			
+			startDatePicker.date = date
+			endDatePicker.date = date
+		}
+		else {
+			
+			startDatePicker.date = scheduleDate?.start ?? selectedDate ?? Date()
+			endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
+		}
+		
+		recurrenceButton.title = (scheduleDate?.recurrence ?? .never).name
+		recurrenceButton.menu = .init(children: LY_List.ScheduleDate.Recurrence.allCases.map({ recurrence in
+			
+			UIAction(title:recurrence.name, handler: { action in
+				
+				scheduleDate?.recurrence = recurrence
+				recurrenceButton.title = recurrence.name
+			})
+		}))
 		
 		alertController.addCancelButton()
 		alertController.present()
@@ -545,12 +592,7 @@ extension LY_Menu_ViewController : FSCalendarDelegate, FSCalendarDataSource {
 		
 		return fullLists?.filter({
 			
-			$0.scheduleDates?.contains(where: {
-				
-				Calendar.current.isDate($0.start ?? Date(), inSameDayAs: date) ||
-				Calendar.current.isDate($0.end ?? Date(), inSameDayAs: date)
-				
-			}) ?? false
+			$0.isDateMatchingSchedule(date) != nil
 			
 		}).count ?? 0
 	}
@@ -567,11 +609,7 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 		
 		let view:LY_TableViewHeaderView = .init(reuseIdentifier: LY_TableViewHeaderView.identifier)
 		
-		let scheduleDate = lists?[section].scheduleDates?.first(where: {
-			
-			Calendar.current.isDate($0.start ?? Date(), inSameDayAs: selectedDate ?? Date()) ||
-			Calendar.current.isDate($0.end ?? Date(), inSameDayAs: selectedDate ?? Date())
-		})
+		let scheduleDate = lists?[section].isDateMatchingSchedule(selectedDate ?? Date())
 		
 		let dateFormatter:DateFormatter = .init()
 		dateFormatter.dateFormat = "HH:mm"
