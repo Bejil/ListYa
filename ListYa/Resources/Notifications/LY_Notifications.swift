@@ -117,16 +117,21 @@ public class LY_Notifications : NSObject {
 	
 	public func scheduleWelcome() {
 		
-		let content:UNMutableNotificationContent = .init()
-		content.title = String(key: "notifications.welcome.title")
-		content.body = String(key: "notifications.welcome.content")
-		content.sound = UNNotificationSound.default
-		content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
-		
-		let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
-		
-		let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.Welcome.rawValue, content: content, trigger: trigger)
-		schedule(request)
+		if !(UserDefaults.get(.welcomeNotification) as? Bool ?? false) {
+			
+			UserDefaults.set(true, .welcomeNotification)
+			
+			let content:UNMutableNotificationContent = .init()
+			content.title = String(key: "notifications.welcome.title")
+			content.body = String(key: "notifications.welcome.content")
+			content.sound = UNNotificationSound.default
+			content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+			
+			let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
+			
+			let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.Welcome.rawValue, content: content, trigger: trigger)
+			schedule(request)
+		}
 	}
 	
 	public func scheduleWalkingDead() {

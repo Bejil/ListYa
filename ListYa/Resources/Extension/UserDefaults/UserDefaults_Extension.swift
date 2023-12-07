@@ -17,6 +17,7 @@ extension UserDefaults {
 		case listInspirationsFavorite = "listInspirationsFavorite"
 		case inAppRemoveAds = "inAppRemoveAds"
 		case shareApp = "shareApp"
+		case welcomeNotification = "welcomeNotification"
 	}
 	
 	public static func set(_ value:Any?, _ key:UserDefaults.Keys) {
