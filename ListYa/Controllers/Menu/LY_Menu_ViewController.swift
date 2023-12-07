@@ -15,6 +15,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		didSet {
 			
 			calendar.select(selectedDate, scrollToDate: true)
+			scheduleButton.isEnabled = Calendar.current.isDate(selectedDate ?? Date(), inSameDayAs: Date()) || selectedDate ?? Date() > Date()
 			launchRequest()
 		}
 	}
@@ -43,10 +44,11 @@ public class LY_Menu_ViewController : LY_ViewController {
 				placeholderView.image = UIImage(named: "placeholder_menu")
 				placeholderView.title = String(key: "menu.placeholder.title")
 				placeholderView.addLabel(String(key: "menu.placeholder.content"))
-				placeholderView.addButton(String(key: "menu.placeholder.button")) { [weak self] button in
+				let button = placeholderView.addButton(String(key: "menu.placeholder.button")) { [weak self] button in
 					
 					self?.scheduleAction(button: button)
 				}
+				button.isEnabled = Calendar.current.isDate(selectedDate ?? Date(), inSameDayAs: Date()) || selectedDate ?? Date() > Date()
 			}
 		}
 	}
@@ -73,12 +75,8 @@ public class LY_Menu_ViewController : LY_ViewController {
 		view.backgroundColor = Colors.Background.View
 		view.addLine(position: .top)
 		
-		let button:LY_Button = .init(String(key: "menu.program.button")) { [weak self] button in
-			
-			self?.scheduleAction(button: button)
-		}
-		view.addSubview(button)
-		button.snp.makeConstraints { make in
+		view.addSubview(scheduleButton)
+		scheduleButton.snp.makeConstraints { make in
 			make.top.left.right.equalToSuperview().inset(UI.Margins)
 			make.bottom.equalTo(view.safeAreaLayoutGuide).inset(UI.Margins)
 		}
@@ -86,6 +84,10 @@ public class LY_Menu_ViewController : LY_ViewController {
 		return view
 		
 	}(UIView())
+	private lazy var scheduleButton:LY_Button = .init(String(key: "menu.program.button")) { [weak self] button in
+		
+		self?.scheduleAction(button: button)
+	}
 	
 	public override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
 		
@@ -288,6 +290,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let startDatePicker:LY_DatePicker = .init()
 		startDatePicker.datePickerMode = .dateAndTime
+		startDatePicker.minimumDate = Date()
 		startDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let startDateStackView:UIStackView = .init(arrangedSubviews: [startDateLabel,startDatePicker])
@@ -299,6 +302,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		
 		let endDatePicker:LY_DatePicker = .init()
 		endDatePicker.datePickerMode = .dateAndTime
+		endDatePicker.minimumDate = startDatePicker.date
 		endDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let endDateStackView:UIStackView = .init(arrangedSubviews: [endDateLabel,endDatePicker])
