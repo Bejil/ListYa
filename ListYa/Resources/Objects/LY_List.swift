@@ -639,7 +639,8 @@ extension LY_List.Consumable {
 	
 	public static var mostUsed:[LY_List.Consumable]? {
 		
-		return Array(LY_User.current?.consumables.filter({ $0.usageCount ?? 0 > 1 }).sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }).prefix(25) ?? [])
+		var uniqueNames = Set<String?>()
+		return Array(LY_User.current?.consumables.filter({ $0.usageCount ?? 0 > 1 && uniqueNames.insert($0.name).inserted }).sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }).prefix(25) ?? [])
 	}
 }
 
