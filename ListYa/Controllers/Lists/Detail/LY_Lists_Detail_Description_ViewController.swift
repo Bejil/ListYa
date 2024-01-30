@@ -23,6 +23,12 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			personsStackView.list = list
 			
 			setDescription()
+			
+			updateNavigationBarButtonItems()
+			
+			addPictureButton.isHidden = true
+			label.isHidden = false
+			textView.isHidden = true
 		}
 	}
 	private lazy var fontSizeStepperValue:Int = 0
@@ -481,6 +487,58 @@ public class LY_Lists_Detail_Description_ViewController : LY_ViewController {
 			label.text = String(key: "list.description.placeholder")
 			textView.text = String(key: "list.description.placeholder")
 		}
+	}
+	
+	public override func setEditing(_ editing: Bool, animated: Bool) {
+		
+		super.setEditing(editing, animated: animated)
+		
+		updateNavigationBarButtonItems()
+		
+		if !isEditing {
+			
+			textView.resignFirstResponder()
+			
+			let alertController:LY_Alert_Controller = .presentLoading()
+			
+			update({ [weak self] error in
+				
+				self?.setDescription()
+				
+				alertController.close {
+					
+					if let error = error {
+						
+						LY_Alert_Controller.present(error)
+					}
+				}
+			})
+		}
+		
+		if !editing {
+			
+			textView.resignFirstResponder()
+		}
+		
+		addPictureButton.isHidden = !editing
+		label.isHidden = editing
+		textView.isHidden = !editing
+		personsStackView.isEditing = editing
+	}
+	
+	private func updateNavigationBarButtonItems() {
+		
+		var rightBarButtonItems:[UIBarButtonItem] = [
+			
+			.init(customView: fontSizeStepper)
+		]
+		
+		if LY_User.current?.isAdmin ?? false || list?.isOwner ?? false {
+			
+			rightBarButtonItems.append(editButtonItem)
+		}
+		
+		navigationItem.rightBarButtonItems = rightBarButtonItems
 	}
 }
 
