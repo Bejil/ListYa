@@ -76,7 +76,7 @@ extension LY_User {
 			
 			if let name = $0.name {
 				
-				if let existing = uniqueObjects[name] {
+				if uniqueObjects[name] != nil {
 					
 					uniqueObjects[name]?.usageCount = (uniqueObjects[name]?.usageCount ?? 0) + ($0.usageCount ?? 0)
 					
