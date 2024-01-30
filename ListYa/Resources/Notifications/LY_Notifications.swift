@@ -155,7 +155,7 @@ public class LY_Notifications : NSObject {
 	
 	public func scheduleMenu(_ list:LY_List?, _ dates:LY_List.ScheduleDate) {
 		
-		if let list = list, let date = dates.start/*, date.timeIntervalSinceNow > 15*60*/ {
+		if let list = list, let date = dates.start {
 			
 			var initialDate = Date(timeIntervalSinceNow: date.timeIntervalSinceNow - (15*60))
 			
@@ -169,44 +169,19 @@ public class LY_Notifications : NSObject {
 				initialDate = Calendar.current.date(byAdding: .day, value: 1, to: initialDate) ?? Date()
 			}
 			
-			let closure:(((Date)->Void)) = { [weak self] date in
+			if initialDate > Date() {
 				
-				if date > Date() {
-					
-					let content:UNMutableNotificationContent = .init()
-					content.title = list.fullName
-					content.body = String(key: "notifications.menu.content")
-					content.sound = UNNotificationSound.default
-					content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
-					content.userInfo = ["id":list.id].compactMapValues({ $0 })
-					
-					let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: date.timeIntervalSinceNow, repeats: false)
-					
-					let request:UNNotificationRequest = .init(identifier: [LY_Notifications.Identifiers.Menu.rawValue,list.id].compactMap({ $0 }).joined(separator: "_"), content: content, trigger: trigger)
-					self?.schedule(request)
-				}
-			}
-			
-			switch dates.recurrence {
-			case .never, .none:
+				let content:UNMutableNotificationContent = .init()
+				content.title = list.fullName
+				content.body = String(key: "notifications.menu.content")
+				content.sound = UNNotificationSound.default
+				content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+				content.userInfo = ["id":list.id].compactMapValues({ $0 })
 				
-				closure(initialDate)
+				let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: initialDate.timeIntervalSinceNow, repeats: false)
 				
-			case .daily:
-				
-				(0..<64).compactMap({ Calendar.current.date(byAdding: .day, value: $0, to: initialDate) }).forEach({ closure($0) })
-				
-			case .weekly:
-				
-				(0..<64).compactMap({ Calendar.current.date(byAdding: .day, value: $0*7, to: initialDate) }).forEach({ closure($0) })
-				
-			case .monthly:
-				
-				(0..<64).compactMap({ Calendar.current.date(byAdding: .month, value: $0, to: initialDate) }).forEach({ closure($0) })
-				
-			case .annually:
-				
-				(0..<64).compactMap({ Calendar.current.date(byAdding: .year, value: $0, to: initialDate) }).forEach({ closure($0) })
+				let request:UNNotificationRequest = .init(identifier: [LY_Notifications.Identifiers.Menu.rawValue,list.id].compactMap({ $0 }).joined(separator: "_"), content: content, trigger: trigger)
+				schedule(request)
 			}
 		}
 	}

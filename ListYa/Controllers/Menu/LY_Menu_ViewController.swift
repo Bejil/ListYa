@@ -26,7 +26,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 			calendar.reloadData()
 		}
 	}
-	private var lists:[LY_List]? {
+	private var lists:[Dictionary<String, [LY_List]?>.Element]? {
 		
 		didSet {
 			
@@ -198,19 +198,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 			
 			self?.tableView.dismissPlaceholder()
 			
-			self?.lists = lists?.filter({ 
-				
-				$0.isDateMatchingSchedule(self?.selectedDate ?? Date()) != nil
-				
-			}).sorted(by: {
-				
-				if let startDate1 = $0.scheduleDates?.first?.start, let startDate2 = $1.scheduleDates?.first?.start {
-					
-					return startDate1 < startDate2
-				}
-				
-				return false
-			})
+			self?.lists = lists?.regroupAndSort(for: self?.selectedDate)
 		}
 	}
 	
@@ -289,8 +277,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let startDateLabel:LY_Label = .init(String(key: "menu.program.alert.list.start"))
 		
 		let startDatePicker:LY_DatePicker = .init()
-		startDatePicker.datePickerMode = .dateAndTime
-		startDatePicker.minimumDate = Date()
+		startDatePicker.datePickerMode = .time
 		startDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let startDateStackView:UIStackView = .init(arrangedSubviews: [startDateLabel,startDatePicker])
@@ -301,8 +288,7 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let endDateLabel:LY_Label = .init(String(key: "menu.program.alert.list.end"))
 		
 		let endDatePicker:LY_DatePicker = .init()
-		endDatePicker.datePickerMode = .dateAndTime
-		endDatePicker.minimumDate = startDatePicker.date
+		endDatePicker.datePickerMode = .time
 		endDatePicker.setContentHuggingPriority(.init(1), for: .horizontal)
 		
 		let endDateStackView:UIStackView = .init(arrangedSubviews: [endDateLabel,endDatePicker])
@@ -331,7 +317,6 @@ public class LY_Menu_ViewController : LY_ViewController {
 		let notificationLabel:LY_Label = .init(String(key: "menu.program.alert.list.notification"))
 		
 		let notificationSwitch:LY_Switch = .init()
-		notificationSwitch.isOn = true
 		
 		let notificationStackView:UIStackView = .init(arrangedSubviews: [notificationLabel,notificationSwitch])
 		notificationStackView.axis = .horizontal
@@ -339,116 +324,186 @@ public class LY_Menu_ViewController : LY_ViewController {
 		notificationStackView.spacing = UI.Margins
 		alertController.add(notificationStackView)
 		
-		alertController.addButton(title: String(key: "menu.program.alert.list.button")) { [weak self] button in
+//		segmentedControl.addAction(.init(handler: { _ in
+//			
+//			let selectedHourSegment = hoursSegments[segmentedControl.selectedSegmentIndex]
+//			
+//			let calendar = Calendar.current
+//			
+//			var startDateComponents = calendar.dateComponents([.year, .month, .day], from: startDatePicker.date)
+//			startDateComponents.hour = selectedHourSegment.1
+//			
+//			var endDateComponents = calendar.dateComponents([.year, .month, .day], from: startDatePicker.date)
+//			endDateComponents.hour = selectedHourSegment.2
+//			
+//			if let startDate = calendar.date(from: startDateComponents), let endDate = calendar.date(from: endDateComponents) {
+//				
+//				startDatePicker.date = startDate
+//				endDatePicker.date = endDate
+//			}
+//			
+//		}), for: .valueChanged)
+//		
+//		startDatePicker.addAction(.init(handler: { _ in
+//			
+//			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
+//			endDatePicker.minimumDate = startDatePicker.date
+//			
+//		}), for: .valueChanged)
+//		
+//		endDatePicker.addAction(.init(handler: { _ in
+//			
+//			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
+//			
+//		}), for: .valueChanged)
+//		
+//		let scheduleDate = list?.scheduleDates?.first(where: {
+//			
+//			Calendar.current.isDate($0.start ?? Date(), inSameDayAs: selectedDate ?? Date()) ||
+//			Calendar.current.isDate($0.end ?? Date(), inSameDayAs: selectedDate ?? Date())
+//		})
+//		
+//		let startHour = Calendar.current.component(.hour, from: scheduleDate?.start ?? Date())
+//		let endHour = Calendar.current.component(.hour, from: scheduleDate?.end ?? Date())
+//		segmentedControl.selectedSegmentIndex = hoursSegments.firstIndex(where: { startHour == $0.1 && endHour == $0.2 }) ?? LY_SegmentedControl.noSegment
+//		
+//		let calendar = Calendar.current
+//		let components = calendar.dateComponents([.hour, .minute, .second], from: Date())
+//		
+//		if !editing,
+//		   let hour = components.hour, let minute = components.minute, let second = components.second,
+//		   let selectedDate = selectedDate, let date = calendar.date(bySettingHour: hour, minute: minute, second: second, of: selectedDate) {
+//			
+//			startDatePicker.date = date
+//			endDatePicker.date = date
+//		}
+//		else {
+//			
+//			startDatePicker.date = scheduleDate?.start ?? selectedDate ?? Date()
+//			endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
+//		}
+//		
+//		recurrenceButton.title = (scheduleDate?.recurrence ?? .never).name
+//		recurrenceButton.menu = .init(children: LY_List.ScheduleDate.Recurrence.allCases.map({ recurrence in
+//			
+//			UIAction(title:recurrence.name, handler: { action in
+//				
+//				scheduleDate?.recurrence = recurrence
+//				recurrenceButton.title = recurrence.name
+//			})
+//		}))
+		
+		segmentedControl.addAction(.init(handler: { [weak self] _ in
 			
-			if let scheduledList = self?.fullLists?.first(where: {
+			if let selectedDate = self?.selectedDate {
 				
-				$0 == list &&
-				$0.scheduleDates?.contains(where: {
-					
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: startDatePicker.date) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: endDatePicker.date) ||
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: endDatePicker.date) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: startDatePicker.date)
-					
-				}) ?? false
+				let selectedHourSegment = hoursSegments[segmentedControl.selectedSegmentIndex]
 				
-			}), !editing {
+				var startDateComponents = Calendar.current.dateComponents([.year, .month, .day], from: selectedDate)
+				startDateComponents.hour = selectedHourSegment.1
 				
-				let alertController:LY_Alert_Controller = .init()
-				alertController.titleLabel.text = String(key: "alert.error.title")
-				alertController.add(UIImage(named: "placeholder_error"))
-				alertController.add(String(key: "menu.program.alert.list.error.content"))
-				alertController.addButton(title: String(key: "menu.program.alert.list.error.button")) { replaceButton in
+				var endDateComponents = Calendar.current.dateComponents([.year, .month, .day], from: selectedDate)
+				endDateComponents.hour = selectedHourSegment.2
+				
+				if let startDate = Calendar.current.date(from: startDateComponents), let endDate = Calendar.current.date(from: endDateComponents) {
 					
-					if let index = scheduledList.scheduleDates?.firstIndex(where: {
+					startDatePicker.date = startDate
+					endDatePicker.date = endDate
+					
+					startDatePicker.sendActions(for: .valueChanged)
+					endDatePicker.sendActions(for: .valueChanged)
+				}
+			}
+			
+		}), for: .valueChanged)
+		
+		let pickersMatchHoursSegments:(()->Void) = {
+			
+			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
+			
+			let startHour = Calendar.current.component(.hour, from: startDatePicker.date)
+			let endHour = Calendar.current.component(.hour, from: endDatePicker.date)
+			
+			if let hoursSegmentIndex = hoursSegments.firstIndex(where: { startHour == $0.1 && endHour == $0.2 }) {
+				
+				segmentedControl.selectedSegmentIndex = hoursSegmentIndex
+			}
+		}
+		
+		startDatePicker.addAction(.init(handler: { _ in
+			
+			endDatePicker.minimumDate = startDatePicker.date
+			pickersMatchHoursSegments()
+			
+		}), for: .valueChanged)
+		
+		endDatePicker.addAction(.init(handler: { _ in
+			
+			startDatePicker.maximumDate = endDatePicker.date
+			pickersMatchHoursSegments()
+			
+		}), for: .valueChanged)
+		
+		if let selectedDate = selectedDate {
+			
+			let scheduleDate = list?.isDateMatchingSchedule(selectedDate) ?? .init()
+			
+			if editing,
+			   let startDate = scheduleDate.start,
+			   let endDate = scheduleDate.end
+			{
+				startDatePicker.date = startDate
+				endDatePicker.date = endDate
+				
+				let startHour = Calendar.current.component(.hour, from: startDate)
+				let endHour = Calendar.current.component(.hour, from: endDate)
+				
+				if let hoursSegmentIndex = hoursSegments.firstIndex(where: { startHour == $0.1 && endHour == $0.2 }) {
+					
+					segmentedControl.selectedSegmentIndex = hoursSegmentIndex
+					
+					if let startDatePickerDate = Calendar.current.date(bySettingHour: startHour, minute: 0, second: 0, of: selectedDate) {
 						
-						Calendar.current.isDate($0.start ?? Date(), inSameDayAs: startDatePicker.date) ||
-						Calendar.current.isDate($0.end ?? Date(), inSameDayAs: endDatePicker.date) ||
-						Calendar.current.isDate($0.start ?? Date(), inSameDayAs: endDatePicker.date) ||
-						Calendar.current.isDate($0.end ?? Date(), inSameDayAs: startDatePicker.date)
-					}) {
+						startDatePicker.date = startDatePickerDate
+					}
+					
+					if let endDatePickerDate = Calendar.current.date(bySettingHour: endHour, minute: 0, second: 0, of: selectedDate) {
 						
-						scheduledList.scheduleDates?.remove(at: index)
-						
-						replaceButton?.isLoading = true
-						
-						scheduledList.updateCustom() { error in
-							
-							alertController.close {
-								
-								if let error = error {
-									
-									LY_Alert_Controller.present(error)
-								}
-								else {
-									
-									button?.sendActions(for: .touchUpInside)
-								}
-							}
-						}
+						endDatePicker.date = endDatePickerDate
 					}
 				}
-				alertController.addCancelButton()
-				alertController.present()
+				
+				startDatePicker.sendActions(for: .valueChanged)
+				endDatePicker.sendActions(for: .valueChanged)
+				
+				recurrenceButton.title = (scheduleDate.recurrence ?? .never).name
+				notificationSwitch.isOn = scheduleDate.notification ?? false
 			}
 			else {
 				
-				list?.scheduleDates = list?.scheduleDates ?? .init()
+				recurrenceButton.title = LY_List.ScheduleDate.Recurrence.never.name
+			}
+			
+			recurrenceButton.menu = .init(children: LY_List.ScheduleDate.Recurrence.allCases.map({ recurrence in
 				
-				if let index = list?.scheduleDates?.firstIndex(where: {
+				UIAction(title:recurrence.name, handler: { action in
 					
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: startDatePicker.date) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: endDatePicker.date) ||
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: endDatePicker.date) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: startDatePicker.date)
-				}) {
-					
-					list?.scheduleDates?.remove(at: index)
-				}
+					scheduleDate.recurrence = recurrence
+					recurrenceButton.title = recurrence.name
+				})
+			}))
+			
+			alertController.addButton(title: String(key: "menu.program.alert.list.button")) { [weak self] button in
 				
-				if let dates:LY_List.ScheduleDate = list?.scheduleDates?.first(where: {
+				scheduleDate.start = startDatePicker.date
+				scheduleDate.end = endDatePicker.date
+				scheduleDate.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
+				scheduleDate.notification = notificationSwitch.isOn
+				
+				if !editing {
 					
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: self?.selectedDate ?? Date()) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: self?.selectedDate ?? Date())
-					
-				}) {
-					
-					dates.start = startDatePicker.date
-					dates.end = endDatePicker.date
-					dates.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
-					
-					if notificationSwitch.isOn {
-						
-						LY_Notifications.shared.check { _ in
-							
-							LY_Notifications.shared.scheduleMenu(list,dates)
-						}
-					}
-					else {
-						
-						LY_Notifications.shared.cancelMenu(list)
-					}
-				}
-				else {
-					
-					let dates:LY_List.ScheduleDate = .init()
-					dates.start = startDatePicker.date
-					dates.end = endDatePicker.date
-					dates.recurrence = LY_List.ScheduleDate.Recurrence.allCases.first(where: { $0.name == recurrenceButton.title })
-					list?.scheduleDates?.append(dates)
-					
-					if notificationSwitch.isOn {
-						
-						LY_Notifications.shared.check { _ in
-							
-							LY_Notifications.shared.scheduleMenu(list,dates)
-						}
-					}
-					else {
-						
-						LY_Notifications.shared.cancelMenu(list)
-					}
+					list?.scheduleDates = list?.scheduleDates ?? .init()
+					list?.scheduleDates?.append(scheduleDate)
 				}
 				
 				button?.isLoading = true
@@ -464,92 +519,21 @@ public class LY_Menu_ViewController : LY_ViewController {
 						else {
 							
 							self?.fullUpdate()
+							
+							LY_Notifications.shared.cancelMenu(list)
+							
+							if notificationSwitch.isOn {
+								
+								LY_Notifications.shared.check { _ in
+									
+									LY_Notifications.shared.scheduleMenu(list,scheduleDate)
+								}
+							}
 						}
 					}
 				}
 			}
 		}
-		
-		segmentedControl.addAction(.init(handler: { _ in
-			
-			let selectedHourSegment = hoursSegments[segmentedControl.selectedSegmentIndex]
-			
-			let calendar = Calendar.current
-			
-			var startDateComponents = calendar.dateComponents([.year, .month, .day], from: startDatePicker.date)
-			startDateComponents.hour = selectedHourSegment.1
-			
-			var endDateComponents = calendar.dateComponents([.year, .month, .day], from: startDatePicker.date)
-			endDateComponents.hour = selectedHourSegment.2
-			
-			if let startDate = calendar.date(from: startDateComponents), let endDate = calendar.date(from: endDateComponents) {
-				
-				startDatePicker.date = startDate
-				endDatePicker.date = endDate
-			}
-			
-		}), for: .valueChanged)
-		
-		startDatePicker.addAction(.init(handler: { _ in
-			
-			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
-			endDatePicker.minimumDate = startDatePicker.date
-			
-		}), for: .valueChanged)
-		
-		endDatePicker.addAction(.init(handler: { _ in
-			
-			segmentedControl.selectedSegmentIndex = LY_SegmentedControl.noSegment
-			
-		}), for: .valueChanged)
-		
-		let scheduleDate = list?.scheduleDates?.first(where: {
-			
-			Calendar.current.isDate($0.start ?? Date(), inSameDayAs: selectedDate ?? Date()) ||
-			Calendar.current.isDate($0.end ?? Date(), inSameDayAs: selectedDate ?? Date())
-		})
-		
-		let segmentedControlDateClosure:((Int,Int)->(Date?,Date?)) = { [weak self] startHour, endHour in
-			
-			let calendar = Calendar.current
-			
-			var startDateComponents = calendar.dateComponents([.year, .month, .day], from: self?.selectedDate ?? Date())
-			startDateComponents.hour = startHour
-			
-			var endDateComponents = calendar.dateComponents([.year, .month, .day], from: self?.selectedDate ?? Date())
-			endDateComponents.hour = endHour
-			
-			return (calendar.date(from: startDateComponents), calendar.date(from: endDateComponents))
-		}
-		
-		let segmentedControlDates = hoursSegments.map({ segmentedControlDateClosure($0.1,$0.2) })
-		segmentedControl.selectedSegmentIndex = segmentedControlDates.firstIndex(where: { scheduleDate?.start == $0.0 && scheduleDate?.end == $0.1 }) ?? LY_SegmentedControl.noSegment
-		
-		let calendar = Calendar.current
-		let components = calendar.dateComponents([.hour, .minute, .second], from: Date())
-		
-		if !editing,
-		   let hour = components.hour, let minute = components.minute, let second = components.second,
-		   let selectedDate = selectedDate, let date = calendar.date(bySettingHour: hour, minute: minute, second: second, of: selectedDate) {
-			
-			startDatePicker.date = date
-			endDatePicker.date = date
-		}
-		else {
-			
-			startDatePicker.date = scheduleDate?.start ?? selectedDate ?? Date()
-			endDatePicker.date = scheduleDate?.end ?? selectedDate ?? Date()
-		}
-		
-		recurrenceButton.title = (scheduleDate?.recurrence ?? .never).name
-		recurrenceButton.menu = .init(children: LY_List.ScheduleDate.Recurrence.allCases.map({ recurrence in
-			
-			UIAction(title:recurrence.name, handler: { action in
-				
-				scheduleDate?.recurrence = recurrence
-				recurrenceButton.title = recurrence.name
-			})
-		}))
 		
 		alertController.addCancelButton()
 		alertController.present()
@@ -608,52 +592,22 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 	public func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
 		
 		let view:LY_TableViewHeaderView = .init(reuseIdentifier: LY_TableViewHeaderView.identifier)
-		
-		let scheduleDate = lists?[section].isDateMatchingSchedule(selectedDate ?? Date())
-		
-		let dateFormatter:DateFormatter = .init()
-		dateFormatter.dateFormat = "HH:mm"
-		
-		if let startDate = scheduleDate?.start, let endDate = scheduleDate?.end {
-			
-			let calendar = Calendar.current
-			let startComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: startDate)
-			let endComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: endDate)
-			
-			if calendar.date(from: startComponents) == calendar.date(from: endComponents) {
-				
-				view.label.text = [String(key: "menu.date.exact"),dateFormatter.string(from: startDate)].joined(separator: " ")
-			}
-			else if Calendar.current.isDate(startDate, inSameDayAs: selectedDate ?? Date()) &&
-				Calendar.current.isDate(endDate, inSameDayAs: selectedDate ?? Date()) {
-				
-				view.label.text = [String(key: "menu.date.fromTo.start"),dateFormatter.string(from: startDate),String(key: "menu.date.fromTo.end"),dateFormatter.string(from: endDate)].joined(separator: " ")
-			}
-			else if Calendar.current.isDate(startDate, inSameDayAs: selectedDate ?? Date()) {
-				
-				view.label.text = [String(key: "menu.date.from"),dateFormatter.string(from: startDate)].joined(separator: " ")
-			}
-			else if Calendar.current.isDate(endDate, inSameDayAs: selectedDate ?? Date()) {
-				
-				view.label.text = [String(key: "menu.date.until"),dateFormatter.string(from: endDate)].joined(separator: " ")
-			}
-		}
-		
+		view.label.text = lists?[section].key
 		return view
 	}
 	
 	public func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 		
-		return 1
+		return lists?[section].value?.count ?? 0
 	}
 	
 	public func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 		
 		let cell = tableView.dequeueReusableCell(withIdentifier: LY_List_Menu_TableViewCell.identifier, for: indexPath) as! LY_List_Menu_TableViewCell
-		cell.list = lists?[indexPath.section]
+		cell.list = lists?[indexPath.section].value?[indexPath.row]
 		cell.deleteHandler = { [weak self] in
 			
-			let list = self?.lists?[indexPath.section]
+			let list = self?.lists?[indexPath.section].value?[indexPath.row]
 			
 			let alertController:LY_Alert_Controller = .init()
 			alertController.title = list?.name
@@ -663,11 +617,10 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 				
 				button?.isLoading = true
 				
-				list?.scheduleDates?.removeAll(where: {
+				if let scheduleDate = list?.isDateMatchingSchedule(self?.selectedDate ?? Date()), let index = list?.scheduleDates?.firstIndex(where: { $0 == scheduleDate }) {
 					
-					Calendar.current.isDate($0.start ?? Date(), inSameDayAs: self?.selectedDate ?? Date()) ||
-					Calendar.current.isDate($0.end ?? Date(), inSameDayAs: self?.selectedDate ?? Date())
-				})
+					list?.scheduleDates?.remove(at: index)
+				}
 				
 				LY_Notifications.shared.cancelMenu(list)
 				
@@ -689,7 +642,7 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 		}
 		cell.updateHandler = { [weak self] in
 			
-			self?.programAction(self?.lists?[indexPath.section], editing: true)
+			self?.programAction(self?.lists?[indexPath.section].value?[indexPath.row], editing: true)
 		}
 		return cell
 	}
@@ -699,7 +652,7 @@ extension LY_Menu_ViewController : UITableViewDelegate, UITableViewDataSource {
 		tableView.deselectRow(at: indexPath, animated: true)
 		
 		let viewController:LY_Lists_Custom_Detail_ViewController = .init()
-		viewController.list = lists?[indexPath.section]
+		viewController.list = lists?[indexPath.section].value?[indexPath.row]
 		navigationController?.pushViewController(viewController, animated: true)
 	}
 	
