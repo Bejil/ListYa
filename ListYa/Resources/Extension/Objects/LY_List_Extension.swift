@@ -372,6 +372,57 @@ extension LY_List {
 	}
 }
 
+extension [LY_List] {
+	
+	public func regroupAndSort(for date:Date?) -> [Dictionary<String, [LY_List]?>.Element] {
+		
+		var dict:[String:[LY_List]?] = .init()
+		
+		let dateFormatter:DateFormatter = .init()
+		dateFormatter.dateFormat = "HH:mm"
+		
+		self.sorted(for: date)?.forEach { list in
+			
+			let scheduleDate = list.isDateMatchingSchedule(date ?? Date())
+			
+			if let startDate = scheduleDate?.start, let endDate = scheduleDate?.end {
+				
+				let key = [String(key: "menu.date.fromTo.start"),dateFormatter.string(from: startDate),String(key: "menu.date.fromTo.end"),dateFormatter.string(from: endDate)].joined(separator: " ")
+				
+				var lists = dict[key] ?? .init()
+				lists?.append(list)
+				dict[key] = lists
+			}
+		}
+		
+		return dict.sorted(by: { lhsDict, rhsDict in
+			
+			return lhsDict.key <= rhsDict.key
+		})
+	}
+	
+	private func sorted(for date:Date?) -> [LY_List]? {
+		
+		return sorted(by: {
+			
+			if let date = date {
+				
+				let lhsScheduleDate = $0.isDateMatchingSchedule(date)
+				let rhsScheduleDate = $1.isDateMatchingSchedule(date)
+				
+				if let lhsStartDate = lhsScheduleDate?.start, let rhsStartDate = rhsScheduleDate?.start {
+					
+					let lhsHour = Calendar.current.component(.hour, from: lhsStartDate)
+					let rhsHour = Calendar.current.component(.hour, from: rhsStartDate)
+					return lhsHour >= rhsHour
+				}
+			}
+			
+			return false
+		})
+	}
+}
+
 extension LY_List.Consumable {
 	
 	public func rename(source:LY_List?, _ completion:((((Error?)->Void)?)->Void)?) {
@@ -681,6 +732,8 @@ extension LY_List.Consumable {
 		}
 	}
 }
+
+
 
 extension LY_List.ScheduleDate.Recurrence {
 	

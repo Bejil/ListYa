@@ -410,8 +410,8 @@
 "menu.program.alert.list.morning" = "🌘 Matin";
 "menu.program.alert.list.noon" = "☀️ Midi";
 "menu.program.alert.list.evening" = "🌒 Soir";
-"menu.program.alert.list.start" = "Début";
-"menu.program.alert.list.end" = "Fin";
+"menu.program.alert.list.start" = "Heure de début";
+"menu.program.alert.list.end" = "Heure de fin";
 "menu.program.alert.list.notification" = "Programmer une notification avant chaque événement";
 "menu.program.alert.list.recurrence" = "Récurrence";
 "menu.program.alert.list.recurrence.name.never" = "Jamais";
@@ -420,12 +420,7 @@
 "menu.program.alert.list.recurrence.name.monthly" = "Mensuelle";
 "menu.program.alert.list.recurrence.name.annually" = "Annuelle";
 "menu.program.alert.list.button" = "Programmer";
-"menu.program.alert.list.error.content" = "Cette liste est déjà programmée ce jour";
-"menu.program.alert.list.error.button" = "Remplacer";
-"menu.date.exact" = "À";
 "menu.date.fromTo.start" = "De";
 "menu.date.fromTo.end" = "à";
-"menu.date.from" = "À partir de";
-"menu.date.until" = "Jusqu'à";
 "menu.deprogram.alert.content" = "Souhaitez-vous vraiment déprogrammer cette liste ?";
 "menu.deprogram.alert.button" = "Déprogrammer";

@@ -111,11 +111,17 @@ public class LY_List : Codable, Equatable {
 		case LactoseFree = "lactoseFree"
 	}
 	
-	public class ScheduleDate : Codable {
+	public class ScheduleDate : Codable, Equatable {
+		
+		public static func == (lhs: LY_List.ScheduleDate, rhs: LY_List.ScheduleDate) -> Bool {
+			
+			return lhs.start == rhs.start && lhs.end == rhs.end && lhs.recurrence == rhs.recurrence
+		}
 		
 		public var start:Date?
 		public var end:Date?
 		public var recurrence: Recurrence?
+		public var notification: Bool?
 		
 		public enum Recurrence: String, CaseIterable, Codable {
 			
