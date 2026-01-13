@@ -17,6 +17,18 @@
 		D404D7D12A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D02A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift */; };
 		D404D7D32A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */; };
 		D40E70022AE6B10B006ECAFD /* LY_ImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */; };
+		D40E70042AE71812006ECAFD /* LY_List_Suggestions_Tip_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */; };
+		D40E700E2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E700D2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift */; };
+		D40E70112AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70102AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift */; };
+		D40E70142AF3E9A8006ECAFD /* LY_List_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70132AF3E9A8006ECAFD /* LY_List_Extension.swift */; };
+		D40E70162AF8E39D006ECAFD /* LY_Lists_Inspirations_Detail_Description_ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70152AF8E39D006ECAFD /* LY_Lists_Inspirations_Detail_Description_ViewController.swift */; };
+		D40E70192AF8FDD1006ECAFD /* LY_Menu_ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70182AF8FDD1006ECAFD /* LY_Menu_ViewController.swift */; };
+		D40E701C2AF911CC006ECAFD /* FSCalendar in Frameworks */ = {isa = PBXBuildFile; productRef = D40E701B2AF911CC006ECAFD /* FSCalendar */; };
+		D40E701F2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E701E2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift */; };
+		D40E70222AF951C5006ECAFD /* LY_DatePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70212AF951C5006ECAFD /* LY_DatePicker.swift */; };
+		D40E70282B066928006ECAFD /* LY_Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E70272B066928006ECAFD /* LY_Calendar.swift */; };
+		D40E702B2B0B8BE0006ECAFD /* LY_Stepper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E702A2B0B8BE0006ECAFD /* LY_Stepper.swift */; };
+		D40E702E2B0CC6A4006ECAFD /* LY_List_Persons_StackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40E702D2B0CC6A4006ECAFD /* LY_List_Persons_StackView.swift */; };
 		D4501EF329D85A65006241C5 /* LY_TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EF229D85A65006241C5 /* LY_TabBarController.swift */; };
 		D4501EFD29DABB2D006241C5 /* LY_UrlScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */; };
 		D4501F0029DABDBD006241C5 /* UNNotificationAction_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */; };
@@ -27,10 +39,6 @@
 		D4732C8D29C99EFC0071053C /* SPAlert in Frameworks */ = {isa = PBXBuildFile; productRef = D4732C8C29C99EFC0071053C /* SPAlert */; };
 		D4732C9029C99F2C0071053C /* LY_AlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732C8F29C99F2C0071053C /* LY_AlertView.swift */; };
 		D4732CA329CA1CBD0071053C /* LY_TagsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732C9E29CA1CBD0071053C /* LY_TagsView.swift */; };
-		D4732CA429CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732C9F29CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift */; };
-		D4732CA529CA1CBD0071053C /* LY_TagCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA029CA1CBD0071053C /* LY_TagCollectionViewCell.swift */; };
-		D4732CA629CA1CBD0071053C /* LY_Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA129CA1CBD0071053C /* LY_Tag.swift */; };
-		D4732CA729CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA229CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift */; };
 		D4732CAA29CA1D5D0071053C /* LY_CollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CA929CA1D5D0071053C /* LY_CollectionViewCell.swift */; };
 		D4732CAC29CAFE6F0071053C /* LY_TableViewHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CAB29CAFE6F0071053C /* LY_TableViewHeaderView.swift */; };
 		D4732CAE29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4732CAD29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift */; };
@@ -77,7 +85,6 @@
 		D4B6F6DE2A0A569B00DC3144 /* LY_Lists_Inspirations_ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B6F6DD2A0A569B00DC3144 /* LY_Lists_Inspirations_ViewController.swift */; };
 		D4B6F6E42A0A736B00DC3144 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D4B6F6E32A0A736B00DC3144 /* Alamofire */; };
 		D4B6F6E92A0ABFE100DC3144 /* LY_Lists_Inspirations_Detail_ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B6F6E82A0ABFE100DC3144 /* LY_Lists_Inspirations_Detail_ViewController.swift */; };
-		D4B6F6EB2A0AC72500DC3144 /* LY_Lists_Inspirations_Detail_Description_ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B6F6EA2A0AC72500DC3144 /* LY_Lists_Inspirations_Detail_Description_ViewController.swift */; };
 		D4B6F6EE2A0B8CC900DC3144 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D4B6F6ED2A0B8CC900DC3144 /* GoogleService-Info.plist */; };
 		D4B6F6F32A0B8D5300DC3144 /* LY_Firebase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B6F6F22A0B8D5300DC3144 /* LY_Firebase.swift */; };
 		D4B6F6F52A0B8F0700DC3144 /* LY_Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B6F6F42A0B8F0700DC3144 /* LY_Account.swift */; };
@@ -127,7 +134,6 @@
 		D4D2FD7F2A30C6AE00114C39 /* TT Interphases Pro Trial Bold Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D4D2FD7E2A30C6AE00114C39 /* TT Interphases Pro Trial Bold Italic.ttf */; };
 		D4E49C4D2A2C649D0070ADA4 /* LY_Units.json in Resources */ = {isa = PBXBuildFile; fileRef = D4E49C4C2A2C649D0070ADA4 /* LY_Units.json */; };
 		D4EC71AE2A62D4A200F2AD8F /* LY_Share_Tip_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4EC71AD2A62D49D00F2AD8F /* LY_Share_Tip_View.swift */; };
-		D4F79A832A2A902C00570BAC /* LY_ChatGPT.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F79A822A2A902C00570BAC /* LY_ChatGPT.swift */; };
 		D4FE153829E70537003BF664 /* UIApplicationShortcutItem_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FE153729E70537003BF664 /* UIApplicationShortcutItem_Extension.swift */; };
 		D4FE153A29E70822003BF664 /* Notification_Name_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FE153929E70822003BF664 /* Notification_Name_Extension.swift */; };
 		D4FE153E29E712CF003BF664 /* LY_Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FE153D29E712CF003BF664 /* LY_Notifications.swift */; };
@@ -157,6 +163,17 @@
 		D404D7D02A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Account_DisplayName_AlertController.swift; sourceTree = "<group>"; };
 		D404D7D22A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Custom_Share_AlertController.swift; sourceTree = "<group>"; };
 		D40E70012AE6B10B006ECAFD /* LY_ImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_ImageView.swift; sourceTree = "<group>"; };
+		D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Suggestions_Tip_View.swift; sourceTree = "<group>"; };
+		D40E700D2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSDirectionalEdgeInsets_Extension.swift; sourceTree = "<group>"; };
+		D40E70102AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Inspiration_Consumable_TableViewCell.swift; sourceTree = "<group>"; };
+		D40E70132AF3E9A8006ECAFD /* LY_List_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Extension.swift; sourceTree = "<group>"; };
+		D40E70152AF8E39D006ECAFD /* LY_Lists_Inspirations_Detail_Description_ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Lists_Inspirations_Detail_Description_ViewController.swift; sourceTree = "<group>"; };
+		D40E70182AF8FDD1006ECAFD /* LY_Menu_ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Menu_ViewController.swift; sourceTree = "<group>"; };
+		D40E701E2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Menu_TableViewCell.swift; sourceTree = "<group>"; };
+		D40E70212AF951C5006ECAFD /* LY_DatePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_DatePicker.swift; sourceTree = "<group>"; };
+		D40E70272B066928006ECAFD /* LY_Calendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Calendar.swift; sourceTree = "<group>"; };
+		D40E702A2B0B8BE0006ECAFD /* LY_Stepper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Stepper.swift; sourceTree = "<group>"; };
+		D40E702D2B0CC6A4006ECAFD /* LY_List_Persons_StackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Persons_StackView.swift; sourceTree = "<group>"; };
 		D4501EF229D85A65006241C5 /* LY_TabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TabBarController.swift; sourceTree = "<group>"; };
 		D4501EFC29DABB2D006241C5 /* LY_UrlScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_UrlScheme.swift; sourceTree = "<group>"; };
 		D4501EFE29DABDBD006241C5 /* UNNotificationAction_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UNNotificationAction_Extension.swift; sourceTree = "<group>"; };
@@ -166,10 +183,6 @@
 		D4732C8429C8C5670071053C /* UIEdgeInsets_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIEdgeInsets_Extension.swift; sourceTree = "<group>"; };
 		D4732C8F29C99F2C0071053C /* LY_AlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_AlertView.swift; sourceTree = "<group>"; };
 		D4732C9E29CA1CBD0071053C /* LY_TagsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TagsView.swift; sourceTree = "<group>"; };
-		D4732C9F29CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_Tags_CollectionReusableView.swift; sourceTree = "<group>"; };
-		D4732CA029CA1CBD0071053C /* LY_TagCollectionViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TagCollectionViewCell.swift; sourceTree = "<group>"; };
-		D4732CA129CA1CBD0071053C /* LY_Tag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_Tag.swift; sourceTree = "<group>"; };
-		D4732CA229CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_TagCollectionViewFlowLayout.swift; sourceTree = "<group>"; };
 		D4732CA929CA1D5D0071053C /* LY_CollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_CollectionViewCell.swift; sourceTree = "<group>"; };
 		D4732CAB29CAFE6F0071053C /* LY_TableViewHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_TableViewHeaderView.swift; sourceTree = "<group>"; };
 		D4732CAD29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_List_Custom_Consumable_TableViewFooterView.swift; sourceTree = "<group>"; };
@@ -217,7 +230,6 @@
 		D4B6F6D62A055E9600DC3144 /* LY_Lists_Custom_Detail_Description_ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Lists_Custom_Detail_Description_ViewController.swift; sourceTree = "<group>"; };
 		D4B6F6DD2A0A569B00DC3144 /* LY_Lists_Inspirations_ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Lists_Inspirations_ViewController.swift; sourceTree = "<group>"; };
 		D4B6F6E82A0ABFE100DC3144 /* LY_Lists_Inspirations_Detail_ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Lists_Inspirations_Detail_ViewController.swift; sourceTree = "<group>"; };
-		D4B6F6EA2A0AC72500DC3144 /* LY_Lists_Inspirations_Detail_Description_ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Lists_Inspirations_Detail_Description_ViewController.swift; sourceTree = "<group>"; };
 		D4B6F6ED2A0B8CC900DC3144 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		D4B6F6F22A0B8D5300DC3144 /* LY_Firebase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Firebase.swift; sourceTree = "<group>"; };
 		D4B6F6F42A0B8F0700DC3144 /* LY_Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Account.swift; sourceTree = "<group>"; };
@@ -257,7 +269,6 @@
 		D4D2FD7E2A30C6AE00114C39 /* TT Interphases Pro Trial Bold Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TT Interphases Pro Trial Bold Italic.ttf"; sourceTree = "<group>"; };
 		D4E49C4C2A2C649D0070ADA4 /* LY_Units.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = LY_Units.json; sourceTree = "<group>"; };
 		D4EC71AD2A62D49D00F2AD8F /* LY_Share_Tip_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LY_Share_Tip_View.swift; sourceTree = "<group>"; };
-		D4F79A822A2A902C00570BAC /* LY_ChatGPT.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LY_ChatGPT.swift; sourceTree = "<group>"; };
 		D4FE153729E70537003BF664 /* UIApplicationShortcutItem_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIApplicationShortcutItem_Extension.swift; sourceTree = "<group>"; };
 		D4FE153929E70822003BF664 /* Notification_Name_Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Notification_Name_Extension.swift; sourceTree = "<group>"; };
 		D4FE153B29E7113A003BF664 /* ListYa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ListYa.entitlements; sourceTree = "<group>"; };
@@ -271,6 +282,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D4B6F6E42A0A736B00DC3144 /* Alamofire in Frameworks */,
+				D40E701C2AF911CC006ECAFD /* FSCalendar in Frameworks */,
 				D4CA84A529D190A5002706C2 /* ElegantEmojiPicker in Frameworks */,
 				D486943E29C7481C00285AD6 /* SnapKit in Frameworks */,
 				D486945329C8550D00285AD6 /* MB_TextField in Frameworks */,
@@ -297,6 +309,7 @@
 		D404D7A62A1526FE00F9273B /* NSDirectionalEdgeInsets */ = {
 			isa = PBXGroup;
 			children = (
+				D40E700D2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift */,
 			);
 			path = NSDirectionalEdgeInsets;
 			sourceTree = "<group>";
@@ -320,6 +333,7 @@
 		D404D7AF2A17794200F9273B /* Suggestions */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70032AE7180E006ECAFD /* LY_List_Suggestions_Tip_View.swift */,
 				D404D7B22A17797B00F9273B /* Consumable */,
 			);
 			path = Suggestions;
@@ -349,6 +363,71 @@
 			path = UIImageView;
 			sourceTree = "<group>";
 		};
+		D40E700F2AF3C7B5006ECAFD /* Consumable */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70102AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift */,
+			);
+			path = Consumable;
+			sourceTree = "<group>";
+		};
+		D40E70122AF3E99B006ECAFD /* Objects */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70132AF3E9A8006ECAFD /* LY_List_Extension.swift */,
+			);
+			path = Objects;
+			sourceTree = "<group>";
+		};
+		D40E70172AF8FDBB006ECAFD /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70182AF8FDD1006ECAFD /* LY_Menu_ViewController.swift */,
+			);
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		D40E701D2AF944D1006ECAFD /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				D40E701E2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift */,
+			);
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		D40E70202AF951B9006ECAFD /* DatePicker */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70212AF951C5006ECAFD /* LY_DatePicker.swift */,
+			);
+			path = DatePicker;
+			sourceTree = "<group>";
+		};
+		D40E70262B06691C006ECAFD /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				D40E70272B066928006ECAFD /* LY_Calendar.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		D40E70292B0B8BD4006ECAFD /* Stepper */ = {
+			isa = PBXGroup;
+			children = (
+				D40E702A2B0B8BE0006ECAFD /* LY_Stepper.swift */,
+			);
+			path = Stepper;
+			sourceTree = "<group>";
+		};
+		D40E702C2B0B9AF8006ECAFD /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				D4B6F7322A0CE1C900DC3144 /* LY_Lists_Detail_ViewController.swift */,
+				D4B6F7342A0CE3C600DC3144 /* LY_Lists_Detail_Description_ViewController.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
 		D4501EF129D85A65006241C5 /* TabBarController */ = {
 			isa = PBXGroup;
 			children = (
@@ -360,6 +439,7 @@
 		D4501EF729D861BF006241C5 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70172AF8FDBB006ECAFD /* Menu */,
 				D486945F29C85DA000285AD6 /* Onboarding */,
 				D486944529C74A2100285AD6 /* Lists */,
 				D4B6F7022A0BA01000DC3144 /* Account */,
@@ -413,10 +493,6 @@
 			isa = PBXGroup;
 			children = (
 				D4732C9E29CA1CBD0071053C /* LY_TagsView.swift */,
-				D4732C9F29CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift */,
-				D4732CA029CA1CBD0071053C /* LY_TagCollectionViewCell.swift */,
-				D4732CA129CA1CBD0071053C /* LY_Tag.swift */,
-				D4732CA229CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift */,
 			);
 			path = TagView;
 			sourceTree = "<group>";
@@ -457,6 +533,7 @@
 		D486940529C527BB00285AD6 /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70122AF3E99B006ECAFD /* Objects */,
 				D404D7A62A1526FE00F9273B /* NSDirectionalEdgeInsets */,
 				D4FE153F29E714A0003BF664 /* UserDefaults */,
 				D490697729D7253600A20895 /* Numeric */,
@@ -482,6 +559,9 @@
 		D486943529C7472800285AD6 /* Kit */ = {
 			isa = PBXGroup;
 			children = (
+				D40E70292B0B8BD4006ECAFD /* Stepper */,
+				D40E70262B06691C006ECAFD /* Calendar */,
+				D40E70202AF951B9006ECAFD /* DatePicker */,
 				D40E70002AE6B0F9006ECAFD /* UIImageView */,
 				D404D7BD2A19EBE800F9273B /* Switch */,
 				D4B6F7512A13D62F00DC3144 /* Tip */,
@@ -540,8 +620,7 @@
 			children = (
 				D4B6F72A2A0CD96700DC3144 /* LY_Lists_ViewController.swift */,
 				D4C538252A1FB29800F4B625 /* LY_Lists_Search_ViewController.swift */,
-				D4B6F7322A0CE1C900DC3144 /* LY_Lists_Detail_ViewController.swift */,
-				D4B6F7342A0CE3C600DC3144 /* LY_Lists_Detail_Description_ViewController.swift */,
+				D40E702C2B0B9AF8006ECAFD /* Detail */,
 				D4B6F7272A0CD45800DC3144 /* Custom */,
 				D404D7AB2A176D0600F9273B /* Suggestions */,
 				D4B6F7282A0CD49A00DC3144 /* Inspirations */,
@@ -588,6 +667,8 @@
 			children = (
 				D4732C6829C878710071053C /* LY_List_TableViewCell.swift */,
 				D4B6F7252A0C46C500DC3144 /* LY_List_Consumable_TableViewCell.swift */,
+				D40E702D2B0CC6A4006ECAFD /* LY_List_Persons_StackView.swift */,
+				D40E701D2AF944D1006ECAFD /* Menu */,
 				D4B6F72C2A0CDDED00DC3144 /* Custom */,
 				D404D7AF2A17794200F9273B /* Suggestions */,
 				D4B6F7382A0EEFE000DC3144 /* Inspiration */,
@@ -675,7 +756,6 @@
 				D486942D29C7448B00285AD6 /* Constants.swift */,
 				D486942229C690DA00285AD6 /* Localizable.strings */,
 				D4E49C4B2A2C648B0070ADA4 /* Units */,
-				D4F79A812A2A902C00570BAC /* ChatGPT */,
 				D4C538422A210E5500F4B625 /* InAppPurchase */,
 				D4C5383C2A20E80000F4B625 /* Ads */,
 				D4C5381F2A1FA13900F4B625 /* OCR */,
@@ -794,6 +874,7 @@
 			children = (
 				D4B6F7582A13E3A700DC3144 /* LY_List_Inspiration_Favorite_Tip_View.swift */,
 				D4B6F73D2A0F575D00DC3144 /* LY_List_Inspiration_TableViewCell.swift */,
+				D40E700F2AF3C7B5006ECAFD /* Consumable */,
 			);
 			path = Inspiration;
 			sourceTree = "<group>";
@@ -829,7 +910,7 @@
 			isa = PBXGroup;
 			children = (
 				D4B6F6E82A0ABFE100DC3144 /* LY_Lists_Inspirations_Detail_ViewController.swift */,
-				D4B6F6EA2A0AC72500DC3144 /* LY_Lists_Inspirations_Detail_Description_ViewController.swift */,
+				D40E70152AF8E39D006ECAFD /* LY_Lists_Inspirations_Detail_Description_ViewController.swift */,
 			);
 			path = Detail;
 			sourceTree = "<group>";
@@ -910,14 +991,6 @@
 			path = Share;
 			sourceTree = "<group>";
 		};
-		D4F79A812A2A902C00570BAC /* ChatGPT */ = {
-			isa = PBXGroup;
-			children = (
-				D4F79A822A2A902C00570BAC /* LY_ChatGPT.swift */,
-			);
-			path = ChatGPT;
-			sourceTree = "<group>";
-		};
 		D4FE153629E70525003BF664 /* Application */ = {
 			isa = PBXGroup;
 			children = (
@@ -979,6 +1052,7 @@
 				D4C538342A20DDF900F4B625 /* FirebaseFirestoreSwift */,
 				D4C538362A20DDF900F4B625 /* FirebaseStorage */,
 				D4C5383A2A20E58900F4B625 /* GoogleMobileAds */,
+				D40E701B2AF911CC006ECAFD /* FSCalendar */,
 			);
 			productName = CookYeah;
 			productReference = D49D824229C517A9007CEDE5 /* ListYa.app */;
@@ -1021,6 +1095,7 @@
 				D404D7C02A1A42B800F9273B /* XCRemoteSwiftPackageReference "AlamofireImage" */,
 				D4C5382B2A20DDF900F4B625 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				D4C538392A20E58900F4B625 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				D40E701A2AF911CC006ECAFD /* XCRemoteSwiftPackageReference "FSCalendar" */,
 			);
 			productRefGroup = D49D824329C517A9007CEDE5 /* Products */;
 			projectDirPath = "";
@@ -1083,7 +1158,9 @@
 				D4732C7E29C8C2510071053C /* LY_Lists_Custom_Detail_ViewController.swift in Sources */,
 				D404D7D32A1B940200F9273B /* LY_List_Custom_Share_AlertController.swift in Sources */,
 				D4FE154129E714A0003BF664 /* UserDefaults_Extension.swift in Sources */,
+				D40E700E2AF397CF006ECAFD /* NSDirectionalEdgeInsets_Extension.swift in Sources */,
 				D4C5381C2A1C7B1900F4B625 /* LY_List_Custom_Share_StackView.swift in Sources */,
+				D40E70192AF8FDD1006ECAFD /* LY_Menu_ViewController.swift in Sources */,
 				D4B6F6DE2A0A569B00DC3144 /* LY_Lists_Inspirations_ViewController.swift in Sources */,
 				D486944429C748A200285AD6 /* LY_Button.swift in Sources */,
 				D404D7C42A1A431000F9273B /* UIImage_Extension.swift in Sources */,
@@ -1096,7 +1173,6 @@
 				D4501F0029DABDBD006241C5 /* UNNotificationAction_Extension.swift in Sources */,
 				D4CA84A929D1A592002706C2 /* LY_List_Custom_EmojiPicker.swift in Sources */,
 				D4732CAC29CAFE6F0071053C /* LY_TableViewHeaderView.swift in Sources */,
-				D4B6F6EB2A0AC72500DC3144 /* LY_Lists_Inspirations_Detail_Description_ViewController.swift in Sources */,
 				D4B6F7262A0C46C500DC3144 /* LY_List_Consumable_TableViewCell.swift in Sources */,
 				D4B6F6F32A0B8D5300DC3144 /* LY_Firebase.swift in Sources */,
 				D4B6F6F52A0B8F0700DC3144 /* LY_Account.swift in Sources */,
@@ -1110,6 +1186,7 @@
 				D4B6F73E2A0F576E00DC3144 /* LY_List_Inspiration_TableViewCell.swift in Sources */,
 				D4732CB129CB19440071053C /* LY_List_Custom_Consumable_Stepper.swift in Sources */,
 				D4CA848529CB3436002706C2 /* LY_SegmentedControl.swift in Sources */,
+				D40E70042AE71812006ECAFD /* LY_List_Suggestions_Tip_View.swift in Sources */,
 				D4FE153A29E70822003BF664 /* Notification_Name_Extension.swift in Sources */,
 				D4C5381A2A1C030700F4B625 /* LY_List_Custom_Share_TableViewCell.swift in Sources */,
 				D486944829C74F9F00285AD6 /* LY_Alert_Controller.swift in Sources */,
@@ -1123,10 +1200,8 @@
 				D486943429C746F000285AD6 /* UIViewController_Extension.swift in Sources */,
 				D4B6F70A2A0BC95600DC3144 /* LY_Account_Social_StackView.swift in Sources */,
 				D4732C6929C878710071053C /* LY_List_TableViewCell.swift in Sources */,
-				D4732CA729CA1CBD0071053C /* LY_TagCollectionViewFlowLayout.swift in Sources */,
 				D4B6F72B2A0CD96700DC3144 /* LY_Lists_ViewController.swift in Sources */,
 				D47D7ABD29D42F1300376111 /* LY_Authorizations.swift in Sources */,
-				D4732CA429CA1CBD0071053C /* LY_Tags_CollectionReusableView.swift in Sources */,
 				D4B6F6E92A0ABFE100DC3144 /* LY_Lists_Inspirations_Detail_ViewController.swift in Sources */,
 				D4B6F7372A0EAB1900DC3144 /* LY_List_Custom_Consumable_TableViewCell.swift in Sources */,
 				D4B6F7592A13E3A700DC3144 /* LY_List_Inspiration_Favorite_Tip_View.swift in Sources */,
@@ -1136,18 +1211,21 @@
 				D4B6F6D72A055E9700DC3144 /* LY_Lists_Custom_Detail_Description_ViewController.swift in Sources */,
 				D4C538212A1FA14500F4B625 /* LY_OCR.swift in Sources */,
 				D4FE153829E70537003BF664 /* UIApplicationShortcutItem_Extension.swift in Sources */,
+				D40E70282B066928006ECAFD /* LY_Calendar.swift in Sources */,
 				D486944C29C750AE00285AD6 /* UIView_Extension.swift in Sources */,
+				D40E701F2AF944E3006ECAFD /* LY_List_Menu_TableViewCell.swift in Sources */,
+				D40E702E2B0CC6A4006ECAFD /* LY_List_Persons_StackView.swift in Sources */,
 				D404D7AD2A176D3900F9273B /* LY_Lists_Suggestions_Detail_ViewController.swift in Sources */,
 				D4501F0129DABDBD006241C5 /* UNNotificationCategory_Extension.swift in Sources */,
 				D475E93429D4676600DFD369 /* LY_Speech_Wave_View.swift in Sources */,
+				D40E70142AF3E9A8006ECAFD /* LY_List_Extension.swift in Sources */,
 				D490697629D724C400A20895 /* LY_TextView.swift in Sources */,
 				D404D7D12A1B560400F9273B /* LY_Account_DisplayName_AlertController.swift in Sources */,
 				D490696129D4DB3A00A20895 /* LY_OCR_ViewController.swift in Sources */,
 				D486943B29C747C400285AD6 /* LY_Placeholder_View.swift in Sources */,
 				D404D7BF2A19EBF300F9273B /* LY_Switch.swift in Sources */,
-				D4F79A832A2A902C00570BAC /* LY_ChatGPT.swift in Sources */,
 				D486945629C8554000285AD6 /* LY_TextField.swift in Sources */,
-				D4732CA529CA1CBD0071053C /* LY_TagCollectionViewCell.swift in Sources */,
+				D40E70112AF3C7CA006ECAFD /* LY_List_Inspiration_Consumable_TableViewCell.swift in Sources */,
 				D4C5382A2A20BCE000F4B625 /* LY_Lists_Inspirations_Search_ViewController.swift in Sources */,
 				D4B6F7042A0BA02600DC3144 /* LY_Account_ViewController.swift in Sources */,
 				D490697129D5CE3E00A20895 /* LY_Recipe_WordTagger.swift in Sources */,
@@ -1156,7 +1234,6 @@
 				D486944A29C7502100285AD6 /* UIGestureRecognizer_Extension.swift in Sources */,
 				D4B6F7012A0B963500DC3144 /* LY_Account_PasswordValidation_StackView.swift in Sources */,
 				D486945C29C8586100285AD6 /* LY_NavigationController.swift in Sources */,
-				D4732CA629CA1CBD0071053C /* LY_Tag.swift in Sources */,
 				D4732C9029C99F2C0071053C /* LY_AlertView.swift in Sources */,
 				D404D7A52A15112C00F9273B /* LY_Lists_Inspirations_Favorites_ViewController.swift in Sources */,
 				D486944129C7484500285AD6 /* LY_Label.swift in Sources */,
@@ -1164,14 +1241,17 @@
 				D486942E29C7448B00285AD6 /* Constants.swift in Sources */,
 				D4B6F7532A13D64700DC3144 /* LY_Tip_View.swift in Sources */,
 				D4732CAE29CB0E340071053C /* LY_List_Custom_Consumable_TableViewFooterView.swift in Sources */,
+				D40E70162AF8E39D006ECAFD /* LY_Lists_Inspirations_Detail_Description_ViewController.swift in Sources */,
 				D486946129C85DAD00285AD6 /* LY_Onboarding_ViewController.swift in Sources */,
 				D4C538442A210E5500F4B625 /* LY_InAppPurchase.swift in Sources */,
+				D40E702B2B0B8BE0006ECAFD /* LY_Stepper.swift in Sources */,
 				D4732C8529C8C5670071053C /* UIEdgeInsets_Extension.swift in Sources */,
 				D4B6F6D52A05337D00DC3144 /* LY_SpeechRecognizer.swift in Sources */,
 				D4EC71AE2A62D4A200F2AD8F /* LY_Share_Tip_View.swift in Sources */,
 				D4FE153E29E712CF003BF664 /* LY_Notifications.swift in Sources */,
 				D404D7AA2A15FA4C00F9273B /* LY_List_Custom_Suggestions_Tip_View.swift in Sources */,
 				D4B6F7312A0CDE9300DC3144 /* LY_List_Custom_TableViewCell.swift in Sources */,
+				D40E70222AF951C5006ECAFD /* LY_DatePicker.swift in Sources */,
 				D490697329D700E000A20895 /* UITableView_Extension.swift in Sources */,
 				D4732CAA29CA1D5D0071053C /* LY_CollectionViewCell.swift in Sources */,
 				D4CA84A729D1A277002706C2 /* UIColor_Extension.swift in Sources */,
@@ -1244,7 +1324,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1298,7 +1378,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -1316,7 +1396,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ListYa/Resources/ListYa.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.0.5;
+				CURRENT_PROJECT_VERSION = 1.0.3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = K73XJ748R3;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1330,12 +1410,12 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.4;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.michaelblin.ListYa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1353,7 +1433,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ListYa/Resources/ListYa.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.0.5;
+				CURRENT_PROJECT_VERSION = 1.0.3;
 				DEVELOPMENT_TEAM = K73XJ748R3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ListYa/Resources/Info.plist;
@@ -1366,12 +1446,12 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.4;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.michaelblin.ListYa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1411,6 +1491,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 4.0.0;
+			};
+		};
+		D40E701A2AF911CC006ECAFD /* XCRemoteSwiftPackageReference "FSCalendar" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/WenchaoD/FSCalendar.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.8.4;
 			};
 		};
 		D4732C8B29C99EFC0071053C /* XCRemoteSwiftPackageReference "SPAlert" */ = {
@@ -1508,6 +1596,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D404D7C02A1A42B800F9273B /* XCRemoteSwiftPackageReference "AlamofireImage" */;
 			productName = AlamofireImage;
+		};
+		D40E701B2AF911CC006ECAFD /* FSCalendar */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D40E701A2AF911CC006ECAFD /* XCRemoteSwiftPackageReference "FSCalendar" */;
+			productName = FSCalendar;
 		};
 		D4732C8C29C99EFC0071053C /* SPAlert */ = {
 			isa = XCSwiftPackageProductDependency;

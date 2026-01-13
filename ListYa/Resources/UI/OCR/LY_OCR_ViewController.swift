@@ -19,13 +19,22 @@ public class LY_OCR_ViewController : LY_ViewController {
 				
 				self?.consumables.append(consumable)
 				
-				let tag:LY_Tag = .init()
-				tag.text = consumable.fullName
-				tag.actionHandler = { [weak self] tag in
+				let tag:LY_TagsView.Item = .init()
+				tag.title = consumable.fullName
+				
+				let imageView:LY_ImageView = .init(image: UIImage(systemName: "xmark.circle.fill"))
+				imageView.tintColor = .white
+				imageView.contentMode = .scaleAspectFit
+				imageView.snp.makeConstraints { make in
+					make.size.equalTo(1.5*UI.Margins)
+				}
+				tag.leftView = imageView
+				
+				tag.handler = { [weak self] _, item, _ in
 					
-					if let tag = tag {
+					if let item = item {
 						
-						self?.consumables.removeAll(where: { $0.fullName == tag.text })
+						self?.consumables.removeAll(where: { $0.fullName == item.title })
 						self?.tagsView.delete(tag)
 					}
 				}
@@ -35,93 +44,14 @@ public class LY_OCR_ViewController : LY_ViewController {
 				
 				self?.validateButton?.isHidden = false
 			})
-			
-//			let chatCompletion:LY_ChatGPT.ChatCompletions = .init()
-//
-//			let systemMessage:LY_ChatGPT.ChatCompletions.Message = .init()
-//			systemMessage.role = .System
-//			systemMessage.content = """
-//Je vais te donner du texte brut d'une analyse OCR.
-//Tu dois repérer les éléments qui constituent une liste ou une énumération.
-//Tu dois les analyser et les décomposer.
-//Tu ne dois répondre que par un fichier JSON qui a ce format : [{"name":"nom de l'élément","quantity":1,"unit":"unité de mesure"}].
-//Name doit être une string.
-//Quantity doit être un entier.
-//Unit doit être une string.
-//"""
-//
-//			let userMessage:LY_ChatGPT.ChatCompletions.Message = .init()
-//			userMessage.role = .User
-//			userMessage.content = strings?.compactMap({ $0 }).joined(separator: ",")
-//
-//			let alertController = LY_Alert_Controller.presentLoading()
-//			alertController.title = String(key: "ocr.loading.title")
-//
-//			chatCompletion.send([systemMessage,userMessage]) { [weak self] error, output in
-//
-//				alertController.close() {
-//
-//					if let error = error {
-//
-//						LY_Alert_Controller.present(error)
-//					}
-//					else {
-//
-//						struct LocalConsumable : Codable {
-//
-//							var name:String?
-//							var quantity:Int?
-//							var unit:String?
-//						}
-//
-//						if let data = output?.choices.first?.message?.content?.data(using: .utf8),
-//						   let consumables = try?JSONDecoder().decode([LocalConsumable].self, from: data).compactMap({
-//
-//							   let consumable:LY_List.Consumable = .init()
-//							   consumable.name = $0.name
-//							   consumable.quantity = $0.quantity
-//							   consumable.unit = $0.unit
-//							   return consumable
-//
-//						   }), !consumables.isEmpty {
-//
-//							consumables.forEach({ consumable in
-//
-//								self?.consumables.append(consumable)
-//
-//								let tag:LY_Tag = .init()
-//								tag.text = consumable.fullName
-//								tag.actionHandler = { [weak self] tag in
-//
-//									if let tag = tag {
-//
-//										self?.consumables.removeAll(where: { $0.fullName == tag.text })
-//										self?.tagsView.delete(tag)
-//									}
-//								}
-//								self?.tagsView.add(tag)
-//
-//								UIApplication.feedBack(.Success)
-//
-//								self?.validateButton?.isHidden = false
-//							})
-//						}
-//						else {
-//
-//							LY_Alert_Controller.present(LY_Error(String(key: "ocr.empty.error")))
-//						}
-//					}
-//				}
-//			}
 		}
 		return $0
 		
 	}(LY_OCR())
 	private var consumables:[LY_List.Consumable] = .init()
-	private var tagsView:LY_TagsView = {
+	private lazy var tagsView:LY_TagsView = {
 		
 		$0.isCentered = true
-		$0.tagImage = UIImage(systemName: "xmark.circle.fill")
 		return $0
 		
 	}(LY_TagsView())

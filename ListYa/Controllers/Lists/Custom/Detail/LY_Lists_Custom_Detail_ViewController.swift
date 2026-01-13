@@ -23,139 +23,74 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			
 			shareStackView.list = list
 			
-			let state = !(list?.consumables.isEmpty ?? true)
-			navigationItem.rightBarButtonItems = [state ? editButtonItem : nil, .init(customView: shareStackView)].compactMap({ $0 })
+			navigationItem.rightBarButtonItems = [editButtonItem, .init(customView: shareStackView)].compactMap({ $0 })
 			
-			var children = [
+			var menuChildren = list?.menu.children ?? []
+			
+			if !(list?.consumables.isEmpty ?? true) {
 				
-				UIAction(title: String(key: "list.settings.edit"), image: UIImage(systemName: "list.bullet.indent"), handler: { [weak self] _ in
+				menuChildren.insert(UIAction(title: String(key: "list.settings.edit"), image: UIImage(systemName: "list.bullet.indent"), handler: { [weak self] _ in
 					
 					self?.setEditing(!(self?.isEditing ?? true), animated: true)
-				}),
-				UIAction(title: String(key: list?.isLocked ?? false ? "list.settings.lock.off" : "list.settings.lock.on"), image: UIImage(systemName: list?.isLocked ?? false ? "lock.open" : "lock"), handler: { [weak self] _ in
 					
-					self?.list?.isLocked = !(self?.list?.isLocked ?? false)
-					self?.list?.updateCustom() { [weak self] error in
-						
-						if let error = error {
-							
-							self?.list?.isLocked = !(self?.list?.isLocked ?? false)
-							LY_Alert_Controller.present(error)
-						}
-						else {
-							
-							LY_AlertView.present(title: String(key: self?.list?.isLocked ?? false ? "list.settings.lock.on.success" : "list.settings.lock.off.success"), preset: .custom(UIImage(systemName: self?.list?.isLocked ?? false ? "lock.open" : "lock")!))
-						}
-					}
-				}),
-				UIAction(title: String(key: list?.isPinned ?? false ? "list.pin.off.action" : "list.pin.on.action"), image: UIImage(systemName: list?.isPinned ?? false ? "pin.slash" : "pin"), handler: { [weak self] _ in
-					
-					self?.list?.isPinned = !(self?.list?.isPinned ?? false)
-					self?.list?.updateCustom({ [weak self] error in
-						
-						if let error = error {
-							
-							LY_Alert_Controller.present(error)
-							self?.list?.isPinned = !(self?.list?.isPinned ?? false)
-						}
-						else {
-							
-							LY_AlertView.present(title: String(key: self?.list?.isPinned ?? false ? "list.pin.on.succes" : "list.pin.off.succes"), preset: .custom(UIImage(systemName: self?.list?.isPinned ?? false ? "pin" : "pin.slash")!))
-						}
-					})
-				})
-			]
-			
-			if list?.isOwner ?? false {
-				
-				children.append(UIAction(title: String(key: "list.share.action"), image: UIImage(systemName: "paperplane"), handler: { [weak self] _ in
-					
-					LY_Ads.shared.presentRewardedInterstitial(LY_Ads.Identifiers.FullScreen.CustomShare) { [weak self] in
-						
-						let alertController:LY_List_Custom_Share_AlertController = .init()
-						alertController.list = self?.list
-						alertController.present()
-					}
-				}))
+				}), at: 0)
 			}
 			
-			children.append(UIAction(title: String(key: "list.export.action"), image: UIImage(systemName: "square.and.arrow.up"), handler: { [weak self] _ in
-				
-				self?.export()
-			}))
+			editButton.menu = UIMenu(children: menuChildren)
 			
-			if LY_User.current?.isAdmin ?? false {
+			placeholderView.isHidden = true
+			stackView.isHidden = false
+			
+			tableView.dismissPlaceholder()
+			
+			if list?.consumables.isEmpty ?? true {
 				
-				children.append(UIAction(title: String(key: "list.publish.action"), image: UIImage(systemName: "icloud.and.arrow.up"), handler: { [weak self] _ in
+				let placeholderView = tableView.showPlaceholder()
+				placeholderView.title = nil
+				placeholderView.image = UIImage(named: "placeholder_empty")
+				
+				if list?.isLocked ?? false {
 					
-					let alertController:LY_Alert_Controller = .init()
-					alertController.title = String(key: "list.publish.alert.title")
-					alertController.add(String(key: "list.publish.alert.content.0"))
-					alertController.add(String(key: "list.publish.alert.content.1"))
-					alertController.add(String(key: "list.publish.alert.content.2"))
+					placeholderView.addLabel(String(key: "list.placeholder.label.locked"))
+				}
+				else {
 					
-					let tagTextField:LY_TextField = .init()
-					tagTextField.placeholder = String(key: "list.publish.alert.tag")
-					tagTextField.type = .select
-					tagTextField.selectButton?.showsMenuAsPrimaryAction = true
-					tagTextField.selectButton?.menu = .init(children: LY_List.Tag.Style.allCases.filter({ $0 != .Custom }).compactMap({ style in
+					placeholderView.addLabel(String(key: "list.placeholder.label"))
+					placeholderView.addButton(String(key: "list.placeholder.add.button")) { [weak self] _ in
 						
-						UIAction(title: style.name, handler: { [weak self] _ in
-							
-							self?.list?.tag = .init()
-							self?.list?.tag?.style = style
-							tagTextField.text = style.name
-						})
-					}))
-					alertController.add(tagTextField)
-					
-					let dietTextField:LY_TextField = .init()
-					dietTextField.placeholder = String(key: "list.publish.alert.diet")
-					dietTextField.type = .select
-					dietTextField.selectButton?.showsMenuAsPrimaryAction = true
-					dietTextField.selectButton?.menu = .init(children: LY_List.Diet.allCases.compactMap({ diet in
-						
-						UIAction(title: diet.name, handler: { [weak self] _ in
-							
-							self?.list?.diet = diet
-							dietTextField.text = diet.name
-						})
-					}))
-					alertController.add(dietTextField)
-					
-					alertController.addButton(title: String(key: "list.publish.alert.button")) { [weak self] button in
-						
-						button?.isLoading = true
-						
-						self?.list?.saveInspirations({ error in
-							
-							button?.isLoading = false
-							
-							alertController.close {
-								
-								if let error = error {
-									
-									LY_Alert_Controller.present(error)
-								}
-								else {
-									
-									LY_AlertView.present(title: String(key: "list.publish.alert.success"), preset: .done)
-								}
-							}
-						})
+						self?.addConsumable()
 					}
-					alertController.addCancelButton()
-					alertController.present()
-				}))
+					
+					let placeholderSpeechButton:LY_Button = .init(String(key: "list.placeholder.speech.button")) { [weak self] _ in
+						
+						self?.speech()
+					}
+					placeholderSpeechButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+					placeholderSpeechButton.image = UIImage(systemName: "mic")
+					placeholderSpeechButton.style = .tinted
+					
+					let placeholderOcrButton:LY_Button = .init(String(key: "list.placeholder.ocr.button")) { [weak self] _ in
+						
+						self?.ocr()
+					}
+					placeholderOcrButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+					placeholderOcrButton.image = UIImage(systemName: "doc.viewfinder")
+					placeholderOcrButton.style = .tinted
+					
+					let placeholderButtonsStackView:UIStackView = .init(arrangedSubviews: [placeholderSpeechButton,placeholderOcrButton])
+					placeholderButtonsStackView.axis = .horizontal
+					placeholderButtonsStackView.spacing = UI.Margins
+					placeholderButtonsStackView.alignment = .center
+					placeholderButtonsStackView.distribution = .fillEqually
+					placeholderView.contentStackView.addArrangedSubview(placeholderButtonsStackView)
+				}
 			}
 			
-			editButton.menu = .init(children: children)
-			
-			buttonsStackView.isHidden = list?.isLocked ?? false
+			buttonsStackView.isHidden = list?.isLocked ?? false || list?.consumables.isEmpty ?? true
 			
 			if listener == nil {
 				
-				listener = list?.listen() { [weak self] list, change in
+				listener = list?.listenCustom() { [weak self] list, change in
 					
 					if change == .modified && !(self?.isEditing ?? true) {
 						
@@ -163,14 +98,66 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 					}
 					else if change == .removed {
 						
-						let alertController = LY_Alert_Controller.present(LY_Error(String(key: "list.share.delete.alert")))
-						alertController.dismissHandler = { [weak self] in
+						if !(list?.isOwner ?? false) {
+							
+							let alertController = LY_Alert_Controller.present(LY_Error(String(key: "list.share.delete.alert")))
+							alertController.dismissHandler = { [weak self] in
+								
+								self?.navigationController?.popViewController(animated: true)
+							}
+						}
+						else {
 							
 							self?.navigationController?.popViewController(animated: true)
 						}
 					}
 				}
 			}
+			
+			tableView.headerView = nil
+			
+			if let nextScheduleDate = list?.scheduleDates?.filter({ $0.end ?? Date() > Date() }).sorted(by: { $0.start ?? Date() < $1.start ?? Date() }).first?.start {
+				
+				let iconImageView:LY_ImageView = .init(image: UIImage(systemName: "calendar"))
+				iconImageView.tintColor = Colors.Primary
+				iconImageView.snp.makeConstraints { make in
+					make.size.equalTo(1.5*UI.Margins)
+				}
+				
+				let titleLabel:LY_Label = .init([String(key: "list.programmed.title"),RelativeDateTimeFormatter().string(for: nextScheduleDate)].compactMap({ $0 }).joined(separator: " "))
+				titleLabel.font = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
+				
+				let arrowImageView:LY_ImageView = .init(image: UIImage(systemName: "chevron.right.circle.fill"))
+				arrowImageView.tintColor = Colors.Content.Text.withAlphaComponent(0.5)
+				arrowImageView.snp.makeConstraints { make in
+					make.size.equalTo(1.5*UI.Margins)
+				}
+				
+				let stackView:UIStackView = .init(arrangedSubviews: [iconImageView,titleLabel,arrowImageView])
+				stackView.axis = .horizontal
+				stackView.spacing = UI.Margins
+				stackView.alignment = .center
+				stackView.isLayoutMarginsRelativeArrangement = true
+				stackView.layoutMargins = .init(horizontal: UI.Margins, vertical: 3*UI.Margins/4)
+				stackView.backgroundColor = Colors.Content.Text.withAlphaComponent(0.05)
+				stackView.layer.cornerRadius = UI.CornerRadius/3
+				stackView.addGestureRecognizer(UITapGestureRecognizer(block: { _ in
+					
+					LY_TabBarController.select(.Menu)
+					(((UI.MainController.tabBarController as? LY_TabBarController)?.selectedViewController as? LY_NavigationController)?.viewControllers.first as? LY_Menu_ViewController)?.selectedDate = nextScheduleDate
+				}))
+				
+				let view:UIView = .init()
+				view.addSubview(stackView)
+				stackView.snp.makeConstraints { make in
+					make.edges.equalToSuperview().inset(UI.Margins)
+				}
+				tableView.headerView = view
+			}
+			
+			getIdea()
+			
+			personsStackView.isEditing = true
 		}
 	}
 	private var listener:ListenerRegistration?
@@ -259,46 +246,39 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		
 	}(UIStackView(arrangedSubviews: [selectAllButton,checkButton,uncheckButton,copyButton,deleteButton]))
 	private lazy var bannerView = LY_Ads.shared.presentBanner(LY_Ads.Identifiers.Banner.CustomDetail, self)
+	private var ideaButtonTimer:Timer?
+	private lazy var ideaButton:LY_Button = {
+		
+		$0.isHidden = true
+		$0.isPrimary = false
+		$0.image = UIImage(systemName: "lightbulb.fill")
+		let size = 4*UI.Margins
+		$0.configuration?.background.cornerRadius = size/2
+		$0.snp.makeConstraints { make in
+			
+			make.size.equalTo(size)
+		}
+		
+		ideaButtonTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true, block: { [weak self] _ in
+			
+			self?.ideaButton.pulse(Colors.Secondary)
+			self?.ideaButton.jiggle()
+		})
+		
+		return $0
+		
+	}(LY_Button())
 	
 	deinit {
 		
 		listener?.remove()
+		ideaButtonTimer?.invalidate()
+		ideaButtonTimer = nil
 	}
 	
 	public override func loadView() {
 		
 		super.loadView()
-		
-		placeholderView.title = nil
-		placeholderView.image = UIImage(named: "placeholder_empty")
-		placeholderView.addLabel(String(key: "list.placeholder.label"))
-		placeholderView.addButton(String(key: "list.placeholder.add.button")) { [weak self] _ in
-			
-			self?.addConsumable()
-		}
-		
-		let placeholderSpeechButton:LY_Button = .init(String(key: "list.placeholder.speech.button")) { [weak self] _ in
-			
-			self?.speech()
-		}
-		placeholderSpeechButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
-		placeholderSpeechButton.image = UIImage(systemName: "mic")
-		placeholderSpeechButton.style = .tinted
-		
-		let placeholderOcrButton:LY_Button = .init(String(key: "list.placeholder.ocr.button")) { [weak self] _ in
-			
-			self?.ocr()
-		}
-		placeholderOcrButton.titleFont = Fonts.Content.Text.Bold.withSize(Fonts.Size-2)
-		placeholderOcrButton.image = UIImage(systemName: "doc.viewfinder")
-		placeholderOcrButton.style = .tinted
-		
-		let placeholderButtonsStackView:UIStackView = .init(arrangedSubviews: [placeholderSpeechButton,placeholderOcrButton])
-		placeholderButtonsStackView.axis = .horizontal
-		placeholderButtonsStackView.spacing = UI.Margins
-		placeholderButtonsStackView.alignment = .center
-		placeholderButtonsStackView.distribution = .fillEqually
-		placeholderView.contentStackView.addArrangedSubview(placeholderButtonsStackView)
 		
 		tableView.allowsMultipleSelectionDuringEditing = true
 		tableView.dragInteractionEnabled = true
@@ -306,24 +286,16 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		tableView.dropDelegate = self
 		tableView.register(LY_List_Custom_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Custom_Consumable_TableViewCell.identifier)
 		
+		view.addSubview(ideaButton)
+		ideaButton.snp.makeConstraints { make in
+			make.right.bottom.equalTo(tableView).inset(UI.Margins)
+		}
+		
 		descriptionView.addGestureRecognizer(UITapGestureRecognizer(block: { [weak self] _ in
 			
-			if self?.list?.isLocked ?? false {
-				
-				let viewController:LY_Lists_Inspirations_Detail_Description_ViewController = .init()
-				viewController.list = self?.list
-				UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
-			}
-			else {
-				
-				let viewController:LY_Lists_Custom_Detail_Description_ViewController = .init()
-				viewController.list = self?.list
-				viewController.updateHandler = { [weak self] in
-					
-					self?.descriptionLabel.attributedText = self?.list?.description?.rtfAttributedString
-				}
-				UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
-			}
+			let viewController:LY_Lists_Custom_Detail_Description_ViewController = .init()
+			viewController.list = self?.list
+			UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
 		}))
 		
 		let speechButton:LY_Button = .init() { [weak self] _ in
@@ -382,6 +354,23 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			
 			self?.updateBannerView()
 		}
+		
+		personsStackView.stepper.addAction(.init(handler: { [weak self] _ in
+			
+			self?.personsStackView.stepper.showLoadingIndicatorView()
+			
+			self?.list?.persons = Int(self?.personsStackView.stepper.value ?? 0.0)
+			self?.list?.updateCustom { error in
+				
+				self?.personsStackView.stepper.dismissLoadingIndicatorView()
+				
+				if let error = error {
+					
+					LY_Alert_Controller.present(error)
+				}
+			}
+			
+		}), for: .valueChanged)
 	}
 	
 	public override func viewWillAppear(_ animated: Bool) {
@@ -389,13 +378,6 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		super.viewWillAppear(animated)
 		
 		updateBannerView()
-	}
-	
-	public override func viewWillDisappear(_ animated: Bool) {
-		
-		super.viewWillDisappear(animated)
-		
-		list?.scheduleLastConsultation()
 	}
 	
 	private func updateBannerView() {
@@ -421,7 +403,7 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			self.descriptionView.alpha = self.descriptionView.isHidden ? 0.0 : 1.0
 			self.descriptionView.superview?.layoutIfNeeded()
 			
-			self.buttonsStackView.isHidden = editing || self.list?.isLocked ?? false
+			self.buttonsStackView.isHidden = editing || self.list?.isLocked ?? false || self.list?.consumables.isEmpty ?? true
 			self.buttonsStackView.alpha = self.buttonsStackView.isHidden ? 0.0 : 1.0
 			self.buttonsStackView.superview?.layoutIfNeeded()
 			
@@ -440,10 +422,41 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 		let quantityStepper:LY_List_Custom_Consumable_Stepper = .init()
 		quantityStepper.consumable = .init()
 		
+		let tagsView:LY_TagsView = .init()
+		tagsView.isHidden = true
+		
 		let textField:LY_TextField = .init()
 		textField.placeholder = String(key: "consumable.alert.add.textField.placeholder")
 		textField.isMandatory = true
 		textField.returnKeyType = .done
+		
+		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
+			
+			tagsView.isHidden = consumables?.isEmpty ?? true
+			tagsView.reset()
+			
+			consumables?.prefix(10).forEach({ consumable in
+				
+				if let name = consumable.name {
+					
+					let tag:LY_TagsView.Item = .init()
+					tag.title = name
+					tag.customData = consumable
+					tag.handler = { _, _, _ in
+						
+						textField.text = consumable.name
+						textField.changeHandler?(textField)
+					}
+					tagsView.add(tag)
+				}
+			})
+		}
+		
+		let mostUsedClosure:(()->Void) = { [weak self] in
+			
+			fillTagsView(LY_List.Consumable.mostUsed?.filter({ !(self?.list?.consumables.contains($0) ?? false) }))
+		}
+		
 		textField.returnHandler = { [weak self] textField in
 			
 			if let name = textField?.text, !name.isEmpty {
@@ -457,16 +470,23 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 				
 				if let userConsumable = LY_User.current?.consumables.first(where: { $0 == consumable }) {
 					
-					userConsumable.usageCount = (userConsumable.usageCount ?? 1) + 1
+					userConsumable.usageCount = (userConsumable.usageCount ?? 0) + 1
+					userConsumable.modificationDate = .init()
 				}
 				else {
 					
-					LY_User.current?.consumables.append(consumable)
+					let userConsumable:LY_List.Consumable = .init()
+					userConsumable.name = consumable.name
+					userConsumable.usageCount = 1
+					userConsumable.modificationDate = .init()
+					LY_User.current?.consumables.append(userConsumable)
 				}
 				
 				LY_User.current?.update(nil)
 				
 				textField?.text = nil
+				mostUsedClosure()
+				
 				quantityStepper.consumable = .init()
 				
 				if self?.list?.consumables.contains(consumable) ?? false {
@@ -491,35 +511,6 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 					})
 				}
 			}
-		}
-		
-		let tagsView:LY_TagsView = .init()
-		tagsView.isHidden = true
-		
-		let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
-			
-			tagsView.reset()
-			
-			consumables?.prefix(10).forEach({ consumable in
-				
-				if let name = consumable.name {
-					
-					let tag:LY_Tag = .init()
-					tag.text = name
-					tag.customData = consumable
-					tag.actionHandler = { _ in
-						
-						textField.text = consumable.name
-						textField.changeHandler?(textField)
-					}
-					tagsView.add(tag)
-				}
-			})
-		}
-		
-		let mostUsedClosure:(()->Void) = { [weak self] in
-			
-			fillTagsView(LY_List.Consumable.mostUsed?.filter({ !(self?.list?.consumables.contains($0) ?? false) }))
 		}
 		
 		let textFieldStackView:UIStackView = .init(arrangedSubviews: [textField,quantityStepper])
@@ -877,7 +868,8 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 									}
 								})
 							}
-							button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
 						})
 						
 						alertController.addCancelButton()
@@ -936,6 +928,86 @@ public class LY_Lists_Custom_Detail_ViewController : LY_Lists_Detail_ViewControl
 			}
 		}
 	}
+	
+	private func getIdea() {
+		
+		ideaButton.isHidden = true
+		
+		LY_List.getAllInspirations { [weak self] lists, error in
+			
+			var maxCommonCount = 0
+			var listWithMostCommonConsumables:LY_List?
+			
+			lists?.forEach({ list in
+				
+				if let listConsumables = self?.list?.consumables {
+					
+					let commonElements = listConsumables.filter { list.consumables.contains($0) }
+					
+					if commonElements.count > maxCommonCount {
+						
+						maxCommonCount = commonElements.count
+						listWithMostCommonConsumables = list
+					}
+				}
+			})
+			
+			if let consumables = listWithMostCommonConsumables?.consumables.filter({ !(self?.list?.consumables.contains($0) ?? false) }), !consumables.isEmpty, consumables.count <= 5 {
+				
+				self?.ideaButton.isHidden = false
+				self?.ideaButton.action = { [weak self] button in
+					
+					let alertController:LY_Alert_Controller = .init()
+					alertController.title = String(key: "list.idea.alert.title")
+					alertController.add(String(key: "list.idea.alert.content"))
+					let label = alertController.add(listWithMostCommonConsumables?.fullName)
+					label.font = Fonts.Content.Title.H4
+					
+					let tagsView:LY_TagsView = .init()
+					tagsView.isCentered = true
+					consumables.forEach({
+						
+						tagsView.add($0.fullName)
+					})
+					
+					alertController.add(tagsView)
+					
+					alertController.addButton(title: String(key: "list.idea.alert.button.add")) { [weak self] button in
+						
+						button?.isLoading = true
+						
+						self?.list?.consumables.append(contentsOf: consumables)
+						self?.list?.updateCustom { error in
+							
+							alertController.close {
+								
+								if let error = error {
+									
+									LY_Alert_Controller.present(error)
+								}
+								else {
+									
+									LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
+								}
+							}
+						}
+					}
+					
+					let button = alertController.addButton(title: String(key: "list.idea.alert.button.see")) { _ in
+						
+						let viewController:LY_Lists_Inspirations_Detail_ViewController = .init()
+						viewController.list = listWithMostCommonConsumables
+						
+						UI.MainController.present(LY_NavigationController(rootViewController: viewController), animated: true)
+					}
+					button.isPrimary = false
+					button.style = .tinted
+					alertController.addCancelButton()
+					alertController.present(as: .Sheet)
+				}
+			}
+		}
+	}
 }
 
 extension LY_Lists_Custom_Detail_ViewController {
@@ -947,8 +1019,9 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
 		
-		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true && list?.isLocked ?? false) ||
-			(section == 1 && list?.consumables.checked?.isEmpty ?? true) {
+		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true) ||
+			(section == 1 && list?.consumables.checked?.isEmpty ?? true) ||
+			list?.consumables.isEmpty ?? true {
 			
 			return nil
 		}
@@ -960,8 +1033,9 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
 		
-		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true && list?.isLocked ?? false) ||
-			(section == 1 && list?.consumables.checked?.isEmpty ?? true) {
+		if (section == 0 && list?.consumables.unchecked?.isEmpty ?? true) ||
+			(section == 1 && list?.consumables.checked?.isEmpty ?? true) ||
+			list?.consumables.isEmpty ?? true {
 			
 			return 0.0
 		}
@@ -971,7 +1045,7 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
 		
-		if section == 0 && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
+		if section == 0 && !(list?.consumables.isEmpty ?? true) && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
 			
 			let view:LY_List_Custom_Consumable_TableViewFooterView = .init(reuseIdentifier: LY_List_Custom_Consumable_TableViewFooterView.identifier)
 			view.handler = { [weak self] in
@@ -988,7 +1062,7 @@ extension LY_Lists_Custom_Detail_ViewController {
 	
 	public func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
 		
-		if section == 0 && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
+		if section == 0 && (list?.consumables.isEmpty ?? true) && list?.consumables.unchecked?.isEmpty ?? true && !(list?.isLocked ?? false) {
 			
 			return UITableView.automaticDimension
 		}
@@ -1027,213 +1101,39 @@ extension LY_Lists_Custom_Detail_ViewController {
 			
 			cell.renameHandler = { [weak self] consumable in
 				
-				let alertController:LY_Alert_Controller = .init()
-				alertController.title = String(key: "consumable.alert.rename.title")
-				
-				let textField:LY_TextField = .init()
-				textField.placeholder = String(key: "consumable.alert.rename.textField.placeholder")
-				textField.text = consumable?.name
-				textField.isMandatory = true
-				alertController.add(textField)
-				
-				let tagsView:LY_TagsView = .init()
-				tagsView.isHidden = true
-				
-				let fillTagsView:(([LY_List.Consumable]?)->Void) = { consumables in
+				consumable?.rename(source: self?.list, { [weak self] closure in
 					
-					tagsView.reset()
-					
-					consumables?.prefix(10).forEach({ consumable in
-						
-						if let name = consumable.name {
-							
-							let tag:LY_Tag = .init()
-							tag.text = name
-							tag.customData = consumable
-							tag.actionHandler = { _ in
-								
-								textField.text = consumable.name
-							}
-							tagsView.add(tag)
-						}
-					})
-				}
+					self?.list?.updateCustom(closure)
+				})
+			}
+			
+			cell.moveHandler = { [weak self] consumable in
 				
-				let mostUsedClosure:(()->Void) = { [weak self] in
-					
-					fillTagsView(LY_List.Consumable.mostUsed?.filter({ !(self?.list?.consumables.contains($0) ?? false) }))
-				}
-				
-				alertController.add(tagsView)
-				mostUsedClosure()
-				
-				let button = alertController.addButton(title: String(key: "consumable.alert.rename.button")) { [weak self] button in
-					
-					consumable?.name = textField.text
-					
-					self?.list?.updateCustom({ [weak self] error in
-						
-						button?.isLoading = false
-						
-						alertController.close() { [weak self] in
-							
-							if let error = error {
-								
-								LY_Alert_Controller.present(error)
-							}
-							else {
-								
-								LY_AlertView.present(title: String(key: "consumable.alert.rename.success.alert"), preset: .done)
-								self?.tableView.reloadRows(at: [indexPath], with: .automatic)
-							}
-						}
-					})
-				}
-				
-				textField.changeHandler = { [weak self] textField in
-					
-					button.isEnabled = !(textField?.text?.isEmpty ?? true)
-					
-					let searchedConsumables = LY_User.current?.consumables.filter({ $0.name?.lowercased().contains(textField?.text?.lowercased() ?? "") ?? false && !(self?.list?.consumables.contains($0) ?? true) })
-					if searchedConsumables?.isEmpty ?? true {
-						
-						mostUsedClosure()
-					}
-					else {
-						
-						fillTagsView(searchedConsumables)
-					}
-				}
-				
-				textField.returnHandler = { _ in
-					
-					if button.isEnabled {
-						
-						button.sendActions(for: .touchUpInside)
-					}
-				}
-				
-				alertController.addCancelButton()
-				alertController.present {
-					
-					textField.becomeFirstResponder()
-				}
+				consumable?.move(source: self?.list)
 			}
 			
 			cell.copyHandler = { [weak self] consumable in
 				
-				if let consumable = consumable {
-					
-					let alertController = LY_Alert_Controller.presentLoading()
-					
-					LY_List.getAllCustom { [weak self] lists, error in
-						
-						alertController.close() {
-							
-							if let error = error {
-								
-								LY_Alert_Controller.present(error)
-							}
-							else {
-								
-								let lc_lists = lists?.filter({ $0 != self?.list })
-								
-								if lc_lists?.isEmpty ?? true {
-									
-									LY_Alert_Controller.present(LY_Error("placeholder.empty.content"))
-								}
-								else {
-									
-									let alertController:LY_Alert_Controller = .init()
-									alertController.title = String(key: "consumable.alert.copy.title")
-									alertController.add(String(key: "consumable.alert.copy.content"))
-									
-									lc_lists?.forEach({ list in
-										
-										let button = alertController.addButton(title: list.fullName) { button in
-											
-											button?.isLoading = true
-											
-											if let existingConsumable = list.consumables.first(where: { $0 == consumable }) {
-												
-												existingConsumable.quantity = (existingConsumable.quantity ?? 0) + (consumable.quantity ?? 0)
-											}
-											else {
-												
-												list.consumables.append(consumable)
-											}
-											
-											list.updateCustom { error in
-												
-												button?.isLoading = false
-												
-												alertController.close {
-													
-													if let error = error {
-														
-														LY_Alert_Controller.present(error)
-													}
-													else {
-														
-														LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
-													}
-												}
-											}
-										}
-										button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
-									})
-									
-									alertController.addCancelButton()
-									alertController.present(as: .Sheet)
-								}
-							}
-						}
-					}
-				}
+				consumable?.copy(source: self?.list)
 			}
 			
 			cell.deleteHandler = { [weak self] consumable in
 				
-				if let consumable = consumable, let index = self?.list?.consumables.firstIndex(of: consumable) {
+				consumable?.delete(source: self?.list, { [weak self] closure in
 					
-					let alertController:LY_Alert_Controller = .init()
-					alertController.title = consumable.name
-					alertController.add(String(key: "consumable.alert.delete.label"))
-					
-					let button = alertController.addButton(title: String(key: "consumable.alert.delete.button")) { [weak self] button in
+					self?.list?.updateCustom { [weak self] error in
 						
-						button?.isLoading = true
+						closure?(error)
 						
-						self?.list?.consumables.remove(at: index)
-						
-						self?.list?.updateCustom { [weak self] error in
+						if error == nil {
 							
-							button?.isLoading = false
-							
-							alertController.close() { [weak self] in
+							if self?.list?.consumables.unchecked?.isEmpty ?? false && !(self?.list?.consumables.checked?.isEmpty ?? true) {
 								
-								if let error = error {
-									
-									LY_Alert_Controller.present(error)
-								}
-								else {
-									
-									LY_AlertView.present(title: String(key: "consumable.alert.delete.success.alert"), preset: .done)
-									
-									self?.list = self?.list
-									
-									if self?.list?.consumables.unchecked?.isEmpty ?? false && !(self?.list?.consumables.checked?.isEmpty ?? true) {
-										
-										self?.success()
-									}
-								}
+								self?.success()
 							}
 						}
 					}
-					button.isDelete = true
-					alertController.addCancelButton()
-					alertController.present()
-				}
+				})
 			}
 			
 			cell.quantityHandler = { [weak self] consumable in

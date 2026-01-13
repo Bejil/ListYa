@@ -75,7 +75,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		}
 	}
 	private lazy var progressView:UIView = .init()
-	private lazy var lockImageView:UIImageView = {
+	public lazy var lockImageView:UIImageView = {
 		
 		$0.backgroundColor = .white
 		$0.tintColor = .lightGray
@@ -94,7 +94,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		return $0
 		
 	}(LY_Label())
-	private lazy var pinButton:LY_Button = {
+	public lazy var pinButton:LY_Button = {
 		
 		$0.style = .transparent
 		$0.image = UIImage(systemName: "pin")?.applyingSymbolConfiguration(.init(scale: .small))
@@ -106,7 +106,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 		
 	}(LY_Button(){ [weak self] _ in
 		
-		self?.pin()
+		self?.list?.pin()
 	})
 	private lazy var editButton:LY_Button = {
 		
@@ -123,43 +123,54 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 	}(LY_Button())
 	public var menu:UIMenu? {
 		
-		get{
+		return list?.menu
+	}
+	public var leadingSwipeActionsConfiguration:UISwipeActionsConfiguration {
+		
+		get {
 			
-			var children:[UIMenuElement] = .init()
+			var actionsArray:[UIContextualAction] = .init()
 			
 			let pinState = list?.isPinned ?? false
 			
-			children.append(UIAction(title: String(key: pinState ? "list.pin.off.action" : "list.pin.on.action"), image: UIImage(systemName: pinState ? "pin.slash" : "pin")) { [weak self] _ in
+			let pinContextualAction:UIContextualAction = .init(style: .normal, title: String(key: pinState ? "list.pin.off.action" : "list.pin.on.action")) { [weak self] _, _, completion in
 				
-				self?.pin()
-			})
+				self?.list?.pin()
+				
+				completion(true)
+			}
+			pinContextualAction.image = UIImage(systemName: pinState ? "pin.slash" : "pin")
+			pinContextualAction.backgroundColor = Colors.Primary
+			actionsArray.append(pinContextualAction)
 			
 			if list?.isOwner ?? false {
 				
-				children.append(UIAction(title: String(key: "list.share.action"), image: UIImage(systemName: "paperplane")) { [weak self] _ in
-					
-					self?.share()
-				})
-				
 				let isLocked = list?.isLocked ?? false
 				
-				children.append(UIAction(title: String(key: isLocked ? "list.unlock.action" : "list.lock.action"), image: UIImage(systemName: isLocked ? "lock.open" : "lock")) { [weak self] _ in
+				let lockContextualAction:UIContextualAction = .init(style: .normal, title: String(key: isLocked ? "list.unlock.action" : "list.lock.action")) { [weak self] _, _, completion in
 					
-					self?.lock()
-				})
+					self?.list?.lock()
+					
+					completion(true)
+				}
+				lockContextualAction.image = UIImage(systemName: isLocked ? "lock.open" : "lock")
+				lockContextualAction.backgroundColor = .lightGray
+				actionsArray.append(lockContextualAction)
 				
-				children.append(UIAction(title: String(key: "list.edit.action"), image: UIImage(systemName: "square.and.pencil")) { [weak self] _ in
+				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.rename.action")) { [weak self] _, _, completion in
 					
-					self?.update()
-				})
+					self?.list?.rename()
+					
+					completion(true)
+				}
+				renameContextualAction.image = UIImage(systemName: "textformat")
+				renameContextualAction.backgroundColor = Colors.Tertiary
+				actionsArray.append(renameContextualAction)
 			}
 			
-			children.append(UIAction(title: String(key: "list.delete.action"), image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in
-				
-				self?.delete()
-			})
-			
-			return .init(children: children)
+			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
+			actionsConfiguration.performsFirstActionWithFullSwipe = true
+			return actionsConfiguration
 		}
 	}
 	public var trailingSwipeActionsConfiguration:UISwipeActionsConfiguration {
@@ -170,7 +181,7 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			let deleteContextualAction:UIContextualAction = .init(style: .destructive, title: String(key: "list.delete.action")) { [weak self] _, _, completion in
 				
-				self?.delete()
+				self?.list?.delete()
 				
 				completion(true)
 			}
@@ -180,31 +191,9 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			
 			if list?.isOwner ?? false {
 				
-				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.edit.action")) { [weak self] _, _, completion in
-					
-					self?.update()
-					
-					completion(true)
-				}
-				renameContextualAction.image = UIImage(systemName: "square.and.pencil")
-				renameContextualAction.backgroundColor = Colors.Tertiary
-				actionsArray.append(renameContextualAction)
-				
-				let isLocked = list?.isLocked ?? false
-				
-				let lockContextualAction:UIContextualAction = .init(style: .normal, title: String(key: isLocked ? "list.unlock.action" : "list.lock.action")) { [weak self] _, _, completion in
-					
-					self?.lock()
-					
-					completion(true)
-				}
-				lockContextualAction.image = UIImage(systemName: isLocked ? "lock.open" : "lock")
-				lockContextualAction.backgroundColor = .lightGray
-				actionsArray.append(lockContextualAction)
-				
 				let shareContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.share.action")) { [weak self] _, _, completion in
 					
-					self?.share()
+					self?.list?.share()
 					
 					completion(true)
 				}
@@ -212,18 +201,6 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 				shareContextualAction.backgroundColor = Colors.Secondary
 				actionsArray.append(shareContextualAction)
 			}
-			
-			let pinState = list?.isPinned ?? false
-			
-			let pinContextualAction:UIContextualAction = .init(style: .normal, title: String(key: pinState ? "list.pin.off.action" : "list.pin.on.action")) { [weak self] _, _, completion in
-				
-				self?.pin()
-				
-				completion(true)
-			}
-			pinContextualAction.image = UIImage(systemName: pinState ? "pin.slash" : "pin")
-			pinContextualAction.backgroundColor = Colors.Primary
-			actionsArray.append(pinContextualAction)
 			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
 			actionsConfiguration.performsFirstActionWithFullSwipe = true
@@ -264,178 +241,5 @@ public class LY_List_Custom_TableViewCell : LY_List_TableViewCell {
 			self.editButton.alpha = self.editButton.isHidden ? 0.0 : 1.0
 			self.editButton.superview?.layoutIfNeeded()
 		}
-	}
-	
-	private func pin() {
-		
-		list?.isPinned = !(list?.isPinned ?? false)
-		list?.updateCustom({ [weak self] error in
-			
-			if let error = error {
-				
-				LY_Alert_Controller.present(error)
-				self?.list?.isPinned = !(self?.list?.isPinned ?? false)
-			}
-			else {
-				
-				LY_AlertView.present(title: String(key: self?.list?.isPinned ?? false ? "list.pin.on.succes" : "list.pin.off.success"), preset: .custom(UIImage(systemName: self?.list?.isPinned ?? false ? "pin" : "pin.slash")!))
-			}
-		})
-	}
-	
-	private func lock() {
-		
-		list?.isLocked = !(list?.isLocked ?? true)
-		list?.updateCustom { [weak self] error in
-			
-			if let error = error {
-				
-				self?.list?.isLocked = !(self?.list?.isLocked ?? true)
-				LY_Alert_Controller.present(error)
-			}
-			else {
-				
-				LY_AlertView.present(title: String(key: self?.list?.isLocked ?? false ? "list.lock.succes.alert" : "list.unlock.succes.alert"), preset: .custom(UIImage(systemName: self?.list?.isLocked ?? false ? "lock" : "lock.open")!))
-			}
-		}
-	}
-	
-	private func update() {
-		
-		let alertController:LY_Alert_Controller = .init()
-		alertController.title = String(key: "list.alert.edit.title")
-		alertController.add(String(key: "list.alert.create.label"))
-		
-		let emojiButton:LY_Button = .init() { button in
-			
-			let picker = LY_List_Custom_EmojiPicker(sourceView: button)
-			picker.handler = { emoji in
-				
-				button?.title = emoji
-				button?.configuration?.contentInsets = .init(top: 0, leading: UI.Margins, bottom: 0, trailing: 0)
-			}
-			UI.MainController.present(picker, animated: true)
-		}
-		emojiButton.style = .transparent
-		emojiButton.title = list?.emoji
-		emojiButton.configuration?.contentInsets = .init(top: 0, leading: UI.Margins, bottom: 0, trailing: 0)
-		
-		let colorWheel:UIColorWell = .init()
-		colorWheel.selectedColor = list?.color?.color
-		
-		let colorWheelView:UIView = .init()
-		colorWheelView.addSubview(colorWheel)
-		colorWheel.snp.makeConstraints { make in
-			make.top.bottom.left.equalToSuperview()
-			make.right.equalToSuperview().inset(UI.Margins)
-		}
-		
-		let textField:LY_TextField = .init()
-		textField.placeholder = String(key: "list.alert.create.textField.placeholder")
-		textField.text = list?.name
-		textField.isMandatory = true
-		textField.leftView = emojiButton
-		textField.leftViewMode = .always
-		textField.rightView = colorWheelView
-		textField.rightViewMode = .always
-		alertController.add(textField)
-		
-		let button:LY_Button = .init(String(key: "list.alert.create.button")) { [weak self] button in
-			
-			button?.isLoading = true
-			
-			self?.list?.emoji = emojiButton.title
-			self?.list?.color = colorWheel.selectedColor?.hexString
-			self?.list?.name = textField.text
-			self?.list?.updateCustom({ error in
-				
-				button?.isLoading = false
-				
-				alertController.close() {
-					
-					if let error = error {
-						
-						LY_Alert_Controller.present(error)
-					}
-					else {
-						
-						LY_AlertView.present(title: String(key: "list.alert.edit.success.alert"), preset: .done)
-					}
-				}
-			})
-		}
-		button.isEnabled = false
-		alertController.contentStackView.addArrangedSubview(button)
-		
-		textField.changeHandler = { textField in
-			
-			button.isEnabled = !(textField?.text?.isEmpty ?? true)
-		}
-		textField.returnHandler = { _ in
-			
-			if button.isEnabled {
-				
-				button.sendActions(for: .touchUpInside)
-			}
-		}
-		
-		textField.changeHandler?(textField)
-		
-		alertController.addCancelButton()
-		alertController.present {
-			
-			textField.becomeFirstResponder()
-		}
-	}
-	
-	private func delete() {
-		
-		let alertController:LY_Alert_Controller = .init()
-		alertController.title = list?.name
-		alertController.add(String(key: "list.alert.delete.label"))
-		
-		let synchSwitch:LY_Switch = .init()
-		synchSwitch.isOn = false
-		
-		if list?.isOwner ?? false && !(list?.shares?.filter({ $0.isSynch ?? false }).isEmpty ?? true) {
-			
-			let stackView:UIStackView = .init(arrangedSubviews: [synchSwitch,LY_Label(String(key: "Voulez-vous aussi supprimer cette liste chez les autres personnes à qui vous l'avez partagé ?"))])
-			stackView.axis = .horizontal
-			stackView.spacing = UI.Margins
-			stackView.alignment = .center
-			alertController.add(stackView)
-		}
-		
-		let button = alertController.addButton(title: String(key: "list.alert.delete.button")) { [weak self] button in
-			
-			button?.isLoading = true
-			
-			self?.list?.deleteCustom(recursively: synchSwitch.isOn) { error in
-				
-				button?.isLoading = false
-				
-				alertController.close {
-					
-					if let error = error {
-						
-						LY_Alert_Controller.present(error)
-					}
-					else {
-						
-						LY_AlertView.present(title: String(key: "list.alert.delete.success.alert"), preset: .done)
-					}
-				}
-			}
-		}
-		button.isDelete = true
-		alertController.addCancelButton()
-		alertController.present()
-	}
-	
-	private func share() {
-		
-		let alertController:LY_List_Custom_Share_AlertController = .init()
-		alertController.list = list
-		alertController.present()
 	}
 }

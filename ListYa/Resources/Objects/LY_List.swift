@@ -41,6 +41,12 @@ public class LY_List : Codable, Equatable {
 			case Checked = 1
 		}
 		
+		public class Tag : Codable {
+			
+			public var name:String?
+			public var color:String?
+		}
+		
 		public static func == (lhs: Consumable, rhs: Consumable) -> Bool {
 			
 			return lhs.name?.lowercased() == rhs.name?.lowercased() && lhs.unit == rhs.unit
@@ -52,8 +58,10 @@ public class LY_List : Codable, Equatable {
 		public var quantity:Double?
 		public var unit:Unit?
 		public var creationDate:Date = .init()
+		public var modificationDate:Date?
 		public var order:Int?
 		public var usageCount:Int?
+		public var tag:Tag?
 	}
 	
 	public class Vote : Codable {
@@ -110,6 +118,28 @@ public class LY_List : Codable, Equatable {
 		case LactoseFree = "lactoseFree"
 	}
 	
+	public class ScheduleDate : Codable, Equatable {
+		
+		public static func == (lhs: LY_List.ScheduleDate, rhs: LY_List.ScheduleDate) -> Bool {
+			
+			return lhs.start == rhs.start && lhs.end == rhs.end && lhs.recurrence == rhs.recurrence
+		}
+		
+		public var start:Date?
+		public var end:Date?
+		public var recurrence: Recurrence?
+		public var notification: Bool?
+		
+		public enum Recurrence: String, CaseIterable, Codable {
+			
+			case never
+			case daily
+			case weekly
+			case monthly
+			case annually
+		}
+	}
+	
 	public static func == (lhs: LY_List, rhs: LY_List) -> Bool {
 		
 		return lhs.id == rhs.id
@@ -134,6 +164,8 @@ public class LY_List : Codable, Equatable {
 	public var diet:Diet? = .Flexitarian
 	public var isLocked:Bool?
 	public var pictureUrl:String?
+	public var scheduleDates:[ScheduleDate]?
+	public var persons:Int?
 }
 
 extension LY_List {
@@ -166,9 +198,23 @@ extension LY_List {
 		}
 	}
 	
-	public func listen(_ completion:((LY_List?,DocumentChangeType?)->Void)?) -> ListenerRegistration {
+	public func listenCustom(_ completion:((LY_List?,DocumentChangeType?)->Void)?) -> ListenerRegistration {
 		
 		return Firestore.firestore().collection("listsCustom").whereField(FieldPath.documentID(), isEqualTo: id ?? "").addSnapshotListener { querySnapshot, error in
+			
+			if error == nil {
+				
+				UIApplication.wait {
+					
+					completion?(try?querySnapshot?.documentChanges.first?.document.data(as: LY_List.self),querySnapshot?.documentChanges.first?.type)
+				}
+			}
+		}
+	}
+	
+	public func listenInspiration(_ completion:((LY_List?,DocumentChangeType?)->Void)?) -> ListenerRegistration {
+		
+		return Firestore.firestore().collection("listsInspirations").whereField(FieldPath.documentID(), isEqualTo: id ?? "").addSnapshotListener { querySnapshot, error in
 			
 			if error == nil {
 				
@@ -315,6 +361,13 @@ extension LY_List {
 		
 		do {
 			
+			scheduleDates = nil
+			sharedUids = nil
+			shares = nil
+			isLocked = false
+			isPinned = false
+			isOwner = false
+			
 			try Firestore.firestore().collection("listsInspirations").addDocument(from: self)
 			completion?(nil)
 		}
@@ -390,27 +443,31 @@ extension LY_List {
 	
 	public func addVote(_ isUp:Bool, _ completion:((Error?)->Void)?) {
 		
+		var localVotes = votes ?? []
+		
 		let uid = LY_Account.shared.user?.uid ?? ""
 		
-		if let index = votes?.firstIndex(where: { $0.uid == uid }) {
+		if let index = localVotes.firstIndex(where: { $0.uid == uid }) {
 			
-			if votes?[index].isUp != isUp {
+			if localVotes[index].isUp != isUp {
 				
 				let vote:Vote = .init()
 				vote.uid = uid
 				vote.isUp = isUp
-				votes?.append(vote)
+				localVotes.append(vote)
 			}
 			
-			votes?.remove(at: index)
+			localVotes.remove(at: index)
 		}
 		else {
 			
 			let vote:Vote = .init()
 			vote.uid = uid
 			vote.isUp = isUp
-			votes?.append(vote)
+			localVotes.append(vote)
 		}
+		
+		votes = localVotes
 		
 		let docRef = Firestore.firestore().collection("listsInspirations").document(id ?? "")
 		
@@ -471,28 +528,6 @@ extension LY_List {
 	public func getShareUrl(_ withSync:Bool) -> URL? {
 		
 		return URL(string: "listya://share?id=\(id ?? "")&isSynch=\(withSync ? "true" : "false")")
-	}
-	
-	public func scheduleLastConsultation() {
-		
-		let consumables = consumables.unchecked
-		
-		if !(consumables?.isEmpty ?? true) {
-			
-			let count = consumables?.count ?? 0
-			
-			let content:UNMutableNotificationContent = .init()
-			content.title = name ?? ""
-			content.body = [String(key: "list.lastConsultation.notification.content"),"\(count) " + String(key: count < 2 ? "list.unchecked.label.single" : "list.unchecked.label.multiple")].joined(separator: "\n")
-			content.sound = UNNotificationSound.default
-			content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
-			content.userInfo = ["id": id ?? ""]
-			
-			let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
-			
-			let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.ListLastConsultation.rawValue, content: content, trigger: trigger)
-			LY_Notifications.shared.schedule(request)
-		}
 	}
 	
 	public var votesUpCount:Int? {
@@ -617,7 +652,8 @@ extension LY_List.Consumable {
 	
 	public static var mostUsed:[LY_List.Consumable]? {
 		
-		return LY_User.current?.consumables.sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 })
+		var uniqueNames = Set<String?>()
+		return Array(LY_User.current?.consumables.filter({ $0.usageCount ?? 0 > 1 && uniqueNames.insert($0.name).inserted }).sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }).prefix(25) ?? [])
 	}
 }
 

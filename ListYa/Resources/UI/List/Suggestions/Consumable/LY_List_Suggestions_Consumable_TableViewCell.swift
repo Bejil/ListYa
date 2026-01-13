@@ -12,7 +12,18 @@ public class LY_List_Suggestions_Consumable_TableViewCell : LY_List_Consumable_T
 	
 	public var copyHandler:((LY_List.Consumable?)->Void)?
 	public var deleteHandler:((LY_List.Consumable?)->Void)?
-	private lazy var copyButton:LY_Button = {
+	public var renameHandler:((LY_List.Consumable?)->Void)?
+	public override var consumable: LY_List.Consumable? {
+		
+		didSet {
+			
+			if let usageCount = consumable?.usageCount {
+				
+				subtitleLabel.text = [String(key: "consumable.usageCount.0"),"\(usageCount)",String(key: "consumable.usageCount.1")].joined(separator: " ")
+			}
+		}
+	}
+	public lazy var copyButton:LY_Button = {
 		
 		$0.style = .transparent
 		$0.image = UIImage(systemName: "doc.on.doc")?.applyingSymbolConfiguration(.init(scale: .medium))
@@ -32,6 +43,11 @@ public class LY_List_Suggestions_Consumable_TableViewCell : LY_List_Consumable_T
 		get{
 			
 			var children:[UIMenuElement] = .init()
+			
+			children.append(UIAction(title: String(key: "consumable.rename.action"), image: UIImage(systemName: "textformat")) { [weak self] action in
+				
+				self?.rename()
+			})
 			
 			children.append(UIAction(title: String(key: "consumable.copy.action"), image: UIImage(systemName: "doc.on.doc")) { [weak self] action in
 				
@@ -70,6 +86,15 @@ public class LY_List_Suggestions_Consumable_TableViewCell : LY_List_Consumable_T
 			copyContextualAction.backgroundColor = Colors.Tertiary
 			actionsArray.append(copyContextualAction)
 			
+			let renameContextualAction:UIContextualAction = .init(style: .destructive, title: String(key: "consumable.rename.action")) { [weak self] _, _, completion in
+				
+				self?.rename()
+				completion(true)
+			}
+			renameContextualAction.image = UIImage(systemName: "textformat")
+			renameContextualAction.backgroundColor = Colors.Secondary
+			actionsArray.append(renameContextualAction)
+			
 			let actionsConfiguration:UISwipeActionsConfiguration = .init(actions: actionsArray)
 			actionsConfiguration.performsFirstActionWithFullSwipe = true
 			return actionsConfiguration
@@ -96,5 +121,10 @@ public class LY_List_Suggestions_Consumable_TableViewCell : LY_List_Consumable_T
 	private func delete() {
 		
 		deleteHandler?(consumable)
+	}
+	
+	private func rename() {
+		
+		renameHandler?(consumable)
 	}
 }

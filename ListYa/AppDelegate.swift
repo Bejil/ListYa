@@ -7,6 +7,7 @@
 
 import UIKit
 import IQKeyboardManagerSwift
+import UserMessagingPlatform
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -16,9 +17,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 		
 		LY_Firebase.shared.start()
-		LY_Ads.shared.start()
 		_ = LY_Account.shared
-		LY_Notifications.shared.cancelAll()
+		
+		updateNotifications()
 		
 		IQKeyboardManager.shared.enable = true
 		IQKeyboardManager.shared.toolbarTintColor = Colors.Button.Primary.Background
@@ -31,7 +32,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		window?.rootViewController = LY_TabBarController()
 		window?.makeKeyAndVisible()
 		
-		presentAdAppOpening()
+		let parameters = UMPRequestParameters()
+		parameters.tagForUnderAgeOfConsent = false
+		
+		UMPConsentInformation.sharedInstance.requestConsentInfoUpdate(with: parameters) { [weak self] _ in
+			
+			UMPConsentForm.load { [weak self] form, _ in
+				
+				if UMPConsentInformation.sharedInstance.consentStatus == .obtained {
+					
+					LY_Ads.shared.start()
+					self?.presentAdAppOpening()
+				}
+				else if UMPConsentInformation.sharedInstance.consentStatus == .unknown {
+					
+					form?.present(from: UI.MainController)
+				}
+			}
+		}
 		
 		return true
 	}
@@ -56,12 +74,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 	
 	func applicationWillEnterForeground(_ application: UIApplication) {
 		
-		LY_Notifications.shared.cancelAll()
+		updateNotifications()
 		presentAdAppOpening()
 	}
 	
 	func applicationDidEnterBackground(_ application: UIApplication) {
 		
+		updateNotifications()
 		LY_Notifications.shared.scheduleWelcome()
 		LY_Notifications.shared.scheduleWalkingDead()
 	}
@@ -70,5 +89,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		
 		LY_Ads.shared.presentAppOpening()
 	}
+	
+	private func updateNotifications() {
+		
+		LY_Notifications.shared.cancel([LY_Notifications.Identifiers.Welcome.rawValue,LY_Notifications.Identifiers.WalkingDead.rawValue,LY_Notifications.Identifiers.Menu.rawValue])
+		
+		LY_List.getAllCustom { lists, _ in
+			
+			lists?.forEach({ list in
+				
+				list.scheduleDates?.forEach({
+					
+					LY_Notifications.shared.scheduleMenu(list,$0)
+				})
+			})
+		}
+	}
 }
-

@@ -14,7 +14,28 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 		
 		didSet {
 			
-			navigationItem.rightBarButtonItems = [list?.consumables.isEmpty ?? true ? nil : editButtonItem, navigationItem.rightBarButtonItem].compactMap({ $0 })
+			navigationItem.rightBarButtonItems = [list?.consumables.isEmpty ?? true ? nil : editButtonItem, .init(title: String(key: "suggestions.sort"), menu: .init(children: [
+			
+				UIAction(title: String(key: "suggestions.sort.usageCount"), handler: { [weak self] _ in
+					
+					self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.usageCount ?? 0 > $1.usageCount ?? 0 }) ?? []
+					self?.tableView.reloadData()
+				}),
+				UIAction(title: String(key: "suggestions.sort.modificationDate"), handler: { [weak self] _ in
+					
+					self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.modificationDate ?? $0.creationDate > $1.modificationDate ?? $1.creationDate }) ?? []
+					self?.tableView.reloadData()
+				}),
+				UIAction(title: String(key: "suggestions.sort.alphabetical"), handler: { [weak self] _ in
+					
+					self?.list?.consumables = self?.list?.consumables.sorted(by: { $0.name?.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ?? "" < $1.name?.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ?? "" }) ?? []
+					self?.tableView.reloadData()
+				})
+			])), .init(title: String(key: "suggestions.export"), primaryAction: .init(handler: { [weak self] _ in
+				
+				self?.list?.export()
+				
+			}))].compactMap({ $0 })
 		}
 	}
 	private lazy var selectAllButton:LY_Button = {
@@ -69,6 +90,13 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 		tableView.register(LY_List_Suggestions_Consumable_TableViewCell.self, forCellReuseIdentifier: LY_List_Suggestions_Consumable_TableViewCell.identifier)
 		tableView.allowsSelection = false
 		tableView.allowsMultipleSelectionDuringEditing = true
+		
+		let tableHeaderView:LY_List_Suggestions_Tip_View = .init()
+		
+		if !tableHeaderView.state {
+			
+			tableView.headerView = tableHeaderView
+		}
 		
 		descriptionView.isHidden = true
 		
@@ -133,7 +161,8 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 									}
 								})
 							}
-							button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
 						})
 						
 						alertController.addCancelButton()
@@ -282,7 +311,8 @@ public class LY_Lists_Suggestions_Detail_ViewController : LY_Lists_Detail_ViewCo
 									}
 								})
 							}
-							button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
+							button.style = .tinted
+							button.configuration?.baseBackgroundColor = list.color?.color
 						})
 						
 						alertController.addCancelButton()
@@ -355,113 +385,39 @@ extension LY_Lists_Suggestions_Detail_ViewController {
 			cell.consumable = list?.consumables.filter({ $0.status?.rawValue ?? 0 == indexPath.section })[indexPath.row]
 			cell.deleteHandler = { [weak self] consumable in
 				
-				if let consumable = consumable {
+				consumable?.delete(source: self?.list, { [weak self] closure in
 					
-					let alertController:LY_Alert_Controller = .init()
-					alertController.title = consumable.name
-					alertController.add(String(key: "consumable.alert.delete.label"))
-					
-					let button = alertController.addButton(title: String(key: "consumable.alert.delete.button")) { [weak self] button in
+					LY_User.current?.consumables.removeAll(where: { $0 == consumable })
+					LY_User.current?.update { [weak self] error in
 						
-						button?.isLoading = true
-						
-						LY_User.current?.consumables.removeAll(where: { $0 == consumable })
-						self?.list?.consumables.removeAll(where: { $0 == consumable })
-						
-						LY_User.current?.update({ error in
+						if error == nil {
 							
-							button?.isLoading = false
-							
-							alertController.close() { [weak self] in
-								
-								if let error = error {
-									
-									LY_Alert_Controller.present(error)
-								}
-								else {
-									
-									LY_AlertView.present(title: String(key: "consumable.alert.delete.success.alert"), preset: .done)
-									
-									self?.list = self?.list
-								}
-							}
-						})
+							self?.list = self?.list
+						}
+						
+						closure?(error)
 					}
-					button.isDelete = true
-					alertController.addCancelButton()
-					alertController.present()
-				}
+				})
+			}
+			cell.renameHandler = { [weak self] consumable in
+				
+				consumable?.rename(source: self?.list, { [weak self] closure in
+					
+					LY_User.current?.consumables.first(where: { $0 == consumable })?.name = consumable?.name
+					LY_User.current?.update { [weak self] error in
+						
+						if error == nil {
+							
+							self?.list = self?.list
+						}
+						
+						closure?(error)
+					}
+				})
 			}
 			cell.copyHandler = { [weak self] consumable in
 				
-				if let consumable = consumable {
-					
-					let alertController = LY_Alert_Controller.presentLoading()
-					
-					LY_List.getAllCustom { [weak self] lists, error in
-						
-						alertController.close() {
-							
-							if let error = error {
-								
-								LY_Alert_Controller.present(error)
-							}
-							else {
-								
-								let lc_lists = lists?.filter({ $0 != self?.list })
-								
-								if lc_lists?.isEmpty ?? true {
-									
-									LY_Alert_Controller.present(LY_Error("placeholder.empty.content"))
-								}
-								else {
-									
-									let alertController:LY_Alert_Controller = .init()
-									alertController.title = String(key: "consumable.alert.copy.title")
-									alertController.add(String(key: "consumable.alert.copy.content"))
-									
-									lc_lists?.forEach({ list in
-										
-										let button = alertController.addButton(title: list.fullName) { button in
-											
-											button?.isLoading = true
-											
-											if let existingConsumable = list.consumables.first(where: { $0 == consumable }) {
-												
-												existingConsumable.quantity = (existingConsumable.quantity ?? 0) + (consumable.quantity ?? 0)
-											}
-											else {
-												
-												list.consumables.append(consumable)
-											}
-											
-											list.updateCustom { error in
-												
-												button?.isLoading = false
-												
-												alertController.close {
-													
-													if let error = error {
-														
-														LY_Alert_Controller.present(error)
-													}
-													else {
-														
-														LY_AlertView.present(title: String(key: "list.add.success.alert"), preset: .done)
-													}
-												}
-											}
-										}
-										button.configuration?.baseBackgroundColor = list.color?.color.withAlphaComponent(0.25)
-									})
-									
-									alertController.addCancelButton()
-									alertController.present(as: .Sheet)
-								}
-							}
-						}
-					}
-				}
+				consumable?.copy(source: self?.list)
 			}
 			
 			return cell

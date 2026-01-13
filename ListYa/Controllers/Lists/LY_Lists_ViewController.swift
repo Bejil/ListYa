@@ -40,6 +40,7 @@ public class LY_Lists_ViewController : LY_ViewController {
 		$0.register(LY_List_TableViewCell.self, forCellReuseIdentifier: LY_List_TableViewCell.identifier)
 		$0.dataSource = self
 		$0.delegate = self
+		$0.separatorInset = .zero
 		return $0
 		
 	}(LY_TableView())
@@ -52,7 +53,8 @@ public class LY_Lists_ViewController : LY_ViewController {
 		
 		view.insertSubview(stackView, at: 0)
 		stackView.snp.makeConstraints { make in
-			make.edges.equalTo(view.safeAreaLayoutGuide)
+			make.top.right.left.equalTo(view.safeAreaLayoutGuide)
+			make.bottom.equalToSuperview()
 		}
 		
 		LY_List.listen { [weak self] in

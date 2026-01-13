@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+import UserMessagingPlatform
 
 public class LY_Account_ViewController : LY_ViewController {
 	
@@ -270,25 +271,22 @@ public class LY_Account_ViewController : LY_ViewController {
 		
 		navigationItem.title = String(key: "account.title")
 		
-		let inAppRemoveAds = UserDefaults.get(.inAppRemoveAds) as? Bool ?? false
+		let parameters = UMPRequestParameters()
+		parameters.tagForUnderAgeOfConsent = false
 		
-		let inAppPurchaseButton:LY_Button = .init(String(key: "account.inapp.removeAds")) { button in
+		UMPConsentInformation.sharedInstance.requestConsentInfoUpdate(with: parameters) { [weak self] _ in
 			
-			button?.isLoading = true
-			
-			LY_InAppPurchase.shared.removeAds {
+			UMPConsentForm.load { [weak self] form, _ in
 				
-				button?.isLoading = false
+				self?.navigationItem.leftBarButtonItem = .init(title: String(key: "Infos"), primaryAction: .init(handler: { [weak self] _ in
+					
+					if let self = self {
+						
+						form?.present(from: self)
+					}
+				}))
 			}
 		}
-		inAppPurchaseButton.titleFont = Fonts.Navigation.Button
-		inAppPurchaseButton.style = .transparent
-		inAppPurchaseButton.snp.removeConstraints()
-		inAppPurchaseButton.showTouchEffect = false
-		inAppPurchaseButton.configuration?.contentInsets = .zero
-		
-		navigationItem.leftBarButtonItem = .init(customView: inAppPurchaseButton)
-		navigationItem.leftBarButtonItem?.customView?.isHidden = inAppRemoveAds
 		
 		navigationItem.rightBarButtonItem = .init(title: String(key: "account.signOut.button"), primaryAction: .init(handler: { _ in
 			
@@ -311,7 +309,7 @@ public class LY_Account_ViewController : LY_ViewController {
 		}))
 		
 		placeholderView.contentStackView.insertArrangedSubview(tipInAppPurchaseView, at: 0)
-		tipInAppPurchaseView.isHidden = inAppRemoveAds
+		tipInAppPurchaseView.isHidden = UserDefaults.get(.inAppRemoveAds) as? Bool ?? false
 		
 		placeholderView.contentStackView.insertArrangedSubview(LY_Share_Tip_View(), at: 1)
 		

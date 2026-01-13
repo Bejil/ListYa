@@ -13,9 +13,11 @@ extension UserDefaults {
 		
 		case notifications = "notifications"
 		case listCustomPin = "listCustomPin"
+		case listSuggestions = "listSuggestions"
 		case listInspirationsFavorite = "listInspirationsFavorite"
 		case inAppRemoveAds = "inAppRemoveAds"
 		case shareApp = "shareApp"
+		case welcomeNotification = "welcomeNotification"
 	}
 	
 	public static func set(_ value:Any?, _ key:UserDefaults.Keys) {
@@ -35,6 +37,7 @@ extension UserDefaults {
 		
 		let standardUserDefaults = UserDefaults.standard
 		standardUserDefaults.removeObject(forKey: key.rawValue)
+		standardUserDefaults.synchronize()
 	}
 	
 	public static func reset() {

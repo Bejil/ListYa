@@ -125,172 +125,172 @@ public class LY_Authorizations : NSObject {
 	
 	private func promptAuthorizationAlert(_ authorization:LY_Authorizations.Style, _ completion:((Bool)->Void)?) {
 		
-		if authorization == .micro {
-			
-			AVAudioSession.sharedInstance().requestRecordPermission({ [weak self] status in
-				
-				DispatchQueue.main.async { [weak self] in
-					
-					if !status {
-						
-						self?.promptDeniedAlert(authorization)
-					}
-					
-					completion?(status)
-				}
-			})
-		}
-		else if authorization == .vocal {
-			
-			SFSpeechRecognizer.requestAuthorization { [weak self] status in
-				
-				DispatchQueue.main.async { [weak self] in
-					
-					if status != .authorized {
-						
-						self?.promptDeniedAlert(authorization)
-					}
-					
-					completion?(status == .authorized)
-				}
-			}
-		}
-		else if authorization == .camera {
-			
-			AVCaptureDevice.requestAccess(for: .video) { [weak self] status in
-				
-				DispatchQueue.main.async { [weak self] in
-					
-					if !status {
-						
-						self?.promptDeniedAlert(authorization)
-					}
-					
-					completion?(status)
-				}
-			}
-		}
-		else if authorization == .photoLibrary {
-			
-			PHPhotoLibrary.requestAuthorization(for: .readWrite) { [weak self] status in
-				
-				DispatchQueue.main.async { [weak self] in
-					
-					if status != .authorized {
-						
-						self?.promptDeniedAlert(authorization)
-					}
-					
-					completion?(status == .authorized)
-				}
-			}
-		}
-		else if authorization == .notifications {
-			
-			LY_Notifications.shared.requestAuthorization { [weak self] status in
-				
-				if !status {
-					
-					self?.promptDeniedAlert(authorization)
-				}
-				
-				completion?(status)
-			}
-		}
-		
-//		let alertController:LY_Alert_Controller = .init()
-//		alertController.title = String(key: "authorizations.ask.alert.title")
-//		alertController.add(UIImage(named: "placeholder_ask"))
-//
-//		if authorization == .notifications {
-//
-//			alertController.add(String(key: "authorizations.ask.alert.notifications"))
+//		if authorization == .micro {
+//			
+//			AVAudioSession.sharedInstance().requestRecordPermission({ [weak self] status in
+//				
+//				DispatchQueue.main.async { [weak self] in
+//					
+//					if !status {
+//						
+//						self?.promptDeniedAlert(authorization)
+//					}
+//					
+//					completion?(status)
+//				}
+//			})
 //		}
-//		else {
-//
-//			alertController.add(Bundle.main.object(forInfoDictionaryKey: authorization.rawValue) as? String)
-//		}
-//
-//		alertController.addButton(title: String(key: "authorizations.ask.alert.button")) { [weak self] _ in
-//
-//			alertController.close() { [weak self] in
-//
-//				if authorization == .micro {
-//
-//					AVAudioSession.sharedInstance().requestRecordPermission({ [weak self] status in
-//
-//						DispatchQueue.main.async { [weak self] in
-//
-//							if !status {
-//
-//								self?.promptDeniedAlert(authorization)
-//							}
-//
-//							completion?(status)
-//						}
-//					})
-//				}
-//				else if authorization == .vocal {
-//
-//					SFSpeechRecognizer.requestAuthorization { [weak self] status in
-//
-//						DispatchQueue.main.async { [weak self] in
-//
-//							if status != .authorized {
-//
-//								self?.promptDeniedAlert(authorization)
-//							}
-//
-//							completion?(status == .authorized)
-//						}
+//		else if authorization == .vocal {
+//			
+//			SFSpeechRecognizer.requestAuthorization { [weak self] status in
+//				
+//				DispatchQueue.main.async { [weak self] in
+//					
+//					if status != .authorized {
+//						
+//						self?.promptDeniedAlert(authorization)
 //					}
-//				}
-//				else if authorization == .camera {
-//
-//					AVCaptureDevice.requestAccess(for: .video) { [weak self] status in
-//
-//						DispatchQueue.main.async { [weak self] in
-//
-//							if !status {
-//
-//								self?.promptDeniedAlert(authorization)
-//							}
-//
-//							completion?(status)
-//						}
-//					}
-//				}
-//				else if authorization == .photoLibrary {
-//
-//					PHPhotoLibrary.requestAuthorization(for: .readWrite) { [weak self] status in
-//
-//						DispatchQueue.main.async { [weak self] in
-//
-//							if status != .authorized {
-//
-//								self?.promptDeniedAlert(authorization)
-//							}
-//
-//							completion?(status == .authorized)
-//						}
-//					}
-//				}
-//				else if authorization == .notifications {
-//
-//					LY_Notifications.shared.requestAuthorization { [weak self] status in
-//
-//						if !status {
-//
-//							self?.promptDeniedAlert(authorization)
-//						}
-//
-//						completion?(status)
-//					}
+//					
+//					completion?(status == .authorized)
 //				}
 //			}
 //		}
-//		alertController.backgroundView.isUserInteractionEnabled = false
-//		alertController.present()
+//		else if authorization == .camera {
+//			
+//			AVCaptureDevice.requestAccess(for: .video) { [weak self] status in
+//				
+//				DispatchQueue.main.async { [weak self] in
+//					
+//					if !status {
+//						
+//						self?.promptDeniedAlert(authorization)
+//					}
+//					
+//					completion?(status)
+//				}
+//			}
+//		}
+//		else if authorization == .photoLibrary {
+//			
+//			PHPhotoLibrary.requestAuthorization(for: .readWrite) { [weak self] status in
+//				
+//				DispatchQueue.main.async { [weak self] in
+//					
+//					if status != .authorized {
+//						
+//						self?.promptDeniedAlert(authorization)
+//					}
+//					
+//					completion?(status == .authorized)
+//				}
+//			}
+//		}
+//		else if authorization == .notifications {
+//			
+//			LY_Notifications.shared.requestAuthorization { [weak self] status in
+//				
+//				if !status {
+//					
+//					self?.promptDeniedAlert(authorization)
+//				}
+//				
+//				completion?(status)
+//			}
+//		}
+		
+		let alertController:LY_Alert_Controller = .init()
+		alertController.title = String(key: "authorizations.ask.alert.title")
+		alertController.add(UIImage(named: "placeholder_ask"))
+
+		if authorization == .notifications {
+
+			alertController.add(String(key: "authorizations.ask.alert.notifications"))
+		}
+		else {
+
+			alertController.add(Bundle.main.object(forInfoDictionaryKey: authorization.rawValue) as? String)
+		}
+
+		alertController.addButton(title: String(key: "authorizations.ask.alert.button")) { [weak self] _ in
+
+			alertController.close() { [weak self] in
+
+				if authorization == .micro {
+
+					AVAudioSession.sharedInstance().requestRecordPermission({ [weak self] status in
+
+						DispatchQueue.main.async { [weak self] in
+
+							if !status {
+
+								self?.promptDeniedAlert(authorization)
+							}
+
+							completion?(status)
+						}
+					})
+				}
+				else if authorization == .vocal {
+
+					SFSpeechRecognizer.requestAuthorization { [weak self] status in
+
+						DispatchQueue.main.async { [weak self] in
+
+							if status != .authorized {
+
+								self?.promptDeniedAlert(authorization)
+							}
+
+							completion?(status == .authorized)
+						}
+					}
+				}
+				else if authorization == .camera {
+
+					AVCaptureDevice.requestAccess(for: .video) { [weak self] status in
+
+						DispatchQueue.main.async { [weak self] in
+
+							if !status {
+
+								self?.promptDeniedAlert(authorization)
+							}
+
+							completion?(status)
+						}
+					}
+				}
+				else if authorization == .photoLibrary {
+
+					PHPhotoLibrary.requestAuthorization(for: .readWrite) { [weak self] status in
+
+						DispatchQueue.main.async { [weak self] in
+
+							if status != .authorized {
+
+								self?.promptDeniedAlert(authorization)
+							}
+
+							completion?(status == .authorized)
+						}
+					}
+				}
+				else if authorization == .notifications {
+
+					LY_Notifications.shared.requestAuthorization { [weak self] status in
+
+						if !status {
+
+							self?.promptDeniedAlert(authorization)
+						}
+
+						completion?(status)
+					}
+				}
+			}
+		}
+		alertController.addCancelButton()
+		alertController.present()
 	}
 	
 	private func promptDeniedAlert(_ authorization:LY_Authorizations.Style) {

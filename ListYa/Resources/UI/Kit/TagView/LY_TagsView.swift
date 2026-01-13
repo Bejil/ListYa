@@ -1,69 +1,343 @@
 //
 //  LY_TagsView.swift
-//  ListYa
+//  ChooseYourBoss
 //
-//  Created by VASILIJEVIC Sebastien on 11/12/2019.
-//  Copyright © 2019 FIGARO CLASSIFIEDS. All rights reserved.
+//  Created by BLIN Michael on 04/07/2023.
 //
 
+import Foundation
 import UIKit
-import SnapKit
 
-public class LY_TagsView: UIView {
-    
+public class LY_TagsView : UIView {
+	
+	public class Item : Equatable {
+		
+		public static func == (lhs: LY_TagsView.Item, rhs: LY_TagsView.Item) -> Bool {
+			
+			return lhs.id == rhs.id
+		}
+		
+		public var id:UUID = .init()
+		
+		public var contentInsets:UIEdgeInsets? = .init(UI.Margins/2)
+		public var padding:CGFloat? = 3*UI.Margins/4
+		
+		public var cornerRadius:CGFloat? = UI.Margins/2
+		
+		public var backgroundColor: UIColor? = Colors.Secondary
+		public var selectedBackgroundColor: UIColor? = Colors.Secondary
+		
+		public var borderColor: UIColor?
+		public var selectedBorderColor: UIColor?
+		
+		public var leftView:UIView?
+		
+		public var title: String?
+		public var titleFont: UIFont? = Fonts.Content.Text.Bold.withSize(Fonts.Size-3)
+		public var titleTextColor: UIColor? = .white
+		public var titleSelectedTextColor: UIColor? = .white
+		
+		public var subtitle: String?
+		public var subtitleFont: UIFont? = Fonts.Content.Text.Regular.withSize(Fonts.Size-4)
+		public var subtitleTextColor: UIColor? = .white.withAlphaComponent(0.75)
+		public var subtitleSelectedTextColor: UIColor? = .white.withAlphaComponent(0.75)
+		
+		public var rightView:UIView?
+		
+		public var menu:UIMenu?
+		public var customData:Any?
+		public var handler:((LY_TagsView?,Item?,Bool?)->Void)?
+	}
+	
+	private class Layout: UICollectionViewFlowLayout {
+		
+		private class Row {
+			
+			var attributes = [UICollectionViewLayoutAttributes]()
+			var spacing: CGFloat = 0
+			var rowWidth: CGFloat {
+				
+				return attributes.reduce(0, { result, attribute -> CGFloat in
+					
+					return result + attribute.frame.width
+				}) + CGFloat(attributes.count - 1) * spacing
+			}
+			
+			init(spacing: CGFloat) {
+				
+				self.spacing = spacing
+			}
+			
+			func add(attribute: UICollectionViewLayoutAttributes) {
+				
+				attributes.append(attribute)
+			}
+			
+			func centerLayout(collectionViewWidth: CGFloat) {
+				
+				let padding = (collectionViewWidth - rowWidth) / 2
+				var offset = padding
+				
+				for attribute in attributes {
+					
+					attribute.frame.origin.x = offset
+					offset += attribute.frame.width + spacing
+				}
+			}
+		}
+		
+		public var isCentered:Bool = false
+		
+		override init() {
+			
+			super.init()
+			
+			sectionInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
+			minimumLineSpacing = UI.Margins/2
+			minimumInteritemSpacing = UI.Margins/2
+			scrollDirection = .vertical
+			estimatedItemSize = UICollectionViewFlowLayout.automaticSize
+		}
+		
+		required init?(coder: NSCoder) {
+			
+			fatalError("init(coder:) has not been implemented")
+		}
+		
+		public override func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
+			
+			if isCentered {
+				
+				guard let attributes = super.layoutAttributesForElements(in: rect) else {
+					
+					return nil
+				}
+				
+				var rows = [Row]()
+				var currentRowY: CGFloat = -1
+				
+				for attribute in attributes {
+					
+					if currentRowY != attribute.frame.midY {
+						
+						currentRowY = attribute.frame.midY
+						rows.append(Row(spacing: 10))
+					}
+					
+					rows.last?.add(attribute: attribute)
+				}
+				
+				rows.forEach { $0.centerLayout(collectionViewWidth: collectionView?.frame.width ?? 0) }
+				
+				return rows.flatMap { $0.attributes }
+			}
+			else{
+				
+				var newAttributesArray = [UICollectionViewLayoutAttributes]()
+				let superAttributesArray = super.layoutAttributesForElements(in: rect)!
+				
+				for (index, attributes) in superAttributesArray.enumerated() {
+					
+					if index == 0 || superAttributesArray[index - 1].frame.origin.y != attributes.frame.origin.y {
+						
+						attributes.frame.origin.x = sectionInset.left
+					}
+					else {
+						
+						let previousAttributes = superAttributesArray[index - 1]
+						let previousFrameRight = previousAttributes.frame.origin.x + previousAttributes.frame.width
+						attributes.frame.origin.x = previousFrameRight + minimumInteritemSpacing
+					}
+					
+					newAttributesArray.append(attributes)
+				}
+				
+				return newAttributesArray
+			}
+		}
+	}
+	
+	private class Cell: LY_CollectionViewCell {
+		
+		public override class var identifier: String {
+			
+			return "tagsViewCollectionViewCellIdentifier"
+		}
+		public var item:Item? {
+			
+			didSet {
+				
+				contentStackView.layoutMargins = item?.contentInsets ?? .zero
+				contentStackView.spacing = item?.padding ?? 3*UI.Margins/4
+				
+				contentView.layer.cornerRadius = item?.cornerRadius ?? 0.0
+				
+				contentView.backgroundColor = item?.backgroundColor
+				contentView.layer.borderColor = item?.backgroundColor?.cgColor
+				
+				leftView.isHidden = item?.leftView == nil
+				if let itemLeftView = item?.leftView {
+					
+					leftView.addSubview(itemLeftView)
+					itemLeftView.snp.makeConstraints { make in
+						make.edges.equalToSuperview()
+					}
+				}
+				else {
+					
+					leftView.subviews.forEach({ $0.removeFromSuperview() })
+				}
+				
+				titleLabel.isHidden = item?.title == nil
+				titleLabel.text = item?.title
+				titleLabel.font = item?.titleFont
+				titleLabel.textColor = item?.titleTextColor
+				
+				subtitleLabel.isHidden = item?.subtitle == nil
+				subtitleLabel.text = item?.subtitle
+				subtitleLabel.font = item?.subtitleFont
+				subtitleLabel.textColor = item?.subtitleTextColor
+				
+				textStackView.isHidden = textStackView.arrangedSubviews.allSatisfy({ $0.isHidden })
+				
+				rightView.isHidden = item?.rightView == nil
+				if let itemRightView = item?.rightView {
+					
+					rightView.addSubview(itemRightView)
+					itemRightView.snp.makeConstraints { make in
+						make.edges.equalToSuperview()
+					}
+				}
+				else {
+					
+					rightView.subviews.forEach({ $0.removeFromSuperview() })
+				}
+				
+				menuButton.isHidden = item?.menu == nil
+				menuButton.menu = item?.menu
+				
+				if menuButton.isHidden {
+					
+					menuButton.snp.removeConstraints()
+				}
+				else {
+					
+					menuButton.snp.makeConstraints { make in
+						make.edges.equalToSuperview()
+					}
+				}
+			}
+		}
+		private lazy var leftView:UIView = .init()
+		private lazy var titleLabel:LY_Label = .init()
+		private lazy var subtitleLabel:LY_Label = .init()
+		private lazy var rightView:UIView = .init()
+		private lazy var menuButton:UIButton = {
+			
+			$0.showsMenuAsPrimaryAction = true
+			return $0
+			
+		}(UIButton())
+		private lazy var textStackView:UIStackView = {
+			
+			$0.axis = .vertical
+			return $0
+			
+		}(UIStackView(arrangedSubviews: [titleLabel,subtitleLabel]))
+		private lazy var contentStackView:UIStackView = {
+			
+			$0.axis = .horizontal
+			$0.alignment = .center
+			$0.isLayoutMarginsRelativeArrangement = true
+			return $0
+			
+		}(UIStackView(arrangedSubviews: [leftView,textStackView,rightView]))
+		public var maxWidth: CGFloat? = nil {
+			
+			didSet {
+				
+				if let maxWidth = maxWidth {
+					
+					contentView.snp.updateConstraints { (make) in
+						make.width.lessThanOrEqualTo(maxWidth)
+					}
+				}
+			}
+		}
+		
+		public override init(frame: CGRect) {
+			
+			super.init(frame: frame)
+			
+			contentView.addSubview(contentStackView)
+			contentStackView.snp.makeConstraints { make in
+				make.edges.equalToSuperview()
+			}
+			
+			contentView.addSubview(menuButton)
+		}
+		
+		required init?(coder: NSCoder) {
+			
+			fatalError("init(coder:) has not been implemented")
+		}
+		
+		public override func prepareForReuse() {
+			
+			super.prepareForReuse()
+			
+			item = nil
+		}
+		
+		override var isSelected: Bool {
+			
+			didSet {
+				
+				contentView.backgroundColor = !isSelected ? item?.backgroundColor : item?.selectedBackgroundColor
+				contentView.layer.borderColor = (!isSelected ? item?.backgroundColor : item?.selectedBorderColor)?.cgColor
+				
+				titleLabel.textColor = !isSelected ? item?.titleTextColor : item?.titleSelectedTextColor
+				subtitleLabel.textColor = !isSelected ? item?.subtitleTextColor : item?.subtitleSelectedTextColor
+			}
+		}
+	}
+	
+	public var items:[Item] = .init() {
+		
+		didSet {
+			
+			collectionView.reloadData()
+		}
+	}
+	public var isEmpty:Bool {
+		
+		return items.isEmpty
+	}
 	public var isCentered:Bool = false {
 		
 		didSet {
 			
 			collectionViewLayout.isCentered = isCentered
-			reload()
-			collectionView.layoutIfNeeded()
+			collectionView.reloadData()
 		}
 	}
-	public var tagCornerRadius:CGFloat? = UI.CornerRadius/2
-	public var tagFont: UIFont? = UIFont(name: Fonts.Content.Text.Bold.fontName, size: Fonts.Content.Text.Bold.pointSize-3)
-	public var tagTextColor: UIColor? = .white
-	public var tagSelectedTextColor: UIColor? = .white
-	public var tagImage: UIImage?
-	public var tagImageColor: UIColor? = .white
-	public var tagSelectedImage: UIImage?
-	public var tagSelectedImageColor: UIColor? = .white
-	public var tagBackgroundColor: UIColor? = Colors.Primary
-	public var tagSelectedBackgroundColor: UIColor? = Colors.Primary
-	public var tagBorderColor: UIColor? = .clear
-	public var tagSelectedBorderColor: UIColor? = .clear
-	public var tagCustomView:UIView?
-	public var tagEdgeInsets:UIEdgeInsets? = .init(top: UI.Margins/3, left: UI.Margins/2, bottom: UI.Margins/3, right: UI.Margins/2)
-	public var tags:[[LY_Tag]] = .init()
-	public var isEmpty:Bool {
+	private lazy var collectionViewLayout:Layout = {
 		
-		var state:Bool = true
-		tags.forEach({ if !$0.isEmpty { state = false } })
-		return state
-	}
-	public var hasChecked:Bool {
+		$0.isCentered = false
+		return $0
 		
-		var state:Bool = false
-		tags.forEach({ $0.forEach({ if $0.isChecked ?? false { state = true } }) })
-		return state
-	}
-	private var sections:[String?] = .init()
-	private lazy var collectionViewLayout:LY_TagCollectionViewFlowLayout = {
-		
-		let collectionViewLayout:LY_TagCollectionViewFlowLayout = .init()
-		collectionViewLayout.isCentered = isCentered
-		return collectionViewLayout
-	}()
+	}(Layout())
 	private lazy var collectionView:UICollectionView = {
 		
-		let collectionView:UICollectionView = .init(frame: .zero, collectionViewLayout: collectionViewLayout)
-		collectionView.backgroundColor = .clear
-		collectionView.delegate = self
-		collectionView.dataSource = self
-		collectionView.register(LY_TagCollectionViewCell.self, forCellWithReuseIdentifier: LY_TagCollectionViewCell.identifier)
-		collectionView.register(LY_Tags_CollectionReusableView.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: LY_Tags_CollectionReusableView.identifier)
-		return collectionView
-	}()
+		$0.backgroundColor = .clear
+		$0.isScrollEnabled = false
+		$0.allowsMultipleSelection = true
+		$0.register(Cell.self, forCellWithReuseIdentifier: Cell.identifier)
+		$0.delegate = self
+		$0.dataSource = self
+		return $0
+		
+	}(UICollectionView(frame: .zero, collectionViewLayout: collectionViewLayout))
 	private var collectionViewContentSizeObserver:NSKeyValueObservation?
 	
 	deinit {
@@ -71,14 +345,12 @@ public class LY_TagsView: UIView {
 		collectionViewContentSizeObserver?.invalidate()
 		collectionViewContentSizeObserver = nil
 	}
-    
-    convenience public init() {
+	
+	public override init(frame: CGRect) {
 		
-        self.init(frame: .zero)
+		super.init(frame: frame)
 		
-		backgroundColor = .clear
-        addSubview(collectionView)
-		
+		addSubview(collectionView)
 		collectionView.snp.makeConstraints { (make) in
 			make.edges.equalToSuperview()
 			make.height.equalTo(0)
@@ -91,162 +363,62 @@ public class LY_TagsView: UIView {
 				make.height.equalTo(view.contentSize.height)
 			})
 		}
-		
-		reload()
-    }
-    
-    override public init(frame: CGRect) {
-		
-        super.init(frame: frame)
-    }
+	}
 	
 	required init?(coder: NSCoder) {
 		
 		fatalError("init(coder:) has not been implemented")
 	}
 	
-	public func setSection(title:String?, atIndex index:Int = 0) {
-
-		while index > sections.count - 1 {
-			
-			sections.append(nil)
-		}
-		
-		sections[index] = title
-		
-		collectionViewLayout.sectionInset = UIEdgeInsets(top: sections.isEmpty ? 0 : UI.Margins, left: 0, bottom: sections.isEmpty ? 0 : UI.Margins, right: 0)
-	}
-	
-	public func add(_ tag:LY_Tag, inSection section:Int = 0) {
-		
-		while section > tags.count - 1 {
-			
-			tags.append(.init())
-		}
-		
-		tag.cornerRadius = tag.cornerRadius ?? tagCornerRadius
-		tag.font = tag.font ?? tagFont
-		tag.textColor = tag.textColor ?? tagTextColor
-		tag.selectedTextColor = tag.selectedTextColor ?? tagSelectedTextColor
-		tag.image = tag.image ?? tagImage
-		tag.imageColor = tag.imageColor ?? tagImageColor
-		tag.selectedImage = tag.selectedImage ?? tagSelectedImage
-		tag.selectedImageColor = tag.selectedImageColor ?? tagSelectedImageColor
-		tag.backgroundColor = tag.backgroundColor ?? tagBackgroundColor
-		tag.selectedBackgroundColor = tag.selectedBackgroundColor ?? tagSelectedBackgroundColor
-		tag.borderColor = tag.borderColor ?? tagBorderColor
-		tag.selectedBorderColor = tag.selectedBorderColor ?? tagSelectedBorderColor
-		tag.customView = tag.customView ?? tagCustomView
-		tag.edgeInsets = tag.edgeInsets ?? tagEdgeInsets
-        tags[section].append(tag)
-		
-		reload()
-    }
-	
-	public func add(_ text:String, inSection section:Int = 0) {
-		
-		let tag:LY_Tag = .init()
-		tag.text = text
-		add(tag, inSection: section)
-	}
-	
-	public func delete(_ tag:LY_Tag) {
-		
-		var section = tags
-		for i in 0..<section.count {
-			
-			section[i].removeAll(where: { $0.text == tag.text })
-		}
-		section.removeAll(where: { $0.isEmpty })
-		tags = section
-		
-		reload()
-	}
-	
 	public func reset() {
 		
-		tags.removeAll()
-		reload()
-    }
-	
-	public func reload() {
-		
-		isHidden = tags.reduce([], +).isEmpty
-		
-		collectionView.reloadData()
+		items.removeAll()
 	}
 	
-	public func scroll(to indexPath:IndexPath) {
+	public func add(_ item:Item) {
 		
-		collectionView.scrollToItem(at: indexPath, at: .centeredVertically, animated: true)
+		items.append(item)
+	}
+	
+	public func add(_ string:String) {
+		
+		let item:LY_TagsView.Item = .init()
+		item.title = string
+		add(item)
+	}
+	
+	public func delete(_ item:Item?) {
+		
+		items.removeAll(where: { $0 == item })
 	}
 }
 
-extension LY_TagsView: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
-	
-	public func numberOfSections(in collectionView: UICollectionView) -> Int {
-		
-		return tags.count
-	}
-	
-	public func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
-
-		let reusableView = collectionView.dequeueReusableSupplementaryView(ofKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: LY_Tags_CollectionReusableView.identifier, for: indexPath) as! LY_Tags_CollectionReusableView
-		reusableView.title = nil
-		
-		if indexPath.section < sections.count {
-			
-			reusableView.title = sections[indexPath.section]
-		}
-		
-		return reusableView
-	}
-
-	public func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
-
-		if !tags[section].isEmpty {
-			
-			let headerView = LY_Tags_CollectionReusableView()
-			headerView.title = nil
-
-			if section < sections.count {
-
-				headerView.title = sections[section]
-			}
-
-			headerView.snp.makeConstraints { (make) in
-				make.width.equalTo(collectionView.frame.width)
-			}
-			let size = headerView.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-			return size
-		}
-		
-		return .zero
-	}
+extension LY_TagsView : UICollectionViewDelegate, UICollectionViewDataSource {
 	
 	public func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
 		
-        return tags[section].count
-    }
-    
+		return items.count
+	}
+	
 	public func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        
-        let cell:LY_TagCollectionViewCell = collectionView.dequeueReusableCell(withReuseIdentifier: LY_TagCollectionViewCell.identifier, for: indexPath) as! LY_TagCollectionViewCell
+		
+		let cell:Cell = collectionView.dequeueReusableCell(withReuseIdentifier: Cell.identifier, for: indexPath) as! Cell
+		cell.item = items[indexPath.row]
 		cell.maxWidth = collectionView.frame.size.width
-		cell._tag = tags[indexPath.section][indexPath.item]
-		cell.isChecked = tags[indexPath.section][indexPath.item].isChecked ?? false
 		return cell
-    }
+	}
 	
 	public func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
 		
-		collectionView.deselectItem(at: indexPath, animated: true)
+		let state = true
+		collectionView.cellForItem(at: indexPath)?.isSelected = state
+		items[indexPath.row].handler?(self,items[indexPath.row],state)
+	}
+	
+	public func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {
 		
-		if let cell = collectionView.cellForItem(at: indexPath) as? LY_TagCollectionViewCell {
-			
-			cell.isChecked = !cell.isChecked
-			tags[indexPath.section][indexPath.item].isChecked = cell.isChecked
-			tags[indexPath.section][indexPath.item].actionHandler?(tags[indexPath.section][indexPath.item])
-		}
+		let state = false
+		collectionView.cellForItem(at: indexPath)?.isSelected = state
+		items[indexPath.row].handler?(self,items[indexPath.row],state)
 	}
 }

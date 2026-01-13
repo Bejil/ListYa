@@ -51,7 +51,26 @@ public class LY_Lists_Custom_ViewController: LY_Lists_ViewController {
 				tableView.headerView = tipPinView
 			}
 			
-			navigationItem.rightBarButtonItems = [searchBarButtonItem, state ? editButtonItem : nil].compactMap({ $0 })
+			navigationItem.rightBarButtonItems = [searchBarButtonItem, state ? editButtonItem : nil, .init(title: String(key: "lists.custom.sort.button"), menu: UIMenu(title: String(key: "lists.inspirations.sort.title"), children: [
+				
+				UIAction(title: String(key: "lists.custom.sort.creationDate"), image: UIImage(systemName: "calendar.badge.plus"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.creationDate > $1.creationDate })
+				}),
+				UIAction(title: String(key: "lists.custom.sort.modificationDate"), image: UIImage(systemName: "calendar.badge.clock"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.modificationDate > $1.modificationDate })
+				}),
+				UIAction(title: String(key: "lists.custom.sort.name"), image: UIImage(systemName: "textformat"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.name ?? "" < $1.name ?? "" })
+				}),
+				UIAction(title: String(key: "lists.custom.sort.consumables"), image: UIImage(systemName: "list.bullet"), handler: { [weak self] _ in
+					
+					self?.lists = self?.lists?.sorted(by: { $0.consumables.count > $1.consumables.count })
+				})
+				
+			]))].compactMap({ $0 })
 		}
 	}
 	private lazy var tipPinView:LY_List_Custom_Pin_Tip_View = .init()
@@ -94,17 +113,20 @@ public class LY_Lists_Custom_ViewController: LY_Lists_ViewController {
 			self?.create()
 		}
 		
+		let buttonsView:UIView = .init()
+		buttonsView.backgroundColor = Colors.Background.View
+		buttonsView.addLine(position: .top)
+		stackView.addArrangedSubview(buttonsView)
+		
 		let button:LY_Button = .init(String(key: "lists.create.button")) { [weak self] _ in
 			
 			self?.create()
 		}
-		
-		let buttonView:UIView = .init()
-		buttonView.addSubview(button)
+		buttonsView.addSubview(button)
 		button.snp.makeConstraints { make in
-			make.edges.equalToSuperview().inset(UI.Margins)
+			make.top.left.right.equalToSuperview().inset(UI.Margins)
+			make.bottom.equalTo(buttonsView.safeAreaLayoutGuide).inset(UI.Margins)
 		}
-		stackView.addArrangedSubview(buttonView)
 		
 		if let bannerView = bannerView {
 			
@@ -251,7 +273,7 @@ public class LY_Lists_Custom_ViewController: LY_Lists_ViewController {
 						viewController.list = list
 						self?.navigationController?.pushViewController(viewController, animated: true)
 						
-						LY_Authorizations.shared.askIfNeeded(.notifications, nil)
+						LY_Notifications.shared.check()
 					}
 				}
 			}
@@ -390,6 +412,12 @@ extension LY_Lists_Custom_ViewController {
 			let cell = tableView.cellForRow(at: indexPath) as? LY_List_Custom_TableViewCell
 			return cell?.menu
 		}
+	}
+	
+	public func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+		
+		let cell = tableView.cellForRow(at: indexPath) as? LY_List_Custom_TableViewCell
+		return cell?.leadingSwipeActionsConfiguration
 	}
 	
 	public func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {

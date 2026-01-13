@@ -13,8 +13,9 @@ public class LY_Notifications : NSObject {
 	
 	public enum Identifiers:String {
 		
-		case ListLastConsultation = "notificationsListLastConsultation"
 		case WalkingDead = "notificationsWalkingDead"
+		case Welcome = "notificationsWelcome"
+		case Menu = "notificationsMenu"
 	}
 	
 	static let shared:LY_Notifications = .init()
@@ -95,7 +96,8 @@ public class LY_Notifications : NSObject {
 	
 	public func schedule(_ request:UNNotificationRequest) {
 		
-		cancel(request.identifier)
+		cancel([request.identifier])
+		
 		notificationCenter.add(request) { error in
 			
 			if let error = error {
@@ -105,16 +107,30 @@ public class LY_Notifications : NSObject {
 		}
 	}
 	
-	public func cancelAll() {
+	public func cancel(_ identifiers:[String]?) {
 		
-		notificationCenter.removeAllPendingNotificationRequests()
+		if let identifiers = identifiers {
+			
+			notificationCenter.removePendingNotificationRequests(withIdentifiers: identifiers)
+		}
 	}
 	
-	public func cancel(_ identifier:String?) {
+	public func scheduleWelcome() {
 		
-		if let identifier = identifier {
+		if !(UserDefaults.get(.welcomeNotification) as? Bool ?? false) {
 			
-			notificationCenter.removePendingNotificationRequests(withIdentifiers: [identifier])
+			UserDefaults.set(true, .welcomeNotification)
+			
+			let content:UNMutableNotificationContent = .init()
+			content.title = String(key: "notifications.welcome.title")
+			content.body = String(key: "notifications.welcome.content")
+			content.sound = UNNotificationSound.default
+			content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+			
+			let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
+			
+			let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.Welcome.rawValue, content: content, trigger: trigger)
+			schedule(request)
 		}
 	}
 	
@@ -132,18 +148,42 @@ public class LY_Notifications : NSObject {
 		schedule(request)
 	}
 	
-	public func scheduleWelcome() {
+	public func cancelMenu(_ list:LY_List?) {
 		
-		let content:UNMutableNotificationContent = .init()
-		content.title = String(key: "notifications.welcome.title")
-		content.body = String(key: "notifications.welcome.content")
-		content.sound = UNNotificationSound.default
-		content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+		cancel([[LY_Notifications.Identifiers.Menu.rawValue,list?.id].compactMap({ $0 }).joined(separator: "_")])
+	}
+	
+	public func scheduleMenu(_ list:LY_List?, _ dates:LY_List.ScheduleDate) {
 		
-		let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: Date().timeIntervalSinceNow + (15*60), repeats: false)
-		
-		let request:UNNotificationRequest = .init(identifier: LY_Notifications.Identifiers.WalkingDead.rawValue, content: content, trigger: trigger)
-		schedule(request)
+		if let list = list, let date = dates.start {
+			
+			var initialDate = Date(timeIntervalSinceNow: date.timeIntervalSinceNow - (15*60))
+			
+			while true {
+				
+				if initialDate > Date() && list.isDateMatchingSchedule(initialDate) != nil {
+					
+					break
+				}
+				
+				initialDate = Calendar.current.date(byAdding: .day, value: 1, to: initialDate) ?? Date()
+			}
+			
+			if initialDate > Date() {
+				
+				let content:UNMutableNotificationContent = .init()
+				content.title = list.fullName
+				content.body = String(key: "notifications.menu.content")
+				content.sound = UNNotificationSound.default
+				content.categoryIdentifier = UNNotificationCategory.Category.Lists.rawValue
+				content.userInfo = ["id":list.id].compactMapValues({ $0 })
+				
+				let trigger:UNTimeIntervalNotificationTrigger = .init(timeInterval: initialDate.timeIntervalSinceNow, repeats: false)
+				
+				let request:UNNotificationRequest = .init(identifier: [LY_Notifications.Identifiers.Menu.rawValue,list.id].compactMap({ $0 }).joined(separator: "_"), content: content, trigger: trigger)
+				schedule(request)
+			}
+		}
 	}
 }
 

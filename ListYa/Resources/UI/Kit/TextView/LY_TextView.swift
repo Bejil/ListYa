@@ -179,7 +179,7 @@ public class LY_TextView: UITextView {
 		addSubview(infosStackView)
 		
 		snp.makeConstraints { make in
-			make.height.equalTo(15*UI.Margins)
+			make.height.greaterThanOrEqualTo(15*UI.Margins)
 		}
 		
 		infosStackView.snp.makeConstraints { make in
@@ -251,6 +251,11 @@ extension LY_TextView : UITextViewDelegate {
 	public func textViewDidBeginEditing(_ textView: UITextView) {
 		
 		didBeginEditing?(self)
+		
+		snp.remakeConstraints { make in
+			
+			make.height.equalTo(CGFloat.maximum(15*UI.Margins, contentSize.height))
+		}
 	}
 	
 	public func textViewDidEndEditing(_ textView: UITextView) {
@@ -263,6 +268,11 @@ extension LY_TextView : UITextViewDelegate {
 		updateCount()
 		
 		didChangeEditing?(self)
+		
+		snp.remakeConstraints { make in
+			
+			make.height.equalTo(CGFloat.maximum(15*UI.Margins, contentSize.height))
+		}
 	}
 	
 	public func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {

@@ -70,6 +70,25 @@ extension LY_User {
 	
 	public func update(_ completion:((Error?)->Void)?) {
 		
+		var uniqueObjects = [String: LY_List.Consumable]()
+		
+		consumables.forEach({
+			
+			if let name = $0.name {
+				
+				if uniqueObjects[name] != nil {
+					
+					uniqueObjects[name]?.usageCount = (uniqueObjects[name]?.usageCount ?? 0) + ($0.usageCount ?? 0)
+					
+				} else {
+					
+					uniqueObjects[name] = $0
+				}
+			}
+		})
+		
+		consumables = Array(uniqueObjects.values)
+		
 		let docRef = Firestore.firestore().collection("users").document(id ?? "")
 		try?docRef.setData(from: self) { error in
 			

@@ -13,6 +13,7 @@
 "notifications.walkingDead.content" = "Ça fait longtemps qu'on ne vous a pas vu !";
 "notifications.welcome.title" = "Bienvenue 👋";
 "notifications.welcome.content" = "Créez, gérez et partagez vos listes !";
+"notifications.menu.content" = "N'oubliez pas votre liste 🗓️";
 
 //MARK: - Authorizations
 "authorizations.ask.alert.button" = "Je comprends";
@@ -44,14 +45,14 @@
 
 //MARK: - TabBar
 "tabBar.lists" = "Listes";
+"tabBar.menu" = "Menu";
 "tabBar.inspirations" = "Inspirations";
-"tabBar.consumables" = "Éléments";
 "tabBar.account" = "Compte";
 
 //MARK: - Shortcuts
 "shortcuts.lists" = "Listes";
+"shortcuts.menu" = "Menu";
 "shortcuts.inspirations" = "Inspirations";
-"shortcuts.consumables" = "Éléments";
 "shortcuts.account" = "Compte";
 
 //MARK: - Onboarding
@@ -82,7 +83,6 @@
 "account.title" = "Votre compte";
 "account.placeholder.title" = "Votre compte";
 "account.placeholder.label" = "Vous pouvez modifier les informations de votre compte";
-"account.inapp.removeAds" = "Supprimer les pubs";
 "account.signOut.button" = "Déconnexion";
 "account.signOut.alert.success" = "Déconnecté";
 "account.email.placeholder" = "Email";
@@ -127,13 +127,20 @@
 "lists.placeholder.label" = "Vous n'avez aucune liste pour le moment. Lancez-vous en créant votre première liste dès maintenant !";
 "lists.create.button" = "Créer une nouvelle liste";
 "lists.order.error" = "Une erreur s'est produite pendant la réorganisation de vos listes";
-"lists.title.suggestions" = "Nos recommandations";
+"lists.title.suggestions" = "Recommandations";
 "lists.title.unchecked" = "En cours";
 "lists.title.checked" = "Complètes";
+"lists.custom.sort.button" = "Trier";
+"lists.custom.sort.creationDate" = "Date de création";
+"lists.custom.sort.modificationDate" = "Date de modification";
+"lists.custom.sort.name" = "Nom";
+"lists.custom.sort.consumables" = "Nombre d'éléments";
 "lists.custom.tip.pin.title" = "Listes épinglées";
 "lists.custom.tip.pin.content" = "Épinglez vos listes favorites ou celles que vous utilisez le plus pour toujours pouvoir y avoir accès rapidement";
-"lists.custom.tip.suggestions.title" = "Nos recommandations";
-"lists.custom.tip.suggestions.content" = "Découvrez une liste de recommandations sur mesure basée sur vos éléments les plus utilisés ces derniers temps";
+"lists.custom.tip.suggestions.title" = "Recommandations";
+"lists.custom.tip.suggestions.content" = "Explorez une liste complète d'éléments spécialement conçue en fonction de votre fréquence d'utilisation habituelle";
+"lists.suggestions.tip.title" = "Recommandations";
+"lists.suggestions.tip.content" = "Cette liste est composée des éléments que vous avez ajouté le plus souvent. Cela peut être un bon point de départ pour créer une nouvelle liste";
 "lists.inspirations.favorites.action" = "Favoris";
 "lists.inspirations.favorites.title" = "Favoris";
 "lists.inspirations.tip.favorite.title" = "Inspirations favorites";
@@ -146,15 +153,23 @@
 "lists.inspirations.sort.button" = "Trier";
 "lists.inspirations.sort.title" = "Trier par";
 "lists.inspirations.sort.creationDate" = "Date de création";
+"lists.inspirations.sort.name" = "Nom";
 "lists.inspirations.sort.style" = "Type";
 "lists.inspirations.sort.diet" = "Régime";
 "lists.inspirations.sort.votes" = "Votes";
 "lists.inspirations.sort.favorites" = "Favoris";
 
 //MARK: - List
+"list.idea.alert.title" = "Suggestion";
+"list.idea.alert.content" = "Avec quelques éléments de plus vous pourriez réaliser";
+"list.idea.alert.button.add" = "Ajouter les éléments manquants";
+"list.idea.alert.button.see" = "Voir la liste";
+"list.persons.unknown" = "n/c";
+"list.persons.label" = "personnes";
 "list.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "list.description.placeholder.button" = "Écrire une description";
-"list.description.picture.button" = "Ajouter une photo";
+"list.description.picture.button" = "Image";
+"list.description.elements.button" = "Éléments";
 "list.description.picture.alert.title" = "Photo";
 "list.description.picture.alert.content" = "Ajoutez une photo à cette liste pour l'illustrer ou en montrer le résultat";
 "list.description.picture.alert.library" = "Bibliothèque";
@@ -163,6 +178,7 @@
 "list.edit.selectAll.button" = "Tout";
 "list.edit.selectNone.button" = "Aucun";
 "list.placeholder.label" = "Votre liste est vide pour le moment. Lancez-vous en ajoutant votre premier élément dès maintenant !";
+"list.placeholder.label.locked" = "Votre liste est vide pour le moment";
 "list.placeholder.add.button" = "Ajouter un élément";
 "list.placeholder.speech.button" = "Reconnaissance vocale";
 "list.placeholder.ocr.button" = "Reconnaissance de texte";
@@ -174,7 +190,6 @@
 "list.unchecked.label.single" = "élément restant";
 "list.unchecked.label.multiple" = "éléments restants";
 "list.suggestions.emoji" = "👍";
-"list.suggestions.name" = "Souvent ajoutés";
 "list.lock.action" = "Verrouiller";
 "list.unlock.action" = "Déverrouiller";
 "list.lock.succes.alert" = "Verrouillé";
@@ -183,7 +198,6 @@
 "list.reminder.action" = "Rappel";
 "list.reminder.action.on" = "Rappel (activé)";
 "list.reminder.notification.content" = "N'oubliez pas de compléter votre liste !";
-"list.lastConsultation.notification.content" = "Votre liste n'est pas complète !";
 "list.edit.button" = "Modifier";
 "list.delete.button" = "Supprimer";
 "list.delete.action" = "Supprimer";
@@ -202,9 +216,7 @@
 "list.publish.alert.button" = "Publier";
 "list.publish.alert.success" = "Publiée";
 "list.share.action" = "Partager";
-"list.edit.action" = "Modifier";
-"list.quantity.action.on" = "Afficher les quantités";
-"list.quantity.action.off" = "Masquer les quantités";
+"list.rename.action" = "Renommer";
 "list.creationDate.default" = "Créée le";
 "list.creationDate.ago" = "Créée il y a";
 "list.creationDate.hour" = " heure";
@@ -230,8 +242,8 @@
 "list.alert.create.textField.placeholder" = "Nom de la liste";
 "list.alert.create.button" = "Valider";
 "list.alert.create.success.alert" = "Créée";
-"list.alert.edit.title" = "Modifier";
-"list.alert.edit.success.alert" = "Modifié";
+"list.alert.edit.title" = "Renommer";
+"list.alert.edit.success.alert" = "Renommé";
 "list.alert.delete.label" = "Souhaitez-vous supprimer cette liste ?\nAttention, cette opération est définitive.";
 "list.alert.delete.button" = "Supprimer";
 "list.alert.delete.success.alert" = "Supprimé";
@@ -262,6 +274,8 @@
 "list.import.error.content" = "Une erreur est survenue pendant la récupération de la liste. Cette liste a déjà été ajoutée ou vous essayez peut-être de vous partager une de votre liste...";
 "list.import.alert.content" = "La nouvelle liste a été importée avec succès";
 "list.share.delete.alert" = "Vous avez été retiré de cette liste par son propriétaire";
+"list.programmed.title" = "Prochaine échéance";
+"list.settings.rename" = "Renommer";
 "list.settings.edit" = "Modifier";
 "list.settings.lock.on" = "Verouiller";
 "list.settings.lock.on.success" = "Verouillé";
@@ -277,8 +291,11 @@
 "consumables.delete.error" = "Une erreur s'est produite pendant la suppression";
 
 //MARK: - Consumable
-"consumable.alert.copy.title" = "Ajouter à...";
-"consumable.alert.copy.content" = "Sélectionnez la liste à laquelle vous voulez ajouter ces éléments";
+"consumable.alert.copy.title" = "Copier dans...";
+"consumable.alert.copy.content" = "Sélectionnez la liste dans laquelle vous voulez copier ces éléments";
+"consumable.alert.move.title" = "Déplacer dans...";
+"consumable.alert.move.content" = "Sélectionnez la liste dans laquelle vous voulez déplacer ces éléments";
+"consumable.alert.move.success.alert" = "Déplacé";
 "consumable.alert.delete.label" = "Souhaitez-vous supprimer ce ou ces éléments ?\nAttention, cette opération est définitive.";
 "consumable.alert.delete.button" = "Supprimer";
 "consumable.alert.delete.success.alert" = "Supprimé";
@@ -288,6 +305,9 @@
 "consumable.delete.action" = "Supprimer";
 "consumable.rename.action" = "Renommer";
 "consumable.copy.action" = "Copier";
+"consumable.move.action" = "Déplacer";
+"consumable.usageCount.0" = "Utilisé";
+"consumable.usageCount.1" = "fois";
 "consumable.alert.add.title" = "Ajouter";
 "consumable.alert.add.label" = "Créez ou ajoutez un élément parmi la liste de vos éléments les plus utilisés";
 "consumable.alert.add.textField.placeholder" = "Rechercher ou créer un élément";
@@ -328,9 +348,17 @@
 
 //MARK: - Inspirations
 "inspirations.title" = "Inspirations";
+"inspirations.favorites" = "Favoris";
 "inspirations.description.placeholder" = "Comment décririez-vous cette liste ? Une recette peut être ?";
 "inspirations.copy.button" = "Copier";
 "inspirations.add.button" = "Ajouter à...";
+
+"suggestions.export" = "Exporter";
+"suggestions.sort" = "Trier";
+"suggestions.sort.usageCount" = "Récurrence d'usage";
+"suggestions.sort.modificationDate" = "Dernière utilisation";
+"suggestions.sort.alphabetical" = "Ordre alphabétique";
+
 "list.tag.style.name.starter" = "Entrée";
 "list.tag.style.name.dish" = "Plat";
 "list.tag.style.name.dessert" = "Dessert";
@@ -364,3 +392,35 @@
 "share.tip.title" = "Partager l'application";
 "share.tip.content" = "Partagez l'application avec vos proches et créez des listes ensemble !";
 "share.tip.button" = "Partager";
+
+//MARK: - Menu
+"menu.title" = "Menu";
+"menu.settings.program.delete" = "Déprogrammer";
+"menu.settings.program.update" = "Modifier";
+"menu.placeholder.title" = "Gérez vos menus";
+"menu.placeholder.content" = "Planifiez votre semaine avec des listes organisées ou créez des menus pour simplifier votre quotidien. Une gestion facile et efficace à portée de main.";
+"menu.placeholder.button" = "Programmer une liste ce jour";
+"menu.program.button" = "Programmer une liste ce jour";
+"menu.date.alert.title" = "Sélectionnez une date";
+"menu.date.alert.button" = "Valider";
+"menu.navigationItem.today" = "Aujourd'hui";
+"menu.program.alert.title" = "Programmer";
+"menu.program.alert.content" = "Choisissez une liste prévue ce jour";
+"menu.program.alert.list.content" = "Choisissez une plage horaire pour cette liste";
+"menu.program.alert.list.morning" = "🌘 Matin";
+"menu.program.alert.list.noon" = "☀️ Midi";
+"menu.program.alert.list.evening" = "🌒 Soir";
+"menu.program.alert.list.start" = "Heure de début";
+"menu.program.alert.list.end" = "Heure de fin";
+"menu.program.alert.list.notification" = "Programmer une notification avant chaque événement";
+"menu.program.alert.list.recurrence" = "Récurrence";
+"menu.program.alert.list.recurrence.name.never" = "Jamais";
+"menu.program.alert.list.recurrence.name.daily" = "Quotidienne";
+"menu.program.alert.list.recurrence.name.weekly" = "Hebdomadaire";
+"menu.program.alert.list.recurrence.name.monthly" = "Mensuelle";
+"menu.program.alert.list.recurrence.name.annually" = "Annuelle";
+"menu.program.alert.list.button" = "Programmer";
+"menu.date.fromTo.start" = "De";
+"menu.date.fromTo.end" = "à";
+"menu.deprogram.alert.content" = "Souhaitez-vous vraiment déprogrammer cette liste ?";
+"menu.deprogram.alert.button" = "Déprogrammer";

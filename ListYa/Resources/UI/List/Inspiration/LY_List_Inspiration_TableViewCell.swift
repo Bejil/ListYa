@@ -41,6 +41,9 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 			let favoriteState = list?.isInspirationsFavorite ?? false
 			favoriteButton.image = UIImage(systemName: favoriteState ? "star.fill" : "star")?.applyingSymbolConfiguration(.init(scale: .small))
 			favoriteButton.configuration?.baseForegroundColor =  favoriteState ? Colors.Primary : Colors.Content.Text.withAlphaComponent(0.5)
+			
+			editButton.menu = menu
+			editButton.isHidden = !(LY_User.current?.isAdmin ?? false)
 		}
 	}
 	private lazy var tagsStackView:UIStackView = {
@@ -107,6 +110,19 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 		
 		self?.favorite()
 	})
+	private lazy var editButton:LY_Button = {
+		
+		$0.style = .transparent
+		$0.image = UIImage(systemName: "slider.vertical.3")
+		$0.configuration?.baseForegroundColor =  Colors.Content.Text.withAlphaComponent(0.5)
+		$0.showsMenuAsPrimaryAction = true
+		$0.configuration?.contentInsets = .zero
+		$0.snp.makeConstraints { make in
+			make.size.equalTo(2*UI.Margins)
+		}
+		return $0
+		
+	}(LY_Button())
 	public var menu:UIMenu? {
 		
 		get{
@@ -122,7 +138,7 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 			
 			if LY_User.current?.isAdmin ?? false {
 				
-				children.append(UIAction(title: String(key: "list.edit.action"), image: UIImage(systemName: "square.and.pencil")) { [weak self] _ in
+				children.append(UIAction(title: String(key: "list.rename.action"), image: UIImage(systemName: "textformat")) { [weak self] _ in
 					
 					self?.update()
 				})
@@ -154,13 +170,13 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 				deleteContextualAction.backgroundColor = Colors.Button.Delete.Background
 				actionsArray.append(deleteContextualAction)
 				
-				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.edit.action")) { [weak self] _, _, completion in
+				let renameContextualAction:UIContextualAction = .init(style: .normal, title: String(key: "list.rename.action")) { [weak self] _, _, completion in
 					
 					self?.update()
 					
 					completion(true)
 				}
-				renameContextualAction.image = UIImage(systemName: "square.and.pencil")
+				renameContextualAction.image = UIImage(systemName: "textformat")
 				renameContextualAction.backgroundColor = Colors.Tertiary
 				actionsArray.append(renameContextualAction)
 			}
@@ -191,12 +207,32 @@ public class LY_List_Inspiration_TableViewCell : LY_List_TableViewCell {
 		detailsStackView.insertArrangedSubview(tagsStackView, at: 0)
 		detailsStackView.setCustomSpacing(UI.Margins/2, after: tagsStackView)
 		detailsStackView.alignment = .leading
+		contentStackView.addArrangedSubview(editButton)
 		contentStackView.addArrangedSubview(favoriteButton)
 	}
 	
 	required init?(coder aDecoder: NSCoder) {
 		
 		fatalError("init(coder:) has not been implemented")
+	}
+	
+	public override func setEditing(_ editing: Bool, animated: Bool) {
+		
+		super.setEditing(editing, animated: animated)
+		
+		if LY_User.current?.isAdmin ?? false {
+			
+			UIView.animate {
+				
+				self.favoriteButton.isHidden = editing
+				self.favoriteButton.alpha = self.favoriteButton.isHidden ? 0.0 : 1.0
+				self.favoriteButton.superview?.layoutIfNeeded()
+				
+				self.editButton.isHidden = !editing
+				self.editButton.alpha = self.editButton.isHidden ? 0.0 : 1.0
+				self.editButton.superview?.layoutIfNeeded()
+			}
+		}
 	}
 	
 	private func favorite() {
