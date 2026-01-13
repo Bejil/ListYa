@@ -41,6 +41,12 @@ public class LY_List : Codable, Equatable {
 			case Checked = 1
 		}
 		
+		public class Tag : Codable {
+			
+			public var name:String?
+			public var color:String?
+		}
+		
 		public static func == (lhs: Consumable, rhs: Consumable) -> Bool {
 			
 			return lhs.name?.lowercased() == rhs.name?.lowercased() && lhs.unit == rhs.unit
@@ -55,6 +61,7 @@ public class LY_List : Codable, Equatable {
 		public var modificationDate:Date?
 		public var order:Int?
 		public var usageCount:Int?
+		public var tag:Tag?
 	}
 	
 	public class Vote : Codable {

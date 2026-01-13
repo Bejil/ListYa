@@ -425,6 +425,14 @@ extension [LY_List] {
 
 extension LY_List.Consumable {
 	
+	public func addTag() {
+		
+		let alertController:LY_Alert_Controller = .init()
+		alertController.title = String(key: "Catégorie")
+		alertController.add(String(key: "Ajouter un catégorie à cet élément"))
+		
+	}
+	
 	public func rename(source:LY_List?, _ completion:((((Error?)->Void)?)->Void)?) {
 		
 		let alertController:LY_Alert_Controller = .init()
