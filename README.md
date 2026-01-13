@@ -1,34 +1,53 @@
-# Cinq Mille 🎲
+# ListYa 📝
 
-Bienvenue sur **Cinq Mille**, l'application iOS du célèbre jeu de dés 5000 (aussi appelé Farkle ou Dix Mille).
+Bienvenue sur **ListYa**, l'application iOS intelligente pour gérer vos listes de courses simplement et efficacement.
 
 ## Le Concept
 
-Le but est simple : être le premier joueur à atteindre **5 000 points** (ou 10 000 selon vos règles) !
-
-À chaque tour, lancez les dés et formez des combinaisons pour marquer des points :
-- **1 isolé** = 100 points
-- **5 isolé** = 50 points  
-- **Brelan** = valeur × 100 (brelan de 1 = 1000 pts)
-- **Suite 1-2-3-4-5-6** = 1500 points
-- Et bien d'autres combinaisons...
-
-Mais attention : si vous lancez les dés et qu'aucun ne rapporte de points, c'est le **ballot** ! Vous perdez tous les points accumulés pendant le tour.
+ListYa vous permet de créer, organiser et partager vos listes de courses en toute simplicité. Fini les listes oubliées ou les courses incomplètes !
 
 ## Fonctionnalités
 
-- 🎮 **Mode Solo** : Affrontez jusqu'à 3 adversaires IA
-- 👥 **Mode Multijoueur Local** : Jouez à plusieurs sur le même appareil
-- ⚙️ **Règles personnalisables** : Score cible, ouverture, score exact, combinaisons spéciales...
-- 🏆 **Statistiques** : Suivez vos victoires, défaites et abandons
-- 📱 **Secouez pour lancer** : Agitez votre téléphone pour lancer les dés !
+### 📋 Gestion de Listes
+- **Listes personnalisées** : Créez autant de listes que vous le souhaitez avec emoji et couleur personnalisés
+- **Épinglage** : Gardez vos listes favorites toujours accessibles
+- **Tri intelligent** : Par date de création, modification, nom ou nombre d'éléments
+- **Verrouillage** : Protégez vos listes contre les modifications accidentelles
 
-## Comment Jouer
+### 🎤 Ajout Rapide
+- **Reconnaissance vocale** : Dictez vos éléments pour un ajout ultra-rapide
+- **Reconnaissance de texte (OCR)** : Prenez en photo une liste papier pour l'importer automatiquement
+- **Suggestions** : Retrouvez vos éléments les plus utilisés pour un ajout en un clic
 
-1. Lancez les dés en touchant l'écran ou en secouant votre téléphone
-2. Sélectionnez les dés qui rapportent des points
-3. Choisissez de **valider** pour sécuriser vos points ou de **relancer** les dés restants
-4. Premier à atteindre l'objectif gagne... mais les autres ont un **dernier tour** pour tenter de vous rattraper !
+### 👥 Partage et Collaboration
+- **Partage de listes** : Partagez vos listes avec famille et amis
+- **Synchronisation** : Collaborez en temps réel avec des listes synchronisées
+- **Cloud Firebase** : Vos données sont sauvegardées et accessibles partout
+
+### 🗓️ Planning & Menu
+- **Programmation** : Planifiez vos listes pour des jours spécifiques
+- **Rappels** : Recevez des notifications pour ne rien oublier
+- **Récurrence** : Programmez des listes quotidiennes, hebdomadaires ou mensuelles
+
+### 💡 Inspirations
+- **Recettes partagées** : Découvrez des listes d'ingrédients créées par la communauté
+- **Favoris** : Sauvegardez vos inspirations préférées
+- **Votes** : Votez pour les meilleures inspirations
+- **Régimes alimentaires** : Filtrez par végétarien, végan, sans gluten, sans lactose...
+
+### ⚙️ Compte Utilisateur
+- **Inscription/Connexion** : Créez votre compte pour synchroniser vos données
+- **Personnalisation** : Photo de profil et pseudo personnalisables
+- **Sécurité** : Gestion sécurisée du mot de passe
+
+## Technologies
+
+- **Swift** & **UIKit**
+- **Firebase** (Authentication, Firestore)
+- **Vision** (OCR)
+- **Speech** (Reconnaissance vocale)
+- **Core ML** (Word Tagger pour les recettes)
+- **StoreKit** (In-App Purchase)
 
 ## Support Utilisateur
 
